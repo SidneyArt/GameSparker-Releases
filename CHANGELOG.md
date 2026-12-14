@@ -2,6 +2,19 @@
 
 [前往下载](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.1.176](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.176)
+
+### 修复 Windows 更新后仍是旧版的问题
+
+- 修复部分 Windows 环境中下载和验证已经完成，应用退出后安装程序却没有启动的问题。
+- 如果重启后打开的仍是旧版，更新窗口会说明上次安装未完成，可以直接重试，或从发布页下载安装包。
+- 后台下载期间可以继续工作，取消后可以重新下载。选择稍后更新会保留已验证的文件，重启前会提醒你处理未保存的工作。
+
+### 升级方法
+
+- 可以在窗口左下角点击版本号，或从头像菜单打开“软件更新”。更新无需登录 GitHub 或 Game Sparker，也无需安装 GitHub CLI。
+- 如果 v0.1.175 点击更新后没有重新启动，或更早的版本找不到更新，请保存工作、退出应用，运行下方的 GameSparker-Setup-0.1.176.exe，无需先卸载。
+
 ## [v0.1.175](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.175)
 
 ### Windows 更新
