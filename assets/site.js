@@ -175,7 +175,7 @@
         detail.textContent = data.detail
         const next = document.createElement('a')
         next.className = 'more'
-        next.textContent = t('Try it in Game Sparker →', '查看试玩步骤 →')
+        next.textContent = t('Try it in SparkCrate →', '查看试玩步骤 →')
         next.href = data.url
         detail.append(next)
       }
