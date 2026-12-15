@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1031">
+<title>模型设置与白板 · 使用手册 | Game Sparker</title>
+<meta name="description" content="选择会话模型，设置生成服务，在白板上整理素材并使用参考图。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://sidneyart.github.io/GameSparker-Releases/zh/guide/models/">
+<link rel="alternate" hreflang="en" href="https://sidneyart.github.io/GameSparker-Releases/guide/models/">
+<link rel="alternate" hreflang="zh-CN" href="https://sidneyart.github.io/GameSparker-Releases/zh/guide/models/">
+<link rel="alternate" hreflang="x-default" href="https://sidneyart.github.io/GameSparker-Releases/guide/models/">
+<meta property="og:site_name" content="Game Sparker">
+<meta property="og:title" content="模型设置与白板 · 使用手册 | Game Sparker">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sidneyart.github.io/GameSparker-Releases/zh/guide/models/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:description" content="选择会话模型，设置生成服务，在白板上整理素材并使用参考图。">
+<meta property="og:image" content="https://sidneyart.github.io/GameSparker-Releases/assets/workshop.webp">
+<meta property="og:image:width" content="1817">
+<meta property="og:image:height" content="866">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../../assets/mark.svg">
+<link rel="preload" href="../../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"模型设置与白板 · 使用手册 | Game Sparker","url":"https://sidneyart.github.io/GameSparker-Releases/zh/guide/models/","description":"选择会话模型，设置生成服务，在白板上整理素材并使用参考图。","inLanguage":"zh-CN","headline":"模型设置与白板 · 使用手册 | Game Sparker"}</script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body class="manual">
+<a href="#main" class="skip">跳到正文</a><header class="top"><div class="wrap topbar"><a class="brand" href="../../../zh/" aria-label="Game Sparker 首页"><img src="../../../assets/mark.svg" alt="" width="38" height="38">Game Sparker</a><nav id="main-nav" class="navlinks" aria-label="主导航"><a href="../../../zh/#features">功能</a><a href="../../../zh/#templates">工程模板</a><a href="../../../zh/guide/" aria-current="page">使用手册</a><a href="../../../zh/#faq">常见问题</a><a class="mobile-only" href="https://github.com/SidneyArt/GameSparker-Releases">GitHub <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav><div class="tools"><a class="github" href="https://github.com/SidneyArt/GameSparker-Releases" aria-label="Game Sparker on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.55 11.55 0 0 0-3.65 22.5c.58.1.79-.25.79-.56v-2.22c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05a4.48 4.48 0 0 1 1.19 3.1c0 4.44-2.7 5.42-5.27 5.71.42.36.78 1.06.78 2.14v3.22c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7z"/></svg><span>GitHub</span></a><i class="vline"></i><a class="language" data-lang href="../../../guide/models/" lang="en" hreflang="en"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>English</span></a><button class="theme-control" type="button" aria-label="切换阅读主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button class="menu-trigger" type="button" aria-label="导航菜单" aria-controls="main-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div></header>
+<main id="main"><div class="wrap guide-layout">
+  <aside class="side"><nav aria-label="手册章节">
+    <a class="manual-home" href="../../../zh/guide/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14"/></svg>使用手册</a>
+    <div class="chapters"><a href="../../../zh/guide/"><span>01</span>工程与试玩</a>
+<a href="../../../zh/guide/assets/"><span>02</span>资产与动画</a>
+<a href="../../../zh/guide/models/" aria-current="page"><span>03</span>模型与白板</a>
+<a href="../../../zh/guide/workspace/"><span>04</span>工程管理与更新</a></div></nav>
+    <nav class="section-links" aria-label="本章目录"><strong>本章目录</strong><a href="#先选对设置页">先选对设置页</a><a href="#选择会话模型">选择会话模型</a><a href="#给资产库接入服务">给资产库接入服务</a><a href="#把菜筐放上白板">把菜筐放上白板</a><a href="#连接资源生成服务">连接资源生成服务</a><a href="#从素材模板开始">从素材模板开始</a><a href="#生成中断后怎么办">生成中断后怎么办</a></nav>
+    <a class="download-text" href="https://github.com/SidneyArt/GameSparker-Releases/releases/latest"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 3h9.2v8.3H2zm10.8 0H22v8.3h-9.2zM2 12.8h9.2V21H2zm10.8 0H22V21h-9.2z"/></svg>下载 Windows 版<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </aside>
+  <article>
+    <div class="guide-label">第 3 章 / 共 4 章</div>
+    <details class="mobile-toc"><summary>本章目录</summary><a href="#先选对设置页">先选对设置页</a><a href="#选择会话模型">选择会话模型</a><a href="#给资产库接入服务">给资产库接入服务</a><a href="#把菜筐放上白板">把菜筐放上白板</a><a href="#连接资源生成服务">连接资源生成服务</a><a href="#从素材模板开始">从素材模板开始</a><a href="#生成中断后怎么办">生成中断后怎么办</a></details>
+    <h1 id="模型设置与白板">模型设置与白板</h1>
+<p>这次有两个任务。第一个是把“玩家忘了拾取菜筐”交给 Agent 分析。第二个是拿刚裁出来的 PNG，在白板上准备一个 3D 道具。前者需要会话模型，后者需要对应的生成服务。只想整理想法时，白板也可以单独使用。</p>
+<h2 id="先选对设置页">先选对设置页 <a href="#先选对设置页" class="permalink" aria-label="链接到先选对设置页">#</a></h2>
+<p>按 <code>Ctrl+,</code> 打开设置。在左侧 <strong>主机配置</strong> 下先选执行主机。工程在本机就选 <strong>本机</strong>，远程工程请核对设置标题旁的 <strong>执行主机</strong>。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="你希望软件做什么 · 打开哪一页 · 配置后在哪里用"><table>
+<thead>
+<tr>
+<th>你希望软件做什么</th>
+<th>打开哪一页</th>
+<th>配置后在哪里用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>让 Agent 读图、解释代码、提出或执行修改</td>
+<td><strong>智能体供应商</strong></td>
+<td>Agent 输入框下方的模型菜单</td>
+</tr>
+<tr>
+<td>给素材打标，按描述检索</td>
+<td><strong>服务模型</strong></td>
+<td>资源打标、资产库的 AI 模式</td>
+</tr>
+<tr>
+<td>出图、编辑图片、生成视频、3D 或音频</td>
+<td><strong>资源生成模型</strong></td>
+<td>白板对应类型的生成节点</td>
+</tr>
+</tbody></table></div>
+<p><strong>先确认数据和费用。</strong> 使用外部服务时，请求可能包含提示词、引用的素材和必要的项目内容。只发送允许交给该服务的资料。密钥填入对应设置项，避免写入项目、白板、会话或截图。生成测试和正式请求都可能计费。下文使用演示配置，截图中没有可用密钥，也没有提交付费任务。</p>
+<h2 id="选择会话模型">选择会话模型 <a href="#选择会话模型" class="permalink" aria-label="链接到选择会话模型">#</a></h2>
+<h3 id="添加服务并选出常用模型">添加服务并选出常用模型 <a href="#添加服务并选出常用模型" class="permalink" aria-label="链接到添加服务并选出常用模型">#</a></h3>
+<ol>
+<li>在 <strong>智能体供应商</strong> 展开 <strong>Game Sparker</strong>，打开供应商开关。已有合适的接入方式可选 <strong>快捷接入</strong>。需要手动配置时点 <strong>添加模型供应商</strong>。</li>
+<li>填写显示名称和供应商 ID。按服务商提供的信息填写 <strong>API 地址</strong>、<strong>API 协议</strong> 和 <strong>API 密钥</strong>。服务商的网页首页通常不能当作 API 地址。</li>
+<li>点 <strong>获取可用模型</strong>，从返回目录中选择模型。如果该服务不提供列表，点 <strong>添加模型</strong>，填入实际 <strong>模型 ID</strong>。模型名称可以写成自己好认的名字。</li>
+<li>展开参数，按模型实际能力设置上下文窗口和输入类型。要让模型阅读批注图片，所选模型必须支持图片输入，并在此勾选 <strong>图片</strong>。勾选本身不会改变模型能力。</li>
+<li>勾选 <strong>启用供应商</strong>，确认所需模型已启用，点 <strong>保存</strong>。回到供应商卡片，直接在 <strong>会话模型</strong> 中勾选常用项。</li>
+</ol>
+<a class="screenshot" data-preview="" data-title="手动添加供应商的表单，展示 API 协议、模型目录、文本和图片输入类型，密钥栏为空" aria-label="放大图片。手动添加供应商的表单，展示 API 协议、模型目录、文本和图片输入类型，密钥栏为空" href="../../../media/provider-form.webp" style="max-width:655px"><img src="../../../media/provider-form.webp" width="696" alt="手动添加供应商的表单，展示 API 协议、模型目录、文本和图片输入类型，密钥栏为空" height="712" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a><p>图中的 <code>demo-vision</code> 和示例地址只演示填写位置。下图里，三个模型中只选了“图文示例”和“文本示例”。取消勾选会停用对应模型，保留已保存的参数。</p>
+<p><a class="screenshot" data-preview="" data-title="会话模型已启用 2/3，代码示例没有勾选，供应商顶部仍显示未就绪" aria-label="放大图片。会话模型已启用 2/3，代码示例没有勾选，供应商顶部仍显示未就绪" href="../../../media/providers.webp" style="max-width:798px"><img src="../../../media/providers.webp" alt="会话模型已启用 2/3，代码示例没有勾选，供应商顶部仍显示未就绪" width="798" height="490" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<p><strong>读懂状态。</strong> “已启用 2/3”说明选中了两个模型。“未就绪”说明还需检查服务、登录或密钥。获取到模型列表也不能保证当前账号有权调用每个模型。</p>
+<p>还可以在这页查看 Codex、Claude Code、OpenCode 等 Agent。展开要用的供应商行，按提示在<strong>同一执行主机</strong>安装所需工具、登录或填写凭据，再检测连接、选择会话模型。各工具的账号和授权条件由相应服务提供。</p>
+<h3 id="第一次发消息">第一次发消息 <a href="#第一次发消息" class="permalink" aria-label="链接到第一次发消息">#</a></h3>
+<p>回到工作区，打开 <strong>Agent</strong>，新建会话，从输入框下方选择模型。先发一个不带项目资料的短问题，确认能收到回复。随后按<a href="../../../zh/guide/assets/#给菜筐写一条批注">画面批注</a>把图集和标记放进输入区。</p>
+<p><a class="screenshot" data-preview="" data-title="草稿内附有图集和批注，输入区下方选中图文示例" aria-label="放大图片。草稿内附有图集和批注，输入区下方选中图文示例" href="../../../media/agent-reference.webp" style="max-width:508px"><img src="../../../media/agent-reference.webp" alt="草稿内附有图集和批注，输入区下方选中图文示例" width="508" height="146" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<p>可以先要求它解释问题，确认方向后再把修改要求和验收条件写在一起。</p>
+<blockquote>
+<p>只在菜筐落地但尚未拾取时显示“点菜筐拾取”。拿起后立即隐藏，别挡住商店或操作栏。保持出售价格不变。完成后列出改了哪些文件、怎样复查。</p>
+</blockquote>
+<p>执行修改前先保存进度，给重要文件留副本或做一次<a href="../../../zh/guide/workspace/#用-git-保存一次试玩记录">版本提交</a>。阅读权限请求和文件差异。改完重复种植、拾取、出售流程，同时检查拿起菜筐时提示是否消失，余额是否仍为 16。</p>
+<p>进行中的任务如果支持 <strong>引导</strong>，可以把补充要求送到当前轮次。另一个独立任务用 <strong>排队</strong>，等本轮结束后再发送。默认行为可在 <strong>设置 → Agent 会话</strong> 中调整。</p>
+<h3 id="从空文件夹做一个小游戏">从空文件夹做一个小游戏 <a href="#从空文件夹做一个小游戏" class="permalink" aria-label="链接到从空文件夹做一个小游戏">#</a></h3>
+<p>想做自己的第一个原型，可以在主页点 <strong>新建工程</strong>，选择一个空目录。打开新会话，选一个能操作工程文件的 Agent，说明玩家怎么操作、什么算成功，以及交付什么文件。</p>
+<blockquote>
+<p>在当前空工程里做一个叫《接住雨滴》的单页小游戏。玩家左右移动花盆接雨滴，每接到一滴，小芽长高一点。30 秒结束时显示接到的数量和重新开始按钮。支持方向键和手指拖动。只创建一个可以直接打开的 index.html，全部用本地绘图，不使用外部网络资源。</p>
+</blockquote>
+<p>查看 Agent 提出的文件操作，确认范围后再允许执行。任务完成后，在资产库刷新并打开 <code>index.html</code>。先看花盆能否跟随左右键，再切到窄屏测试触控。最后点“重新开始”，检查分数、倒计时和幼苗是否都已复位。这个练习需要可用的 Agent，生成内容会随模型和提示变化。</p>
+<h2 id="给资产库接入服务">给资产库接入服务 <a href="#给资产库接入服务" class="permalink" aria-label="链接到给资产库接入服务">#</a></h2>
+<p>打开 <strong>服务模型</strong>，按用途展开对应行。</p>
+<ul>
+<li><strong>资源打标</strong> 需要可用的视觉服务。填写视觉 API 地址、模型 ID 和服务要求的密钥，保存后先取一张可公开的图片试用，核对标签再扩大范围。</li>
+<li><strong>语义搜索</strong> 需要兼容的向量服务。填写 <strong>主机 API 地址</strong> 和模型 ID，按需配置 <strong>音频向量服务</strong>，点 <strong>测试连接</strong>，确认后保存。在资产库切换到 <strong>AI 模式</strong>，试着搜索“装着胡萝卜的木筐”。搜索效果取决于服务和资产索引。</li>
+</ul>
+<p><a class="screenshot" data-preview="" data-title="服务模型下展开语义搜索，可分别设置主机 API 地址、模型 ID 和音频向量服务" aria-label="放大图片。服务模型下展开语义搜索，可分别设置主机 API 地址、模型 ID 和音频向量服务" href="../../../media/services.webp" style="max-width:798px"><img src="../../../media/services.webp" alt="服务模型下展开语义搜索，可分别设置主机 API 地址、模型 ID 和音频向量服务" width="798" height="495" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<p>暂时用不到这些服务时，用文件名、标签和尺寸筛选就能继续整理工程。</p>
+<h2 id="把菜筐放上白板">把菜筐放上白板 <a href="#把菜筐放上白板" class="permalink" aria-label="链接到把菜筐放上白板">#</a></h2>
+<ol>
+<li>在资产库进入 <strong>素材</strong>，右键空白处选 <strong>新建白板</strong>。打开的 <code>.canvas</code> 文件就保存在工程里。双击空白处可以写文字，先记一句“木板间隙要看得清”。</li>
+<li>在白板顶部点 <strong>添加文件</strong>，选择<a href="../../../zh/guide/assets/#裁出一张透明小图">上一章裁出的</a> <code>菜筐.png</code>，也可以直接拖入文件。</li>
+<li>选中图片，点 <strong>引用并生成 → 生成 3D 模型</strong>。白板会放入一张连接到图片的生成卡片。看卡片里的缩略图，确认参考的是单个菜筐，而非整张图集。</li>
+</ol>
+<p><a class="screenshot" data-preview="" data-title="参考图已连到 3D 模型卡片，卡片底部显示暂无可用模型、重新查询和配置模型" aria-label="放大图片。参考图已连到 3D 模型卡片，卡片底部显示暂无可用模型、重新查询和配置模型" href="../../../media/whiteboard-setup.webp" style="max-width:768px"><img src="../../../media/whiteboard-setup.webp" alt="参考图已连到 3D 模型卡片，卡片底部显示暂无可用模型、重新查询和配置模型" width="768" height="290" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<p>此时 <strong>暂无可用模型</strong> 表示这类服务还不可用。图片和连线可以先保留，点卡片中的 <strong>配置模型</strong> 去设置。若暂时只做美术规划，到这里就可以停下。</p>
+<h2 id="连接资源生成服务">连接资源生成服务 <a href="#连接资源生成服务" class="permalink" aria-label="链接到连接资源生成服务">#</a></h2>
+<p>进入 <strong>设置 → 资源生成模型</strong>。以 3D 为例，先展开 <strong>3D 模型生成</strong>，再展开准备使用的服务商。标题行右边的箭头指向下方时，下面的设置属于这一行。点击同一标题可收起。</p>
+<a class="screenshot" data-preview="" data-title="3D 模型生成已展开，Meshy 一行下方出现 API 地址、密钥、模型 ID、启用服务商和保存配置" aria-label="放大图片。3D 模型生成已展开，Meshy 一行下方出现 API 地址、密钥、模型 ID、启用服务商和保存配置" href="../../../media/generation-settings.webp" style="max-width:675px"><img src="../../../media/generation-settings.webp" width="798" alt="3D 模型生成已展开，Meshy 一行下方出现 API 地址、密钥、模型 ID、启用服务商和保存配置" height="870" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a><ol>
+<li>确认 API 地址，填入自己的密钥和有权使用的 <strong>3D 模型 ID</strong>。若支持，可点 <strong>获取模型列表</strong>。图中展示了未连接状态，实际模型名以服务商为准。</li>
+<li>勾选 <strong>启用服务商</strong>，点 <strong>保存配置</strong>。若有多个可用模型，在这类服务顶部的 <strong>默认模型</strong> 决定优先选哪一个。</li>
+<li>回到白板。若列表未刷新，点 <strong>重新查询</strong>。在卡片底部核对模型与服务商，再根据输入框提示补充说明。</li>
+<li>只有确认可以把参考图发给该服务、接受相应费用后，才点卡片内的 <strong>生成</strong>。进度会显示在当前卡片中。完成后用 <strong>查看结果</strong> 或 <strong>定位结果</strong> 找到输出，打开文件检查。</li>
+</ol>
+<p><a class="screenshot" data-preview="" data-title="演示用 3D 生成卡片已引用菜筐 PNG，填写了形状和材质要求，等待用户决定是否提交" aria-label="放大图片。演示用 3D 生成卡片已引用菜筐 PNG，填写了形状和材质要求，等待用户决定是否提交" href="../../../media/board-3d.webp" style="max-width:768px"><img src="../../../media/board-3d.webp" alt="演示用 3D 生成卡片已引用菜筐 PNG，填写了形状和材质要求，等待用户决定是否提交" width="768" height="290" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<p>上图停在提交前。支持参考图和文字的模型，可以尝试“低多边形木菜筐，保留三根胡萝卜、木板缝隙和绿色叶片。底面平整，不要地面和背景”。若使用仅接受图片的模式，例如 Tripo 图生 3D，文字框会停用，请把关键细节放进参考图。</p>
+<h3 id="其他类型的输入">其他类型的输入 <a href="#其他类型的输入" class="permalink" aria-label="链接到其他类型的输入">#</a></h3>
+<p>在顶部点 <strong>生成素材</strong>，按任务选节点。不同服务支持的功能、时长、比例和输入格式不同，以卡片实际可选项为准。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="任务 · 准备什么 · 提交前检查什么"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>准备什么</th>
+<th>提交前检查什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>生成文字</td>
+<td>文案目标、设定或引用文字</td>
+<td>使用 Game Sparker 下可用的文字模型，明确输出长度和用途</td>
+</tr>
+<tr>
+<td>生成图片</td>
+<td>描述，可搭配参考图</td>
+<td>是新建画面还是改图，主体、尺寸和背景是否交代清楚</td>
+</tr>
+<tr>
+<td>生成视频</td>
+<td>描述镜头、运动和节奏</td>
+<td>比例、时长和输入模式。首尾帧模式最多两张图</td>
+</tr>
+<tr>
+<td>生成 3D 模型</td>
+<td>服务支持的图片或文字</td>
+<td>单个主体是否完整，背景是否干扰轮廓</td>
+</tr>
+<tr>
+<td>生成 3D 动画</td>
+<td>一个 GLB 模型</td>
+<td>至少选择一个动作，确认服务支持该模型与动作</td>
+</tr>
+<tr>
+<td>生成配音</td>
+<td>需要朗读的台词</td>
+<td>把说明与台词分开，避免读出舞台提示</td>
+</tr>
+<tr>
+<td>生成音效</td>
+<td>声源、时长、力度和尾音</td>
+<td>明确是一次性提示还是循环环境声</td>
+</tr>
+<tr>
+<td>生成音乐</td>
+<td>情绪、节拍、配器与使用场景</td>
+<td>说明背景音乐需不需要给音效留出空间</td>
+</tr>
+<tr>
+<td>转为文字</td>
+<td>一份可识别的音频</td>
+<td>选择音频语言或自动识别，转写后检查专有名词</td>
+</tr>
+</tbody></table></div>
+<h2 id="从素材模板开始">从素材模板开始 <a href="#从素材模板开始" class="permalink" aria-label="链接到从素材模板开始">#</a></h2>
+<p>没有参考图时，在白板顶部打开 <strong>素材模板</strong>。如果还没有白板，资产库的右键菜单也能 <strong>从素材模板新建白板</strong>。</p>
+<p><a class="screenshot" data-preview="" data-title="素材模板选择 2D 分类后，提供角色、帧动画、地图、道具、生物、场景、换装和特效" aria-label="放大图片。素材模板选择 2D 分类后，提供角色、帧动画、地图、道具、生物、场景、换装和特效" href="../../../media/asset-templates.webp" style="max-width:940px"><img src="../../../media/asset-templates.webp" alt="素材模板选择 2D 分类后，提供角色、帧动画、地图、道具、生物、场景、换装和特效" width="940" height="496" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<p>例如要做一套商店按钮，选 <strong>2D → 道具 → 经典像素</strong>。取消其他勾选，只保留 <strong>UI 图标</strong>。确认右侧是 <strong>3 × 3</strong>，底部显示 <strong>添加 1 个预设到白板</strong>，再点它。</p>
+<p><a class="screenshot" data-preview="" data-title="道具模板中勾选了经典像素与一套 3 × 3 的 UI 图标预设" aria-label="放大图片。道具模板中勾选了经典像素与一套 3 × 3 的 UI 图标预设" href="../../../media/preset.webp" style="max-width:940px"><img src="../../../media/preset.webp" alt="道具模板中勾选了经典像素与一套 3 × 3 的 UI 图标预设" width="940" height="348" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<p>预设会把参考内容和生成节点放到白板上。可以先修改描述，例如把九格安排成种子、浇水、施肥、收获、拾取、出售、购买、返回和帮助。<strong>加入预设不会提交生成请求</strong>。核对参考、模型和格式后再决定是否生成。</p>
+<h2 id="生成中断后怎么办">生成中断后怎么办 <a href="#生成中断后怎么办" class="permalink" aria-label="链接到生成中断后怎么办">#</a></h2>
+<p>先读卡片底部的状态。尤其在计费服务上，尽量取回已有任务的结果，避免反复点 <strong>生成</strong>。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="卡片状态 · 下一步"><table>
+<thead>
+<tr>
+<th>卡片状态</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>暂无可用模型、读取失败</td>
+<td>核对执行主机、资源类型和服务商开关。此处的 <strong>重新查询</strong> 刷新的是模型列表。</td>
+</tr>
+<tr>
+<td>已选模型不可用</td>
+<td>检查模型是否被停用或移除，重新选择一个能接受当前输入的模型。</td>
+</tr>
+<tr>
+<td>查询中断</td>
+<td>用 <strong>重新查询</strong> 继续查原任务，不会重复提交。</td>
+</tr>
+<tr>
+<td>已生成，待下载</td>
+<td>用 <strong>重新下载</strong> 获取已有结果。</td>
+</tr>
+<tr>
+<td>已生成，下载失败，或提示结果地址无效</td>
+<td>先到服务商处确认任务状态、下载地址是否仍有效。若有可用结果，优先取回原文件并导入资产库。不要公开包含访问参数的地址。</td>
+</tr>
+<tr>
+<td>已生成，未保存</td>
+<td>检查工程位置、写入权限和可用空间，点 <strong>重新保存</strong>。</td>
+</tr>
+<tr>
+<td>生成失败</td>
+<td>先读具体原因，检查输入格式、模型权限和服务额度。确认原任务状态后再决定是否重做。</td>
+</tr>
+</tbody></table></div>
+<p><strong>停止</strong> 只表示客户端停止等待，服务商可能仍在处理。<strong>停止下载</strong> 中止文件传输。选择 <strong>返回编辑</strong> 后再点 <strong>生成</strong> 会提交新任务。</p>
+    <nav class="continue" aria-label="继续阅读"><a href="../../../zh/guide/assets/" rel="prev"><span>← 上一章</span>资产与动画</a><a href="../../../zh/guide/workspace/" rel="next"><span>下一章 →</span>工程管理与更新</a></nav>
+    <div class="source-note">界面截图来自 Game Sparker Windows 版 v0.1.176。 <a href="https://github.com/SidneyArt/GameSparker-Releases/releases">查看更新日志</a></div>
+  </article></div></main>
+  <footer class="bottom"><div class="wrap footer-row"><a class="brand" href="../../../zh/" aria-label="Game Sparker 首页"><img src="../../../assets/mark.svg" alt="" width="38" height="38">Game Sparker</a><nav aria-label="页尾导航"><a href="../../../zh/guide/">使用手册</a><a href="https://github.com/SidneyArt/GameSparker-Releases/releases">全部版本</a><a href="https://github.com/SidneyArt/GameSparker-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="language" data-lang href="../../../guide/models/" lang="en" hreflang="en"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>English</span></a></nav></div></footer>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><strong id="viewer-title"></strong><button type="button" data-close aria-label="关闭预览"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="viewer-stage"><img alt=""></div><div class="viewer-detail"></div></dialog>
+</body></html>

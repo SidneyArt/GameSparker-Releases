@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1031">
+<title>版本管理、主机与维护 · 使用手册 | Game Sparker</title>
+<meta name="description" content="检查工程改动，保存版本，使用远程主机，更新客户端并查询快捷键和常见问题。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://sidneyart.github.io/GameSparker-Releases/zh/guide/workspace/">
+<link rel="alternate" hreflang="en" href="https://sidneyart.github.io/GameSparker-Releases/guide/workspace/">
+<link rel="alternate" hreflang="zh-CN" href="https://sidneyart.github.io/GameSparker-Releases/zh/guide/workspace/">
+<link rel="alternate" hreflang="x-default" href="https://sidneyart.github.io/GameSparker-Releases/guide/workspace/">
+<meta property="og:site_name" content="Game Sparker">
+<meta property="og:title" content="版本管理、主机与维护 · 使用手册 | Game Sparker">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sidneyart.github.io/GameSparker-Releases/zh/guide/workspace/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:description" content="检查工程改动，保存版本，使用远程主机，更新客户端并查询快捷键和常见问题。">
+<meta property="og:image" content="https://sidneyart.github.io/GameSparker-Releases/assets/workshop.webp">
+<meta property="og:image:width" content="1817">
+<meta property="og:image:height" content="866">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../../assets/mark.svg">
+<link rel="preload" href="../../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"版本管理、主机与维护 · 使用手册 | Game Sparker","url":"https://sidneyart.github.io/GameSparker-Releases/zh/guide/workspace/","description":"检查工程改动，保存版本，使用远程主机，更新客户端并查询快捷键和常见问题。","inLanguage":"zh-CN","headline":"版本管理、主机与维护 · 使用手册 | Game Sparker"}</script>
+<script defer src="../../../assets/site.js"></script>
+</head>
+<body class="manual">
+<a href="#main" class="skip">跳到正文</a><header class="top"><div class="wrap topbar"><a class="brand" href="../../../zh/" aria-label="Game Sparker 首页"><img src="../../../assets/mark.svg" alt="" width="38" height="38">Game Sparker</a><nav id="main-nav" class="navlinks" aria-label="主导航"><a href="../../../zh/#features">功能</a><a href="../../../zh/#templates">工程模板</a><a href="../../../zh/guide/" aria-current="page">使用手册</a><a href="../../../zh/#faq">常见问题</a><a class="mobile-only" href="https://github.com/SidneyArt/GameSparker-Releases">GitHub <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav><div class="tools"><a class="github" href="https://github.com/SidneyArt/GameSparker-Releases" aria-label="Game Sparker on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.55 11.55 0 0 0-3.65 22.5c.58.1.79-.25.79-.56v-2.22c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05a4.48 4.48 0 0 1 1.19 3.1c0 4.44-2.7 5.42-5.27 5.71.42.36.78 1.06.78 2.14v3.22c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7z"/></svg><span>GitHub</span></a><i class="vline"></i><a class="language" data-lang href="../../../guide/workspace/" lang="en" hreflang="en"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>English</span></a><button class="theme-control" type="button" aria-label="切换阅读主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button class="menu-trigger" type="button" aria-label="导航菜单" aria-controls="main-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div></header>
+<main id="main"><div class="wrap guide-layout">
+  <aside class="side"><nav aria-label="手册章节">
+    <a class="manual-home" href="../../../zh/guide/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14"/></svg>使用手册</a>
+    <div class="chapters"><a href="../../../zh/guide/"><span>01</span>工程与试玩</a>
+<a href="../../../zh/guide/assets/"><span>02</span>资产与动画</a>
+<a href="../../../zh/guide/models/"><span>03</span>模型与白板</a>
+<a href="../../../zh/guide/workspace/" aria-current="page"><span>04</span>工程管理与更新</a></div></nav>
+    <nav class="section-links" aria-label="本章目录"><strong>本章目录</strong><a href="#用-git-保存一次试玩记录">用 Git 保存一次试玩记录</a><a href="#使用-svn">使用 SVN</a><a href="#在远程主机上工作">在远程主机上工作</a><a href="#设置自己的工作环境">设置自己的工作环境</a><a href="#更新客户端">更新客户端</a><a href="#常用快捷键">常用快捷键</a><a href="#常见问题">常见问题</a></nav>
+    <a class="download-text" href="https://github.com/SidneyArt/GameSparker-Releases/releases/latest"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 3h9.2v8.3H2zm10.8 0H22v8.3h-9.2zM2 12.8h9.2V21H2zm10.8 0H22V21h-9.2z"/></svg>下载 Windows 版<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </aside>
+  <article>
+    <div class="guide-label">第 4 章 / 共 4 章</div>
+    <details class="mobile-toc"><summary>本章目录</summary><a href="#用-git-保存一次试玩记录">用 Git 保存一次试玩记录</a><a href="#使用-svn">使用 SVN</a><a href="#在远程主机上工作">在远程主机上工作</a><a href="#设置自己的工作环境">设置自己的工作环境</a><a href="#更新客户端">更新客户端</a><a href="#常用快捷键">常用快捷键</a><a href="#常见问题">常见问题</a></details>
+    <h1 id="版本管理主机与维护">版本管理、主机与维护</h1>
+<p>本章从一次小改动开始。把刚才的试玩结果记进设计文档，在版本管理中检查修改范围，再决定是否提交。只在本机使用的读者可以跳过 SSH 部分。</p>
+<h2 id="用-git-保存一次试玩记录">用 Git 保存一次试玩记录 <a href="#用-git-保存一次试玩记录" class="permalink" aria-label="链接到用 Git 保存一次试玩记录">#</a></h2>
+<p>如果项目还没有版本管理，可以在 <strong>版本管理</strong> 里点 <strong>初始化 Git 仓库</strong>。已有 Git 工程直接使用现有仓库。先确认运行工程的主机已安装 Git 并配置提交身份。刚初始化的工程可先审核并提交一版原始文件，作为以后比较的起点。</p>
+<ol>
+<li>在《像素农场》的工程根目录打开 <code>游戏设计.md</code>，用编辑器在末尾补一小段，保存文件。</li>
+<li>按 <code>Ctrl+Shift+G</code> 打开 <strong>版本管理 → 更改</strong>。若有其他工作，先分辨哪些文件属于本次修改。</li>
+<li>在 <strong>工作副本变更</strong> 中点 <code>游戏设计.md</code> 旁的 <strong>＋</strong> 暂存这一项。展开文件查看差异，确认新增的是试玩记录。误选时点 <strong>取消暂存</strong>，文件里的修改仍会保留。</li>
+<li>输入提交说明“记录首次收获与出售的试玩结果”，确认 <strong>提交</strong> 按钮上的文件数，再点击它。打开 <strong>提交历史</strong> 查看结果。</li>
+</ol>
+<p>可以写一条能被下一位试玩者验证的记录。</p>
+<blockquote>
+<p><strong>首次试玩记录</strong></p>
+<p>胡萝卜成熟后，先点收获，再点地上的筐。把筐带到商店出售，金币从 0 增加到 16。下次试玩时，观察第一次玩的玩家能否自己发现拾取这一步。</p>
+</blockquote>
+<p><a class="screenshot" data-preview="" data-title="版本管理中仅暂存游戏设计文档，新增的试玩记录以绿色显示，提交按钮上的文件数为 1" aria-label="放大图片。版本管理中仅暂存游戏设计文档，新增的试玩记录以绿色显示，提交按钮上的文件数为 1" href="../../../media/version-control.webp" style="max-width:902px"><img src="../../../media/version-control.webp" alt="版本管理中仅暂存游戏设计文档，新增的试玩记录以绿色显示，提交按钮上的文件数为 1" width="902" height="774" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<p><strong>提交与推送是两步。</strong> Git 提交记录先保存在当前工作区。只有需要与团队共享，且已配置正确远端和访问权限时，才执行推送。提交前检查是否混入密钥、个人设置、私有素材或临时输出。要保留备份时，请确认文件已复制到独立位置或推送成功。</p>
+<h2 id="使用-svn">使用 SVN <a href="#使用-svn" class="permalink" aria-label="链接到使用 SVN">#</a></h2>
+<ul>
+<li><strong>从仓库开始</strong>，在主页点 <strong>新建工程</strong>，版本管理选择 <strong>SVN</strong>，填写仓库地址，选择空目录检出。使用已有工作副本时，选择它的根目录并核对仓库地址。</li>
+<li><strong>工程已经打开</strong>，到 <strong>版本管理</strong> 点 <strong>连接 SVN</strong>。已经连接的工程可在 <strong>连接设置</strong> 中核对地址。执行主机需要可用的 SVN 客户端及相应仓库权限。</li>
+<li><strong>提交前</strong>，先浏览工作副本变更，按团队流程更新并处理冲突。勾选要提交的文件，填写说明，确认后提交。SVN 提交会写入所连接的仓库。</li>
+</ul>
+<h2 id="在远程主机上工作">在远程主机上工作 <a href="#在远程主机上工作" class="permalink" aria-label="链接到在远程主机上工作">#</a></h2>
+<p>文件、工具和模型服务都在本机时，可以一直使用 <strong>本机</strong>。项目保存在其他受信任的工作站时，再使用 SSH。</p>
+<ol>
+<li>先确认你有访问该主机的权限，并已具备可用的 SSH 登录方式和相应工作区环境。</li>
+<li>进入 <strong>设置 → 主机管理 → 添加主机</strong>。输入便于识别的名称和已配置的 SSH 地址或别名。下图的“美术工作区（示例）”和地址均为虚构示例。</li>
+<li><strong>工作区服务密码</strong> 只用于配置了该密码的工作区服务。SSH 身份验证单独完成。点 <strong>连接并保存</strong>，在主机列表点 <strong>检测连接</strong>。</li>
+<li>从主页建工程时选 <strong>SSH 远程主机</strong>，选择已连接的主机，按对话框核对远程父目录和最终工程根目录。已有本机工程不会因为切换设置页中的主机而自动搬过去。</li>
+</ol>
+<a class="screenshot" data-preview="" data-title="添加 SSH 主机的示例表单，主机名和地址为教学示例，可选的工作区服务密码留空" aria-label="放大图片。添加 SSH 主机的示例表单，主机名和地址为教学示例，可选的工作区服务密码留空" href="../../../media/remote.webp" style="max-width:655px"><img src="../../../media/remote.webp" width="784" alt="添加 SSH 主机的示例表单，主机名和地址为教学示例，可选的工作区服务密码留空" height="350" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a><p><strong>连接后先看主机名。</strong> 项目文件、终端命令、Git 或 SVN 操作以及模型配置都受执行环境影响。若本机能用的模型在远程工程里消失，先确认 <strong>主机配置</strong> 的选择，再检查远程主机的登录和网络。</p>
+<h2 id="设置自己的工作环境">设置自己的工作环境 <a href="#设置自己的工作环境" class="permalink" aria-label="链接到设置自己的工作环境">#</a></h2>
+<p>按 <code>Ctrl+,</code> 进入 <strong>设置</strong>。左侧上半部分是应用设置，下半部分是所选主机的配置。调整外观之前不必切换主机。</p>
+<p><a class="screenshot" data-preview="" data-title="外观页可切换颜色主题和语言，分别设置常规内容、Agent 内容及 Markdown 预览字号" aria-label="放大图片。外观页可切换颜色主题和语言，分别设置常规内容、Agent 内容及 Markdown 预览字号" href="../../../media/preferences.webp" style="max-width:1032px"><img src="../../../media/preferences.webp" alt="外观页可切换颜色主题和语言，分别设置常规内容、Agent 内容及 Markdown 预览字号" width="1032" height="635" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="页面 · 可以做什么"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>可以做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>外观</td>
+<td>按偏好切换浅色、深色或跟随系统，选择中文或 English，调整不同区域的字号</td>
+</tr>
+<tr>
+<td>通知</td>
+<td>按工作习惯设置提醒。没收到提醒时也要检查系统通知权限</td>
+</tr>
+<tr>
+<td>Agent 会话</td>
+<td>选择运行中的补充消息是引导当前轮次还是排队</td>
+</tr>
+<tr>
+<td>新手引导</td>
+<td>重新查看工作区和连接 Agent 的步骤</td>
+</tr>
+<tr>
+<td>技能管理</td>
+<td>选择 <code>SKILL.md</code> 或技能文件夹，核对内容后点 <strong>安装到此主机</strong>，可按需启用或停用</td>
+</tr>
+<tr>
+<td>插件管理</td>
+<td>查看所选主机上的插件及状态，按实际需要启用</td>
+</tr>
+<tr>
+<td>MCP 管理</td>
+<td>用 <strong>添加 MCP 服务</strong> 接入外部工具，核对连接方式和可访问范围</td>
+</tr>
+</tbody></table></div>
+<p>技能、插件和外部工具有机会接触工程内容或在主机运行命令。仅安装可信来源，按实际工作需要开放权限。切换主机后请重新确认扩展的可用状态。</p>
+<h2 id="更新客户端">更新客户端 <a href="#更新客户端" class="permalink" aria-label="链接到更新客户端">#</a></h2>
+<p>Windows 客户端启动时会静默检查，运行期间每 2 小时再检查一次。需要主动确认时，点左下角版本号，进入 <strong>软件更新 → 检查更新</strong>。图中版本仅用于展示入口，当前发行版请看<a href="https://github.com/SidneyArt/GameSparker-Releases/releases/latest">下载页</a>。</p>
+<a class="screenshot" data-preview="" data-title="软件更新弹窗，标题旁是已安装版本，下方可展开更新内容、打开 GitHub 版本页或检查更新" aria-label="放大图片。软件更新弹窗，标题旁是已安装版本，下方可展开更新内容、打开 GitHub 版本页或检查更新" href="../../../media/updates.webp" style="max-width:460px"><img src="../../../media/updates.webp" width="460" alt="软件更新弹窗，标题旁是已安装版本，下方可展开更新内容、打开 GitHub 版本页或检查更新" height="192" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a><ol>
+<li>发现新版后，核对目标版本、安装包大小和更新内容，选 <strong>后台下载</strong>。可以继续工作，也可 <strong>取消下载</strong>。失败时按提示重试。</li>
+<li>下载完成后，客户端会核对更新清单签名、版本、文件大小和 SHA-256。若提示校验失败，请重新下载，不要运行校验失败的文件。</li>
+<li>仍有文档、白板、会话草稿或配置未处理时选 <strong>稍后更新</strong>，客户端会保留已验证的安装包。保存工作，等文件处理结束，再选 <strong>立即重启更新</strong>。</li>
+<li>重启后看左下角版本号，与下载页版本核对。若旧版一直找不到更新，或重启后仍显示旧号，保存工作并完全退出程序，从<a href="https://github.com/SidneyArt/GameSparker-Releases/releases/latest">最新发布页</a>下载新的 <code>GameSparker-Setup-版本号.exe</code> 手动安装一次。随后从新安装的入口启动，排除旧快捷方式仍指向另一份程序的情况。</li>
+</ol>
+<h2 id="常用快捷键">常用快捷键 <a href="#常用快捷键" class="permalink" aria-label="链接到常用快捷键">#</a></h2>
+<p>先点击目标面板，把焦点从文本框、游戏或终端移回来。网页和终端可能自行处理按键。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="场景 · 快捷键 · 效果"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>快捷键</th>
+<th>效果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>资产库</td>
+<td><code>Ctrl+Shift+E</code></td>
+<td>打开资产库</td>
+</tr>
+<tr>
+<td>资产库</td>
+<td><code>Ctrl+I</code> / <code>Ctrl+K</code> / <code>F5</code></td>
+<td>导入、搜索、刷新</td>
+</tr>
+<tr>
+<td>文件</td>
+<td><code>Enter</code> / <code>Esc</code></td>
+<td>打开预览、退出预览</td>
+</tr>
+<tr>
+<td>文件</td>
+<td><code>Ctrl+D</code> / <code>F2</code></td>
+<td>创建副本、重命名</td>
+</tr>
+<tr>
+<td>文件</td>
+<td><code>Ctrl+Shift+C</code></td>
+<td>复制工程相对路径</td>
+</tr>
+<tr>
+<td>页签</td>
+<td><code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code></td>
+<td>在当前栏切换到下一个或上一个页签</td>
+</tr>
+<tr>
+<td>页签</td>
+<td><code>Ctrl+W</code></td>
+<td>关闭当前页签</td>
+</tr>
+<tr>
+<td>版本管理</td>
+<td><code>Ctrl+Shift+G</code></td>
+<td>打开版本管理</td>
+</tr>
+<tr>
+<td>版本管理</td>
+<td><code>Ctrl+Enter</code></td>
+<td>提交已暂存或勾选的改动，先核对清单</td>
+</tr>
+<tr>
+<td>应用</td>
+<td><code>Ctrl+,</code> / <code>F1</code></td>
+<td>设置、帮助</td>
+</tr>
+</tbody></table></div>
+<h2 id="常见问题">常见问题 <a href="#常见问题" class="permalink" aria-label="链接到常见问题">#</a></h2>
+<details>
+<summary><strong>创建模板工程的按钮为什么是灰色的？</strong></summary><p>检查项目名、工程位置和父目录。点击“选择目录”实际选定位置，确认有写入权限，目标子目录没有重名。使用远程主机时，先回主机管理检查连接。</p>
+</details><details>
+<summary><strong>找不到试玩页，或者打开后只有空白页？</strong></summary><p>从资产库根目录重新打开 <code>index.html</code>。用模板文件练习时，请保留素材和音频目录的相对位置。自己的项目若有开发服务器，先启动它并打开正确的预览地址。可在桌面预览工具栏打开开发者工具，检查页面报错和未找到的资源。</p>
+</details><details>
+<summary><strong>图片能看见，为什么保存或生成按钮不可用？</strong></summary><p>先确认当前工程可编辑。快速剪辑另需 FFmpeg 和 FFprobe。若是白板节点，核对服务类型、必填描述、引用数量和卡片内的模型状态，见<a href="../../../zh/guide/models/#其他类型的输入">各类输入要求</a>。</p>
+</details><details>
+<summary><strong>Agent 可以对话，白板仍提示没有可用模型？</strong></summary><p>检查 <strong>执行主机</strong> 和 <strong>资源生成模型</strong>。例如支持图片输入的会话模型可以看图，但 3D 生成仍需单独配置支持该任务的服务。保存后返回卡片点 <strong>重新查询</strong>。</p>
+</details><details>
+<summary><strong>生成已经完成，本地却没有结果文件？</strong></summary><p>先看卡片具体状态，优先重新查询、下载或保存已有任务，见<a href="../../../zh/guide/models/#生成中断后怎么办">任务恢复表</a>。重发任务前先确认服务商是否已经计费。</p>
+</details><details>
+<summary><strong>要怎样描述一个问题，才方便别人复现？</strong></summary><p>记录客户端版本、模板名或素材类型、从哪个菜单开始、按了什么、预期和实际结果。尽量用内置模板重现。分享截图前遮住凭据、项目路径、主机信息、临时链接、二维码和未公开的素材。</p>
+</details>
+    <nav class="continue" aria-label="继续阅读"><a href="../../../zh/guide/models/" rel="prev"><span>← 上一章</span>模型与白板</a><a href="../../../zh/"><span>返回</span>Game Sparker →</a></nav>
+    <div class="source-note">界面截图来自 Game Sparker Windows 版 v0.1.176。 <a href="https://github.com/SidneyArt/GameSparker-Releases/releases">查看更新日志</a></div>
+  </article></div></main>
+  <footer class="bottom"><div class="wrap footer-row"><a class="brand" href="../../../zh/" aria-label="Game Sparker 首页"><img src="../../../assets/mark.svg" alt="" width="38" height="38">Game Sparker</a><nav aria-label="页尾导航"><a href="../../../zh/guide/">使用手册</a><a href="https://github.com/SidneyArt/GameSparker-Releases/releases">全部版本</a><a href="https://github.com/SidneyArt/GameSparker-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="language" data-lang href="../../../guide/workspace/" lang="en" hreflang="en"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>English</span></a></nav></div></footer>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><strong id="viewer-title"></strong><button type="button" data-close aria-label="关闭预览"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="viewer-stage"><img alt=""></div><div class="viewer-detail"></div></dialog>
+</body></html>
