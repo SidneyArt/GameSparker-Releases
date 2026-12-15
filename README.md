@@ -1,31 +1,40 @@
-# Game Sparker
+# SparkCrate
 
 **English** · [简体中文](https://github.com/SidneyArt/GameSparker-Releases/blob/codex/guide/README.zh-CN.md)
 
 **[Download for Windows x64](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)** · [Official website](https://sidneyart.github.io/GameSparker-Releases/) · [Illustrated guide](https://sidneyart.github.io/GameSparker-Releases/guide/) · [Release history](https://github.com/SidneyArt/GameSparker-Releases/releases)
 
-**Game Sparker brings game previews, artwork, AI agents and version control into one Windows workspace.** Open a project folder or start with a playable template. Keep the game running next to its assets, point out a detail on the artwork and review the changes before you commit them.
+SparkCrate is a Windows workspace for managing digital assets and creating with AI. Keep each project’s files, boards and conversations together. You can start with a folder of artwork, a blank board or a game prototype.
+
+## Start with one image
+
+1. Open a project and drop an image into the library. Search by name, tag or media property. The next time you launch the app, it opens the library of your last successful project.
+2. Select an image and open AI Studio. Choose a model, request four results and select Preview only. Compare the second image with the original, then save it as a new asset or place it on the whiteboard. A versioned project can keep a new version of the original.
+3. To reuse a file, choose a version from another project. Copy it, attach it as a reference or keep a snapshot on the board. The original project stays separate.
+4. Add optional shortcuts to a game, animation or video project. Export a copy, import it with the appropriate tool and bring the finished file back to the library. Removing a shortcut leaves the external files in place.
+
+The desktop app was previously called Game Sparker. Existing project data and update settings stay in place. The installer keeps its original filename for compatibility. There is no new membership or activation step. Model and compute providers may charge for their services. Earlier screenshots show the previous name.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SidneyArt/GameSparker-Releases/81c6140bca4db45858af2d4a52e726c72d7bd1ef/images/workspace-dark-en.png">
-  <img src="https://raw.githubusercontent.com/SidneyArt/GameSparker-Releases/81c6140bca4db45858af2d4a52e726c72d7bd1ef/images/workspace-light-en.png" alt="Game Sparker with the Pixel Farm assets on the left and a running landscape preview on the right">
+  <img src="https://raw.githubusercontent.com/SidneyArt/GameSparker-Releases/81c6140bca4db45858af2d4a52e726c72d7bd1ef/images/workspace-light-en.png" alt="SparkCrate with the Pixel Farm assets on the left and a running landscape preview on the right">
 </picture>
 
 *Pixel Farm in two panes. The sprites on the left make up the scene you can play on the right.*
 
-[Install](#install) · [Start a project](#start-a-project) · [Playtest](#playtest-the-first-harvest) · [Edit artwork](#edit-artwork) · [Ask an agent](#ask-an-agent) · [Whiteboard](#work-on-a-whiteboard) · [3D preview](#inspect-a-3d-model) · [Version control](#review-and-save-changes) · [Updates](#update-game-sparker)
+[Install](#install) · [Start a project](#start-a-project) · [Playtest](#playtest-the-first-harvest) · [Edit artwork](#edit-artwork) · [Ask an agent](#ask-an-agent) · [Whiteboard](#work-on-a-whiteboard) · [3D preview](#inspect-a-3d-model) · [Version control](#review-and-save-changes) · [Updates](#update-sparkcrate)
 
 ## Install
 
 1. Go to the **[latest release](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)** and expand **Assets**. Download `GameSparker-Setup-<version>.exe` for Windows x64.
-2. Run the installer and open **Game Sparker**. The app uses `windows-x64.json` to check for updates. The source archives on GitHub do not contain the installer.
-3. Skip the initial agent connection if you want to explore the templates first. Press `Ctrl+,` to open **Settings → Appearance** and choose your language and theme. If the interface opens in Chinese, select **外观 → 语言 → English**.
+2. Run the installer and open **SparkCrate**. The app uses `windows-x64.json` to check for updates. The source archives on GitHub do not contain the installer.
+3. You can open a project or sample before setting up an agent. Press `Ctrl+,` to open **Settings → Appearance** and choose your language and theme. If the interface opens in Chinese, select **外观 → 语言 → English**.
 
-You can download and update without signing in to GitHub or Game Sparker, and without installing the GitHub CLI. The sample projects, image tools and 3D previews work without an AI provider. External services may require an account or API key and may charge for requests.
+You can download and update without signing in to GitHub or SparkCrate, and without installing the GitHub CLI. The sample projects, image tools and 3D previews work without an AI provider. External services may require an account or API key and may charge for requests.
 
 ## Start a project
 
-Click the Game Sparker logo at the top left to return home. Pick a template or choose **New project** to work with an existing folder.
+Click the SparkCrate logo at the top left to return home. Pick a template or choose **New project** to work with an existing folder.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SidneyArt/GameSparker-Releases/81c6140bca4db45858af2d4a52e726c72d7bd1ef/images/templates-dark-en.png">
@@ -39,7 +48,7 @@ Click the Game Sparker logo at the top left to return home. Pick a template or c
 | **Candy Match-3** | Swap two candies in portrait mode and check the touch targets. |
 | **New project** | Open your own project folder and keep its existing configuration. |
 
-For a template, enter a name, choose **This device → Select Directory** and pick a **parent folder**. Game Sparker creates a new folder with the project name inside it. For an existing project, select the folder that already contains your files.
+For a template, enter a name, choose **This device → Select Directory** and pick a **parent folder**. SparkCrate creates a new folder with the project name inside it. For an existing project, select the folder that already contains your files.
 
 Open `index.html` in the asset library to run a template again. To match the layout above, right-click the **Asset library** tab, choose **Move to left pane** and keep the preview on the right.
 
@@ -77,7 +86,7 @@ Right-click empty space in the library and choose **New whiteboard**. Choose **A
 
 | Twenty separate sprites | The first four in motion |
 | --- | --- |
-| ![The first four sprites on the board are the stages of carrot growth](https://raw.githubusercontent.com/SidneyArt/GameSparker-Releases/81c6140bca4db45858af2d4a52e726c72d7bd1ef/images/grid-output.png) | <img src="https://raw.githubusercontent.com/SidneyArt/GameSparker-Releases/81c6140bca4db45858af2d4a52e726c72d7bd1ef/images/growth.gif" width="144" alt="A carrot sprouts and grows over a two-second loop exported from Game Sparker"> |
+| ![The first four sprites on the board are the stages of carrot growth](https://raw.githubusercontent.com/SidneyArt/GameSparker-Releases/81c6140bca4db45858af2d4a52e726c72d7bd1ef/images/grid-output.png) | <img src="https://raw.githubusercontent.com/SidneyArt/GameSparker-Releases/81c6140bca4db45858af2d4a52e726c72d7bd1ef/images/growth.gif" width="144" alt="A carrot sprouts and grows over a two-second loop exported from SparkCrate"> |
 
 Select the four images in the top row with `Shift`, choose **Frame animation → Compose GIF** and set **Frames per second** to 2. Preview and save to get the animation above. No generation service is needed.
 
@@ -101,7 +110,7 @@ Press `Ctrl+,` and select the host running the project under **Host configuratio
 
 | Settings page | What it controls |
 | --- | --- |
-| **Agent providers** | Conversations, image feedback and coding. Expand Game Sparker, connect a provider and select the models you want to use. |
+| **Agent providers** | Conversations, image feedback and coding. Expand SparkCrate, connect a provider and select the models you want to use. |
 | **Service models** | Automatic tagging and semantic search in the asset library. |
 | **Asset generation models** | Services for image, video, 3D and audio tasks. Expand a category and a provider, save its settings and choose a default model. |
 
@@ -150,7 +159,8 @@ Add a playtest note to `游戏设计.md` and press `Ctrl+Shift+G` to inspect the
 
 [Read about remote projects, extensions and shortcuts →](https://sidneyart.github.io/GameSparker-Releases/guide/workspace/)
 
-## Update Game Sparker
+<a id="update-game-sparker"></a>
+## Update SparkCrate
 
 The Windows client checks at startup and every two hours. Click the version number at the lower left to check manually. Review the release details, choose **Download in background**, then **Update later** or **Restart and update**. Save your work first.
 
