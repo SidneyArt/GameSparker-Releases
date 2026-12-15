@@ -2,6 +2,16 @@
 
 [前往下载](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.1.178](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.178)
+
+### 在模型列表中直接测试回复
+
+- 打开「设置 → 智能体供应商」，点击已启用模型旁的「测试」即可查看回复用时或失败原因。测试发送一条短消息，可能消耗额度。「检测连接」只读取连接状态和模型信息。
+- 模型超时、返回空内容、未切换到所选型号或达到请求限制时，会在对应模型旁提示原因。单次失败不再影响整个供应商的模型列表。
+- 改进 Windows 上 CodeBuddy Code 和 DeepSeek Harness 的启动检测。缺少程序时可打开官方安装页，缺少登录时会提示检查账号。
+- OpenCode 默认在应用内隔离全局 MCP 服务，减少会话卡住和回复无法结束的情况。可在「连接设置」中恢复加载。Claude Code 增加可选兼容模式，适用于要求系统消息位于开头的模型接口。
+- 资源打标与语义搜索可在保存前测试新配置。测试使用示例文字或程序生成的色块，不会上传项目素材。
+
 ## [v0.1.177](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.177)
 
 ### Codex 更新后可以直接重新连接
