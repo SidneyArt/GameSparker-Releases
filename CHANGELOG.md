@@ -2,6 +2,15 @@
 
 [前往下载](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.1.179](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.179)
+
+### 在白板上继续迭代素材
+
+- 选中白板里的素材交给 Agent 修改，完成后可在原节点旁对比新旧版本。发送前点击「放回白板」可换一张白板、关闭连线，或让本轮结果只留在会话和资源库。
+- 会话中单个成果只占一行。点击文件预览，点击「查看白板」定位。模型的 Blender 原工程和其他导出格式收在同一行的更多菜单中。
+- 素材模板带有可直接修改的示例提示词。添加项目文件时可跨多次搜索勾选，一次放入白板。
+- 拖动分组标题移动整组，双击标题重命名。在组内空白处拖动可框选节点，也能直接操作组内连线。按 F 聚焦选区，按 Ctrl+G 分组，按 Ctrl+Shift+G 取消分组并保留内容。
+
 ## [v0.1.178](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.178)
 
 ### 在模型列表中直接测试回复
