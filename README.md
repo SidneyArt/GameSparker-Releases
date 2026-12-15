@@ -1,6 +1,8 @@
 # Game Sparker 使用手册
 
-[产品首页](https://github.com/SidneyArt/GameSparker-Releases) · [下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md) · [English](./English.md)
+[English](./English.md) · **简体中文** · [官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/)
+
+[中文首页](./README.zh-CN.md) · [下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md)
 
 第一次打开 Game Sparker，可以先不接入任何 AI 服务。用内置工程玩一局，试着找到画面里的一张图、把它单独裁出来，再决定要不要交给 Agent 处理。
 

@@ -1,8 +1,10 @@
 # Game Sparker for Windows
 
+**English** · [简体中文](./README.md) · [Official website](https://sidneyart.github.io/GameSparker-Releases/) · [Product overview](https://github.com/SidneyArt/GameSparker-Releases)
+
 **Build and test a game alongside its artwork.** Game Sparker is a desktop workspace for game creators. Open a project folder, play an HTML prototype, inspect a sprite sheet or an animated model, and keep review notes with the files. You can bring an AI agent into the project when you need one.
 
-[Download for Windows x64](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [Release history](https://github.com/SidneyArt/GameSparker-Releases/releases) · [中文首页](https://github.com/SidneyArt/GameSparker-Releases) · [中文图文手册](./README.md)
+[Download for Windows x64](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [Assets and animation](./Assets.en.md) · [Agents and generation](./Models.en.md) · [Projects and updates](./Workspace.en.md)
 
 [Install](#install-and-choose-a-language) · [Play a template](#play-a-template) · [Crop a sprite](#extract-one-icon-without-changing-the-game) · [Inspect 3D assets](#check-a-model-in-motion) · [Connect a model](#choose-the-right-model-settings) · [Use the whiteboard](#work-from-a-reference-image) · [Save and update](#save-your-work-and-update)
 
@@ -44,7 +46,7 @@ Click **出售 · 16 金币**. On the first sale your balance should change from
 
 Right-click the **Asset library** tab and choose **Move to left pane**. Keep `index.html` on the right. Choose **Device size** to test a preset or custom viewport, then switch orientation. Check that the plot and shop controls are still easy to reach. Use **Preview on phone** on a trusted network for touch testing. Stop the preview afterwards and keep temporary links and QR codes private.
 
-![Chinese workspace showing seven files on the left and the running farm in a landscape preview on the right](./images/workspace-light.png)
+![English workspace showing seven files on the left and the running farm in a landscape preview on the right](./images/workspace-light-en.png)
 
 ## Extract one icon without changing the game
 
@@ -76,7 +78,7 @@ Create **Dawn and Dusk by the Window**, search for `睡猫.glb` in the library a
 
 | Inspect a frame | Compare material and geometry |
 | --- | --- |
-| ![Animated cat paused during the Lick forepaw clip with mesh statistics on the left](./images/model.png) | ![The same cat in a split base color, normal and wireframe view](./images/model-channels.png) |
+| ![Animated cat paused during the Lick forepaw clip with mesh statistics on the left](./images/animation-en.png) | ![The same cat with base color and wireframe displayed side by side](./images/mesh-en.png) |
 
 ## Choose the right model settings
 
@@ -100,7 +102,7 @@ Start a new Agent chat, select the model and try a short question. Other agents 
 
 Right-click empty space in the asset library and choose **New whiteboard**. Use **Add File** to place `Basket.png` on the board. Select it and choose **Generate from reference → Generate 3D model**. The arrow connects the input to a generation card.
 
-![The Chinese example shows a basket image linked to a 3D card, with a draft prompt and an example provider](./images/board-3d.png)
+![A basket image linked to a 3D card, with a draft prompt and an example provider](./images/board-3d-en.png)
 
 If the list is empty, choose **Configure models** and connect a compatible 3D service under **Asset generation models**. Save, return to the board and refresh the model list. Confirm the thumbnail, service and expected cost. For services that accept both text and images, describe the wooden slats, carrots and flat base. Submit once when ready.
 

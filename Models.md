@@ -1,6 +1,8 @@
 # 模型设置与白板
 
-[手册目录](./README.md) · [资产处理与预览](./Assets.md) · [版本管理、主机与维护](./Workspace.md) · [产品首页](https://github.com/SidneyArt/GameSparker-Releases)
+[English](./Models.en.md) · **简体中文** · [官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/)
+
+[手册目录](./README.md) · [资产处理与预览](./Assets.md) · [版本管理、主机与维护](./Workspace.md) · [中文首页](./README.zh-CN.md)
 
 这次有两个任务。第一个是把“玩家忘了拾取菜筐”交给 Agent 分析。第二个是拿刚裁出来的 PNG，在白板上准备一个 3D 道具。前者需要会话模型，后者需要对应的生成服务。只想整理想法时，白板也可以单独使用。
 

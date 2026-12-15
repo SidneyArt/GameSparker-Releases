@@ -1,6 +1,8 @@
 # 资产处理与预览
 
-[手册目录](./README.md) · [模型设置与白板](./Models.md) · [版本管理、主机与维护](./Workspace.md) · [产品首页](https://github.com/SidneyArt/GameSparker-Releases)
+[English](./Assets.en.md) · **简体中文** · [官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/)
+
+[手册目录](./README.md) · [模型设置与白板](./Models.md) · [版本管理、主机与维护](./Workspace.md) · [中文首页](./README.zh-CN.md)
 
 在[第一章](./README.md#收获第一筐胡萝卜)里，玩家要在收获后再点一次菜筐。我们来找出这张图，把需要改善的地方标出来，再从原图中拆出一个能单独使用的图标。下面的查找、批注、裁剪和预览练习均可在未接入 AI 的情况下进行。
 

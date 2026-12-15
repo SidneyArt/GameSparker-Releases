@@ -1,5 +1,7 @@
 # 版本管理、主机与维护
 
+[English](./Workspace.en.md) · **简体中文** · [官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/)
+
 [手册目录](./README.md) · [资产处理与预览](./Assets.md) · [模型设置与白板](./Models.md) · [下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)
 
 本章从一次小改动开始。把刚才的试玩结果记进设计文档，在版本管理中检查修改范围，再决定是否提交。只在本机使用的读者可以跳过 SSH 部分。
