@@ -2,6 +2,15 @@
 
 [前往下载](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.1.177](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.177)
+
+### Codex 更新后可以直接重新连接
+
+- 修复 Windows 更新 Codex 后，Game Sparker 仍然尝试启动旧版程序，导致账号和模型列表都无法读取的问题。新建会话、扫描智能体和使用 Codex Image 时也会查找当前安装的版本。
+- 如果更新时连接中断，请等 Codex 更新完成，在“设置 → 智能体供应商 → Codex”中点击“重新检测”。已有登录仍然有效时，无需重新绑定。
+- 连接失败时，设置页会区分找不到程序、执行权限不足、启动超时和无法读取登录状态，避免将连接异常显示成“尚未绑定 Codex”。
+- 修复 Windows 上 Codex Image 已经返回图片，却因为临时目录仍被占用而提示生成失败的问题。
+
 ## [v0.1.176](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.176)
 
 ### 修复 Windows 更新后仍是旧版的问题
