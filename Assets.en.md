@@ -67,7 +67,7 @@ Click **Save and add to whiteboard**. The files are numbered from left to right,
 
 <img src="./images/frames.png" width="650" alt="Compose GIF shows the four stages in order and a rate of two frames per second">
 
-The example below was exported by Game Sparker. You can also [open the GIF separately](./images/growth.gif).
+The example below was exported by SparkCrate. You can also [open the GIF separately](./images/growth.gif).
 
 <p align="center"><img src="./images/growth.gif" width="144" alt="A carrot grows from bare soil in a two-second loop"></p>
 

@@ -1,10 +1,19 @@
-# Game Sparker 使用手册
+# SparkCrate 使用手册
 
 [English](./English.md) · **简体中文** · [官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/)
 
 [中文首页](./README.zh-CN.md) · [下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md)
 
-第一次打开 Game Sparker，可以先不接入任何 AI 服务。用内置工程玩一局，试着找到画面里的一张图、把它单独裁出来，再决定要不要交给 Agent 处理。
+SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作台。每个项目分别管理素材、白板与会话。可以从一组插画、一张空白白板或一个游戏原型开始。
+
+## 从一张图开始
+
+1. 新建或打开项目，把一张图片拖进资产库。按名称、标签或属性筛选。下次启动会直接回到最近成功打开的项目资产库。
+2. 选一张图进入「AI 制作」，选择模型、四份结果和「仅预览」。对比第二张与原图，再决定存为新资产还是放上白板。支持版本的项目也可以保存新版本。
+3. 需要复用时，在「取材」选择另一个项目的具体版本。可复制独立副本、仅用作 AI 参考或以快照放入白板，源项目保持独立。
+4. 可选添加游戏、动画或剪辑等外部工程。交付副本后在相应工具内导入，再把成品拖回资产库。解除入口保留外部文件。
+
+原 Game Sparker 已更名为 SparkCrate。已有项目、资料与更新设置沿用原位置，安装包保留原文件名。本版不新增会员或激活要求，自选模型和算力按提供方规则使用。部分教程截图来自早期版本。
 
 | 你想做什么 | 从哪里开始 |
 | --- | --- |
@@ -20,16 +29,16 @@
 ### 在 Windows 上安装
 
 1. 打开[最新正式版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)，展开页面下方的 **Assets**，下载名称以 `GameSparker-Setup-` 开头、以 `.exe` 结尾的安装程序。此安装包适用于 64 位 Windows（x64）。
-2. 运行安装程序，按向导完成安装，打开 **Game Sparker**。`windows-x64.json` 供客户端检查更新，GitHub 列出的 **Source code** 压缩包也不用于安装。
-3. 在新手引导中点 **跳过**，即可先体验模板。准备接入模型时，可回到 **设置 → 新手引导**，或直接打开[智能体供应商](./Models.md#选择会话模型)。
+2. 运行安装程序，按向导完成安装，打开 **SparkCrate**。`windows-x64.json` 供客户端检查更新，GitHub 列出的 **Source code** 压缩包也不用于安装。
+3. 首次可直接进入主页，选普通项目或模板。准备接入模型时，可回到 **设置 → 新手引导**，或直接打开[智能体供应商](./Models.md#选择会话模型)。
 
 ![新手引导第一步，左边介绍工作区，右下角可以跳过或开始连接 Agent](./images/welcome.png)
 
-下载和更新客户端无需 GitHub 账号、GitHub 命令行工具或 Game Sparker 账号。使用第三方模型、外部 Agent、远程主机或版本仓库时，各服务可能要求单独登录或授权。
+下载和更新客户端无需 GitHub 账号、GitHub 命令行工具或 SparkCrate 账号。使用第三方模型、外部 Agent、远程主机或版本仓库时，各服务可能要求单独登录或授权。
 
 ### 先选一个可试玩的模板
 
-点左上角的 Game Sparker 标志回到主页，在 **从模板开始创作** 下选择工程。
+点左上角的 SparkCrate 标志回到主页，在 **从模板开始创作** 下选择工程。
 
 ![模板工程从左到右为像素农场、窗畔晨昏和糖果三消](./images/templates-light.png)
 

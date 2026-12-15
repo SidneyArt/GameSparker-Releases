@@ -20,7 +20,7 @@ Check what you are sending and how the provider charges. A request may include p
 
 ## Connect an agent
 
-1. Under **Agent providers**, expand **Game Sparker** and enable it. Use **Quick connect** if a suitable preset is available. For manual setup choose **Add Model Vendor**.
+1. Under **Agent providers**, expand **SparkCrate** and enable it. Use **Quick connect** if a suitable preset is available. For manual setup choose **Add Model Vendor**.
 2. Enter a display name and provider ID. Use the API endpoint, protocol and credentials specified by the provider.
 3. Choose **Get Available Models**. If the service does not publish a list, add a model manually. Copy its exact model ID and give it a recognizable name.
 4. Match input types and context limits to the actual model. To discuss screenshots or annotations, select a model that accepts images and enable image input.
@@ -88,7 +88,7 @@ Open **Generate assets** in the whiteboard toolbar. Choices vary with the config
 
 | Task | What to prepare |
 | --- | --- |
-| Text | A writing brief or reference notes, with a Game Sparker text model |
+| Text | A writing brief or reference notes, with a SparkCrate text model |
 | Image | A description and optional references. Say whether you want an edit or a new composition |
 | Video | Subject, movement, duration and aspect ratio. First and last frame mode takes up to two images |
 | 3D model | The image or text accepted by the provider, with one clear subject |

@@ -1,16 +1,25 @@
-# Game Sparker
+# SparkCrate
 
 [English](https://github.com/SidneyArt/GameSparker-Releases) · **简体中文**
 
 [官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/) · **[下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)** · [中文图文手册](./README.md) · [更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md) · [历史版本](https://github.com/SidneyArt/GameSparker-Releases/releases)
 
-Game Sparker 是面向游戏开发者、美术和策划的 Windows 桌面工作区。它把游戏试玩、素材处理、AI 助手（Agent）和版本管理放在同一扇窗口里。
+SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作台。每个项目分别管理素材、白板与会话。可以从一组插画、一张空白白板或一个游戏原型开始。
+
+## 从一张图开始
+
+1. 新建或打开项目，把一张图片拖进资产库。按名称、标签或属性筛选。下次启动会直接回到最近成功打开的项目资产库。
+2. 选一张图进入「AI 制作」，选择模型、四份结果和「仅预览」。对比第二张与原图，再决定存为新资产还是放上白板。支持版本的项目也可以保存新版本。
+3. 需要复用时，在「取材」选择另一个项目的具体版本。可复制独立副本、仅用作 AI 参考或以快照放入白板，源项目保持独立。
+4. 可选添加游戏、动画或剪辑等外部工程。交付副本后在相应工具内导入，再把成品拖回资产库。解除入口保留外部文件。
+
+原 Game Sparker 已更名为 SparkCrate。已有项目、资料与更新设置沿用原位置，安装包保留原文件名。本版不新增会员或激活要求，自选模型和算力按提供方规则使用。部分教程截图来自早期版本。
 
 你可以从模板开始，也可以打开自己的项目文件夹。比如，试玩时发现玩家总是漏掉一个道具，就在旁边的资产库里找到它，在图上圈出问题，交给 Agent 协助修改。回到游戏里验证效果，再决定要提交哪些改动。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/workspace.png">
-  <img src="./images/workspace-light.png" alt="Game Sparker 分屏工作区。左侧是像素农场的素材，右侧正在横屏试玩，1 号地的胡萝卜已经成熟">
+  <img src="./images/workspace-light.png" alt="SparkCrate 分屏工作区。左侧是像素农场的素材，右侧正在横屏试玩，1 号地的胡萝卜已经成熟">
 </picture>
 
 *同一个《像素农场》工程。左边是农夫、地块和道具图集，右边是正在运行的游戏。*
@@ -20,14 +29,14 @@ Game Sparker 是面向游戏开发者、美术和策划的 Windows 桌面工作�
 ## 下载安装
 
 1. 打开 **[最新正式版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)**，在 **Assets** 中下载 `GameSparker-Setup-<版本号>.exe`。如果只看到标题，点 **Assets** 展开附件。
-2. 运行安装程序，按向导完成安装，打开 **Game Sparker**。`windows-x64.json` 供应用检查更新，**Source code** 压缩包也不需要下载。
-3. 第一次打开时，可以在新手引导点 **跳过**，直接体验本机模板。稍后按 `Ctrl+,` 打开设置，可以切换语言、调整深浅色主题，或重新进入新手引导。
+2. 运行安装程序，按向导完成安装，打开 **SparkCrate**。`windows-x64.json` 供应用检查更新，**Source code** 压缩包也不需要下载。
+3. 首次可直接新建工程、打开项目或体验本机模板。稍后按 `Ctrl+,` 打开设置，可以切换语言、调整深浅色主题，或重新进入新手引导。
 
-**下载和更新无需登录 GitHub 或 Game Sparker，也不用安装 GitHub 命令行工具。** 试玩内置工程、查看图集、裁图和检查模型都可以先不接入 AI。第三方模型和远程服务可能需要自己的账号、密钥或额度。
+**下载和更新无需登录 GitHub 或 SparkCrate，也不用安装 GitHub 命令行工具。** 试玩内置工程、查看图集、裁图和检查模型都可以先不接入 AI。第三方模型和远程服务可能需要自己的账号、密钥或额度。
 
 ## 创建工程
 
-点击左上角的 Game Sparker 标志回到主页。第一次用，建议从**像素农场**开始。
+点击左上角的 SparkCrate 标志回到主页。第一次用，建议从**像素农场**开始。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./images/templates.png">
@@ -105,7 +114,7 @@ Game Sparker 是面向游戏开发者、美术和策划的 Windows 桌面工作�
 
 | 设置入口 | 使用场景与操作 |
 | --- | --- |
-| **智能体供应商** | 对话、读图、改代码。展开 Game Sparker，选 **快捷接入** 或 **添加模型供应商**，按服务要求配置后勾选会话模型 |
+| **智能体供应商** | 对话、读图、改代码。展开 SparkCrate，选 **快捷接入** 或 **添加模型供应商**，按服务要求配置后勾选会话模型 |
 | **服务模型** | 自动打标、按描述找素材。展开 **资源打标** 或 **语义搜索**，连接相应的视觉或向量服务 |
 | **资源生成模型** | 生成图像、视频、3D 和音频。先展开类型，再展开服务商，填写配置、启用并保存，选择默认模型 |
 

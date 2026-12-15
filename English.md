@@ -1,8 +1,17 @@
-# Game Sparker for Windows
+# SparkCrate for Windows
 
 **English** · [简体中文](./README.md) · [Official website](https://sidneyart.github.io/GameSparker-Releases/) · [Product overview](https://github.com/SidneyArt/GameSparker-Releases)
 
-**Build and test a game alongside its artwork.** Game Sparker is a desktop workspace for game creators. Open a project folder, play an HTML prototype, inspect a sprite sheet or an animated model, and keep review notes with the files. You can bring an AI agent into the project when you need one.
+SparkCrate is a Windows workspace for managing digital assets and creating with AI. Keep each project’s files, boards and conversations together. You can start with a folder of artwork, a blank board or a game prototype.
+
+## Start with one image
+
+1. Open a project and drop an image into the library. Search by name, tag or media property. The next time you launch the app, it opens the library of your last successful project.
+2. Select an image and open AI Studio. Choose a model, request four results and select Preview only. Compare the second image with the original, then save it as a new asset or place it on the whiteboard. A versioned project can keep a new version of the original.
+3. To reuse a file, choose a version from another project. Copy it, attach it as a reference or keep a snapshot on the board. The original project stays separate.
+4. Add optional shortcuts to a game, animation or video project. Export a copy, import it with the appropriate tool and bring the finished file back to the library. Removing a shortcut leaves the external files in place.
+
+The desktop app was previously called Game Sparker. Existing project data and update settings stay in place. The installer keeps its original filename for compatibility. There is no new membership or activation step. Model and compute providers may charge for their services. Earlier screenshots show the previous name.
 
 [Download for Windows x64](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [Assets and animation](./Assets.en.md) · [Agents and generation](./Models.en.md) · [Projects and updates](./Workspace.en.md)
 
@@ -11,7 +20,7 @@
 ## Install and choose a language
 
 1. Open the [latest release](https://github.com/SidneyArt/GameSparker-Releases/releases/latest). Under **Assets**, download the Windows installer named `GameSparker-Setup-<version>.exe`. The JSON file is for the updater. GitHub’s source archives do not contain the desktop installer.
-2. Run the installer and open Game Sparker. You can skip the first-run connection steps to explore the templates. Downloads and app updates require no GitHub account, GitHub CLI or Game Sparker sign-in.
+2. Run the installer and open SparkCrate. Explore the library and templates before setting up a model if you wish. Downloads and app updates require no GitHub account, GitHub CLI or SparkCrate sign-in.
 3. To switch from Chinese, press `Ctrl+,` and select **外观 → 语言 → English**. The same screen lets you change the theme and adjust the font sizes for the workspace, agent and Markdown preview.
 
 ![English appearance settings showing language, theme and the three font size controls](./images/preferences-en.png)
@@ -90,7 +99,7 @@ Press `Ctrl+,` and select the host that runs the project under **Host configurat
 | **Service models** | Asset tagging and semantic search |
 | **Asset generation models** | Image editing, image generation, video, 3D and audio services |
 
-Under **Agent providers → Game Sparker**, use an available preset or **Add Model Vendor**. Enter the provider’s API endpoint, protocol and required credentials. Choose **Get Available Models** or enter an exact model ID manually. Save, then enable only the models you want to see in the chat menu. Pick an image-capable model for visual notes. A model count shows what is enabled. It does not verify account access or availability.
+Under **Agent providers → SparkCrate**, use an available preset or **Add Model Vendor**. Enter the provider’s API endpoint, protocol and required credentials. Choose **Get Available Models** or enter an exact model ID manually. Save, then enable only the models you want to see in the chat menu. Pick an image-capable model for visual notes. A model count shows what is enabled. It does not verify account access or availability.
 
 ![Two of three example models are checked. The host still reports that the provider is not ready.](./images/providers.png)
 
@@ -122,4 +131,4 @@ If an older installation cannot update, close it and run the installer from the 
 
 ---
 
-[Download Game Sparker](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [All releases](https://github.com/SidneyArt/GameSparker-Releases/releases) · [中文图文手册](./README.md)
+[Download SparkCrate](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [All releases](https://github.com/SidneyArt/GameSparker-Releases/releases) · [中文图文手册](./README.md)
