@@ -2,6 +2,16 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.6](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.6)
+
+### 资源预览与会话设置
+
+- 长图和透明素材默认显示完整原图。带有序列帧标识的动画仍可自动播放，其他符合切帧条件的图片可以手动切换预览。
+- 资源网格随面板宽度调整列数，文件夹和素材使用方形缩略图。
+- 在同一项目中，新建会话或切回模型时，恢复上次为该模型选择的推理强度、速度和权限。已有会话保留自己的配置。
+- 糖果三消模板为竖屏手机的前置摄像头预留了空间，标题可以完整显示。
+- 在应用设置中打开“关于 SparkCrate”，即可查看当前版本、检查软件更新或重新打开新手引导。
+
 ## [v0.2.5](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.5)
 
 ### 从一份分层稿交付一组作品
