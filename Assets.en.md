@@ -1,8 +1,8 @@
 # Assets and animation
 
-**English** · [简体中文](./Assets.md) · [Official website](https://sidneyart.github.io/GameSparker-Releases/)
+**English** · [简体中文](./Assets.md) · [Official website](https://sidneyart.github.io/SparkCrate-Releases/)
 
-[First project](./English.md) · [Agents and generation](./Models.en.md) · [Projects and updates](./Workspace.en.md) · [Product overview](https://github.com/SidneyArt/GameSparker-Releases)
+[First project](./English.md) · [Agents and generation](./Models.en.md) · [Projects and updates](./Workspace.en.md) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 
 You can do every editing exercise in this chapter using the files in the built-in templates. Start in **Pixel Farm**. You will find the basket from the first harvest, mark a playtest issue and turn four stages of growth into a short animation.
 
@@ -53,7 +53,7 @@ The **Small tool** menu also offers the pixel art editor, outline editor and chr
 
 ## Split a sheet and make a GIF
 
-Right-click empty space in the library, choose **New whiteboard**, then use **Add File** to bring in the full atlas. Click the image and choose **Split grid**. Enter **4 columns** and **5 rows**. The preview should show 20 outputs and the lines should fall between the icons.
+Right-click empty space in the library, choose **New whiteboard**, then right-click the empty board and choose **Add media or other files** to bring in the full atlas. Click the image and choose **Split grid**. Enter **4 columns** and **5 rows**. The preview should show 20 outputs and the lines should fall between the icons.
 
 <img src="./images/grid.png" width="650" alt="Four columns and five rows on the original atlas. The blue lines separate twenty icons.">
 

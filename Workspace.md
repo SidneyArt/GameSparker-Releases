@@ -1,8 +1,8 @@
 # 版本管理、主机与维护
 
-[English](./Workspace.en.md) · **简体中文** · [官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/)
+[English](./Workspace.en.md) · **简体中文** · [官方网站](https://sidneyart.github.io/SparkCrate-Releases/zh/)
 
-[手册目录](./README.md) · [资产处理与预览](./Assets.md) · [模型设置与白板](./Models.md) · [下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)
+[手册目录](./README.md) · [资产处理与预览](./Assets.md) · [模型设置与白板](./Models.md) · [下载 Windows x64 版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)
 
 本章从一次小改动开始。把刚才的试玩结果记进设计文档，在版本管理中检查修改范围，再决定是否提交。只在本机使用的读者可以跳过 SSH 部分。
 
@@ -29,7 +29,7 @@
 
 ## 使用 SVN
 
-- **从仓库开始**，在主页点 **新建工程**，版本管理选择 **SVN**，填写仓库地址，选择空目录检出。使用已有工作副本时，选择它的根目录并核对仓库地址。
+- **从仓库开始**，在主页点 **新建项目**，版本管理选择 **SVN**，填写仓库地址，选择空目录检出。使用已有工作副本时，选择它的根目录并核对仓库地址。
 - **工程已经打开**，到 **版本管理** 点 **连接 SVN**。已经连接的工程可在 **连接设置** 中核对地址。执行主机需要可用的 SVN 客户端及相应仓库权限。
 - **提交前**，先浏览工作副本变更，按团队流程更新并处理冲突。勾选要提交的文件，填写说明，确认后提交。SVN 提交会写入所连接的仓库。
 
@@ -66,14 +66,14 @@
 
 ## 更新客户端
 
-Windows 客户端启动时会静默检查，运行期间每 2 小时再检查一次。需要主动确认时，点左下角版本号，进入 **软件更新 → 检查更新**。图中版本仅用于展示入口，当前发行版请看[下载页](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)。
+Windows 客户端启动时会静默检查，运行期间每 2 小时再检查一次。需要主动确认时，打开设置，进入 **软件更新 → 检查更新**。图中版本仅用于展示入口，当前发行版请看[下载页](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)。
 
 <img src="./images/updates.png" width="460" alt="软件更新弹窗，标题旁是已安装版本，下方可展开更新内容、打开 GitHub 版本页或检查更新">
 
 1. 发现新版后，核对目标版本、安装包大小和更新内容，选 **后台下载**。可以继续工作，也可 **取消下载**。失败时按提示重试。
 2. 下载完成后，客户端会核对更新清单签名、版本、文件大小和 SHA-256。若提示校验失败，请重新下载，不要运行校验失败的文件。
 3. 仍有文档、白板、会话草稿或配置未处理时选 **稍后更新**，客户端会保留已验证的安装包。保存工作，等文件处理结束，再选 **立即重启更新**。
-4. 重启后看左下角版本号，与下载页版本核对。若旧版一直找不到更新，或重启后仍显示旧号，保存工作并完全退出程序，从[最新发布页](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)下载新的 `GameSparker-Setup-版本号.exe` 手动安装一次。随后从新安装的入口启动，排除旧快捷方式仍指向另一份程序的情况。
+4. 重启后在「设置 → 软件更新」中查看版本号，与下载页版本核对。若旧版一直找不到更新，或重启后仍显示旧号，保存工作并完全退出程序，从[最新发布页](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)下载新的 `GameSparker-Setup-版本号.exe` 手动安装一次。随后从新安装的入口启动，排除旧快捷方式仍指向另一份程序的情况。
 
 ## 常用快捷键
 
@@ -138,4 +138,4 @@ Windows 客户端启动时会静默检查，运行期间每 2 小时再检查一
 
 ---
 
-[← 模型设置与白板](./Models.md) · [回到手册目录](./README.md) · [查看更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md)
+[← 模型设置与白板](./Models.md) · [回到手册目录](./README.md) · [查看更新日志](https://github.com/SidneyArt/SparkCrate-Releases/blob/main/CHANGELOG.md)

@@ -1,17 +1,18 @@
 # SparkCrate
 
-[English](https://github.com/SidneyArt/GameSparker-Releases) · **简体中文**
+[English](https://github.com/SidneyArt/SparkCrate-Releases) · **简体中文**
 
-[官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/) · **[下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)** · [中文图文手册](./README.md) · [更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md) · [历史版本](https://github.com/SidneyArt/GameSparker-Releases/releases)
+[官方网站](https://sidneyart.github.io/SparkCrate-Releases/zh/) · **[下载 Windows x64 版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)** · [中文图文手册](./README.md) · [更新日志](https://github.com/SidneyArt/SparkCrate-Releases/blob/main/CHANGELOG.md) · [历史版本](https://github.com/SidneyArt/SparkCrate-Releases/releases)
 
 SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作台。每个项目分别管理素材、白板与会话。可以从一组插画、一张空白白板或一个游戏原型开始。
 
 ## 从一张图开始
 
-1. 新建或打开项目，把一张图片拖进资产库。按名称、标签或属性筛选。下次启动会直接回到最近成功打开的项目资产库。
-2. 选一张图进入「AI 制作」，选择模型、四份结果和「仅预览」。对比第二张与原图，再决定存为新资产还是放上白板。支持版本的项目也可以保存新版本。
-3. 需要复用时，在「取材」选择另一个项目的具体版本。可复制独立副本、仅用作 AI 参考或以快照放入白板，源项目保持独立。
-4. 可选添加游戏、动画或剪辑等外部工程。交付副本后在相应工具内导入，再把成品拖回资产库。解除入口保留外部文件。
+1. 打开项目，把图片拖入资产库。每份文件对应一张卡片。按名称、颜色、类型或标签查找。再次启动会回到上次成功打开的项目资产库。
+2. 右键一张图片，点「AI 制作」。也可以点标签栏「＋」打开空白制作页。配置自己的模型后，选择「仅预览」，比较几种方案，再另存为资产或放入白板。启用版本管理的项目还可以保存新版本。
+3. 单选或框选素材，右键选择「复制到项目…」或「移动到项目…」。选目标项目和文件夹。同名文件会自动编号，移动前先核对副本。只传递当前文件，不带标签和版本历史。
+4. 只想参考时，在目标项目的资产库空白处右键，选「从其他项目取用」，选择具体版本。可附到 AI 制作、拷贝独立文件，或作为白板快照。来源和目标仍各自独立。
+5. 通过「快捷入口」旁的「＋」打开「外部工程与交付」，按需添加引擎、动画、剪辑工程或文件夹。交付副本后由原工具导入，成品可拖回资产库。解除关联保留外部文件。
 
 原 Game Sparker 已更名为 SparkCrate。已有项目、资料与更新设置沿用原位置，安装包保留原文件名。本版不新增会员或激活要求，自选模型和算力按提供方规则使用。部分教程截图来自早期版本。
 
@@ -26,11 +27,42 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 [下载安装](#下载安装) · [创建工程](#创建工程) · [第一次试玩](#第一次试玩) · [处理素材](#处理素材) · [批注与 Agent](#用批注和-agent-沟通) · [白板与生成](#白板与生成) · [3D 预览](#查看-3d-模型) · [版本管理](#版本管理) · [更新与常见问题](#更新与常见问题)
 
+
+## 从一份可以编辑的作品开始
+
+在主页选模板，选择父目录并创建项目。素材、编辑页和成品随项目保存。三个新模板都可以离线使用，无需连接模型。
+
+### 云端邮差
+
+项目包含主视觉、角色三视图、设定手册和人物卡。改角色名、航线、寄语和色卡，或替换两张原画，再保存一张 1800 × 1820 的 PNG。
+
+![修改角色卡与配色。](./images/sky-post-zh.webp)
+
+### 柚光气泡
+
+从日光静物和透明商品图开始，改主标题与色彩，切换横幅、方图或竖版海报。分别保存 PNG，与项目中的三张样稿比较。
+
+![用一组商品图做三种版式。](./images/yuzu-campaign-zh.webp)
+
+### 潮汐电台
+
+项目带有 24 秒原创配乐、鼓组、贝斯、电钢琴、旋律分轨和封面。用 M 静音、S 独奏，调平各轨音量，保存 44.1 kHz 双声道 WAV。
+
+![试听四条分轨，导出混音。](./images/tide-radio-zh.webp)
+
+在资产库双击根目录的 index.html 可以重新打开编辑页。保存按钮会添加一份成品，关闭前记得保存。模板中的输入框和混音滑块不会自动写回源文件。
+
+
+![在制作标签页修改一张插画](./images/studio-zh.webp)
+
+![复制到项目](./images/copy-zh.webp)
+
+
 ## 下载安装
 
-1. 打开 **[最新正式版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)**，在 **Assets** 中下载 `GameSparker-Setup-<版本号>.exe`。如果只看到标题，点 **Assets** 展开附件。
+1. 打开 **[最新正式版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)**，在 **Assets** 中下载 `GameSparker-Setup-<版本号>.exe`。如果只看到标题，点 **Assets** 展开附件。
 2. 运行安装程序，按向导完成安装，打开 **SparkCrate**。`windows-x64.json` 供应用检查更新，**Source code** 压缩包也不需要下载。
-3. 首次可直接新建工程、打开项目或体验本机模板。稍后按 `Ctrl+,` 打开设置，可以切换语言、调整深浅色主题，或重新进入新手引导。
+3. 首次可直接新建项目、打开项目或体验本机模板。稍后按 `Ctrl+,` 打开设置，可以切换语言、调整深浅色主题，或重新进入新手引导。
 
 **下载和更新无需登录 GitHub 或 SparkCrate，也不用安装 GitHub 命令行工具。** 试玩内置工程、查看图集、裁图和检查模型都可以先不接入 AI。第三方模型和远程服务可能需要自己的账号、密钥或额度。
 
@@ -38,17 +70,14 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 点击左上角的 SparkCrate 标志回到主页。第一次用，建议从**像素农场**开始。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./images/templates.png">
-  <img src="./images/templates-light.png" alt="从模板开始创作，依次为像素农场、窗畔晨昏、糖果三消，右上角可新建工程">
-</picture>
+![SparkCrate 主页上的六个模板工程](./images/start-zh.webp)
 
 | 主页入口 | 建议先试一件事 |
 | --- | --- |
 | **像素农场** | 走一遍种植和出售流程，拆出一张道具图 |
 | **窗畔晨昏** | 改变 3D 场景光照，查看睡猫的动作和贴图 |
 | **糖果三消** | 在竖屏下交换糖果，检查触控和布局 |
-| **新建工程** | 选择现有工程根目录，保留目录现状，打开自己的文件 |
+| **新建项目** | 选择现有工程根目录，保留目录现状，打开自己的文件 |
 
 **用模板建项目**，填入项目名称，例如“夏日农场”，选 **本机 → 选择目录**，指定一个**父目录**。只想试玩时，版本管理保持 **不启用**，点 **创建模板工程**。应用会在父目录下新建同名文件夹。已有工程则选择工程目录本身。
 
@@ -84,7 +113,7 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 ### 再做一段两秒动画
 
-想一次拆出整张图集，可以在资产库右键 **新建白板**。用 **添加文件** 放入原图集，选中它，点 **宫格切分**。输入 **4 列、5 行**，确认预览对齐后选 **保存并添加到白板**，就能得到 20 张小图。
+想一次拆出整张图集，可以在资产库右键 **新建白板**。右键白板空白处，选择 **添加媒体或其他文件** 放入原图集，选中它，点 **宫格切分**。输入 **4 列、5 行**，确认预览对齐后选 **保存并添加到白板**，就能得到 20 张小图。
 
 | 白板上的拆分结果 | 前四张合成的 GIF |
 | --- | --- |
@@ -128,7 +157,7 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 白板是保存在工程里的 `.canvas` 文件。你可以把文字说明、参考图和不同方案摆在一起，用连线标明谁引用了哪份素材。只做整理时，无需发送生成请求。
 
-1. 在资产库空白处右键，选 **新建白板**。点顶部 **添加文件**，放入刚裁好的 `菜筐.png`。
+1. 在资产库空白处右键，选 **新建白板**。右键白板空白处，选择 **添加媒体或其他文件**，放入刚裁好的 `菜筐.png`。
 2. 选中图片，点 **引用并生成 → 生成 3D 模型**。图片会连到一张生成卡片。
 3. 核对参考图、说明和模型。没有可用模型时点 **配置模型**。若服务支持文字提示，可以描述木板、叶片和底面。确认后在卡片上点 **生成**，完成后用 **查看结果** 找到输出。
 
@@ -165,11 +194,11 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 ## 更新与常见问题
 
-Windows 客户端启动时会静默检查更新，之后每两小时检查一次。也可以点左下角版本号，选 **检查更新**。有新版时可先看版本号、大小和说明，选择 **后台下载**。下载完成后，保存手头工作再点 **立即重启更新**，或选 **稍后更新** 保留安装包。
+Windows 客户端启动时会静默检查更新，之后每两小时检查一次。也可以打开「设置 → 软件更新」，选 **检查更新**。有新版时可先看版本号、大小和说明，选择 **后台下载**。下载完成后，保存手头工作再点 **立即重启更新**，或选 **稍后更新** 保留安装包。
 
 <img src="./images/updates.png" width="460" alt="软件更新弹窗显示当前版本、更新内容、在 GitHub 查看版本和检查更新">
 
-**更新后版本号没变怎么办？** 先完全退出旧程序，从[最新发布页](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)下载对应的 `.exe` 手动安装一次。从新安装的入口启动，再核对左下角版本号。旧版无法检查更新时也可用这个方法。
+**更新后版本号没变怎么办？** 先完全退出旧程序，从[最新发布页](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)下载对应的 `.exe` 手动安装一次。从新安装的入口启动，再在「设置 → 软件更新」核对版本号。旧版无法检查更新时也可用这个方法。
 
 **生成中断，要重新付费生成吗？** 先看卡片状态。查询中断用 **重新查询**，已有结果待下载用 **重新下载**，未保存用 **重新保存**。如果服务商返回的地址无效，先核对原任务，不要连续提交。[按提示查找恢复办法](./Models.md#生成中断后怎么办)
 
@@ -177,6 +206,6 @@ Windows 客户端启动时会静默检查更新，之后每两小时检查一次
 
 ---
 
-*插图来自 Windows 版 v0.1.176 的内置模板和演示工程。版本号以[最新正式版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)为准。*
+*插图来自 SparkCrate 0.2.1 和早期示例工程。版本号以[最新正式版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)为准。*
 
-[下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [完整图文手册](./README.md) · [English](https://github.com/SidneyArt/GameSparker-Releases) · [更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md)
+[下载 Windows x64 版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [完整图文手册](./README.md) · [English](https://github.com/SidneyArt/SparkCrate-Releases) · [更新日志](https://github.com/SidneyArt/SparkCrate-Releases/blob/main/CHANGELOG.md)

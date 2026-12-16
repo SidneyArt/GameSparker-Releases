@@ -1,8 +1,8 @@
 # Projects and updates
 
-**English** · [简体中文](./Workspace.md) · [Official website](https://sidneyart.github.io/GameSparker-Releases/)
+**English** · [简体中文](./Workspace.md) · [Official website](https://sidneyart.github.io/SparkCrate-Releases/)
 
-[First project](./English.md) · [Assets and animation](./Assets.en.md) · [Agents and generation](./Models.en.md) · [Product overview](https://github.com/SidneyArt/GameSparker-Releases)
+[First project](./English.md) · [Assets and animation](./Assets.en.md) · [Agents and generation](./Models.en.md) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 
 A playtest can lead to changes in several files. Keep a record of the behavior you tested, review the changes and save a version you can return to.
 
@@ -58,14 +58,14 @@ Only install extensions you trust. Review requests for project access or permiss
 
 ## Update the Windows app
 
-The client checks at startup and every two hours. Click the version number in the lower left and select **Check for updates** to check manually. The screenshot shows an example installed version. For the current release, use the [download page](https://github.com/SidneyArt/GameSparker-Releases/releases/latest).
+The client checks at startup and every two hours. Open Settings → Software update and choose **Check for updates** to check manually. The screenshot shows an example installed version. For the current release, use the [download page](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest).
 
 <img src="./images/updates-en.png" width="460" alt="Software update dialog with a version number, release notes and Check for updates">
 
 1. Check the release notes, version and installer size. Choose **Download in background**. You can cancel the transfer or retry after a failure.
 2. The updater checks the signed manifest, file size, version and SHA-256. If verification fails, download again. Do not run a file that failed verification.
 3. Choose **Update later** to keep the verified installer while you finish your work. Save documents, chat drafts, board edits and settings. Wait for pending file operations, then choose **Restart and update**.
-4. After relaunch, check the version in the lower left. If an old installation cannot update, close the app completely and run the installer from the [latest public release](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) once. Open the new installation and check that any existing shortcut points to it.
+4. After relaunch, check the version under Settings → Software update. If an old installation cannot update, close the app completely and run the installer from the [latest public release](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) once. Open the new installation and check that any existing shortcut points to it.
 
 ## Keyboard shortcuts
 
@@ -123,4 +123,4 @@ Record the app version, template or file type, steps, expected result and what h
 
 ---
 
-[← Agents and generation](./Models.en.md) · [Back to the first project](./English.md) · [Release history](https://github.com/SidneyArt/GameSparker-Releases/releases)
+[← Agents and generation](./Models.en.md) · [Back to the first project](./English.md) · [Release history](https://github.com/SidneyArt/SparkCrate-Releases/releases)

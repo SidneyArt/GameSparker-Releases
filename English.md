@@ -1,37 +1,69 @@
 # SparkCrate for Windows
 
-**English** · [简体中文](./README.md) · [Official website](https://sidneyart.github.io/GameSparker-Releases/) · [Product overview](https://github.com/SidneyArt/GameSparker-Releases)
+**English** · [简体中文](./README.md) · [Official website](https://sidneyart.github.io/SparkCrate-Releases/) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 
 SparkCrate is a Windows workspace for managing digital assets and creating with AI. Keep each project’s files, boards and conversations together. You can start with a folder of artwork, a blank board or a game prototype.
 
 ## Start with one image
 
-1. Open a project and drop an image into the library. Search by name, tag or media property. The next time you launch the app, it opens the library of your last successful project.
-2. Select an image and open AI Studio. Choose a model, request four results and select Preview only. Compare the second image with the original, then save it as a new asset or place it on the whiteboard. A versioned project can keep a new version of the original.
-3. To reuse a file, choose a version from another project. Copy it, attach it as a reference or keep a snapshot on the board. The original project stays separate.
-4. Add optional shortcuts to a game, animation or video project. Export a copy, import it with the appropriate tool and bring the finished file back to the library. Removing a shortcut leaves the external files in place.
+1. Open a project and drag images into its library. Each file gets its own card. Search by name, tag, color or type. Launching SparkCrate again opens the last available project library.
+2. Right-click an image and choose AI Studio, or open a blank Studio tab with the + button on the tab bar. Connect your model, select Preview only and compare results. Save a new asset, add a version where supported or place a result on a whiteboard.
+3. Select a file or drag a box around several. Right-click and choose Copy to project or Move to project, then pick a project and folder. Name conflicts get a number. A move verifies copies before removing sources. Only current files transfer. Tags and earlier versions stay with the source.
+4. To reference a specific version, right-click empty space in the destination library and choose Get assets from another project. Add it as an AI reference, an independent copy or a whiteboard snapshot.
+5. Choose + beside Shortcuts and open External projects and delivery. Add a game, animation or video project or an ordinary folder. Export a copy and import it with the original tool. Removing a shortcut leaves external files in place.
 
 The desktop app was previously called Game Sparker. Existing project data and update settings stay in place. The installer keeps its original filename for compatibility. There is no new membership or activation step. Model and compute providers may charge for their services. Earlier screenshots show the previous name.
 
-[Download for Windows x64](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [Assets and animation](./Assets.en.md) · [Agents and generation](./Models.en.md) · [Projects and updates](./Workspace.en.md)
+[Download for Windows x64](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [Assets and animation](./Assets.en.md) · [Agents and generation](./Models.en.md) · [Projects and updates](./Workspace.en.md)
 
 [Install](#install-and-choose-a-language) · [Play a template](#play-a-template) · [Crop a sprite](#extract-one-icon-without-changing-the-game) · [Inspect 3D assets](#check-a-model-in-motion) · [Connect a model](#choose-the-right-model-settings) · [Use the whiteboard](#work-from-a-reference-image) · [Save and update](#save-your-work-and-update)
 
+
+## Start with work you can edit
+
+Pick a template on Home and select a parent folder. Each new project includes the source material, an editor and finished examples. The three creative templates work offline without a model.
+
+### Sky Post
+
+Start with the key art, turnaround, art brief and finished example. Edit the name, route, caption and palette or replace both images, then save a new 1800 × 1820 PNG.
+
+![Edit a character sheet and its colors.](./images/sky-post-en.webp)
+
+### Yuzu Fizz
+
+Edit the headline and colors, switch between the still life and transparent cutout, then save a banner, a square post or a portrait poster. Compare with the three finished PNGs.
+
+![Design three layouts from one photo set.](./images/yuzu-campaign-en.webp)
+
+### Tide Radio
+
+Listen to the original 24-second recording and isolate drums, bass, electric piano or melody with S. Mute tracks with M, balance the levels and save a stereo WAV at 44.1 kHz.
+
+![Remix four tracks and save the result.](./images/tide-radio-en.webp)
+
+Double-click index.html at the project root to return to the editor. Save a new file before closing the tab. Text fields and mixer levels reset when the editor closes.
+
+
+![Editing an illustration in AI Studio](./images/studio-en.webp)
+
+![Copy to project](./images/copy-en.webp)
+
+
 ## Install and choose a language
 
-1. Open the [latest release](https://github.com/SidneyArt/GameSparker-Releases/releases/latest). Under **Assets**, download the Windows installer named `GameSparker-Setup-<version>.exe`. The JSON file is for the updater. GitHub’s source archives do not contain the desktop installer.
+1. Open the [latest release](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest). Under **Assets**, download the Windows installer named `GameSparker-Setup-<version>.exe`. The JSON file is for the updater. GitHub’s source archives do not contain the desktop installer.
 2. Run the installer and open SparkCrate. Explore the library and templates before setting up a model if you wish. Downloads and app updates require no GitHub account, GitHub CLI or SparkCrate sign-in.
 3. To switch from Chinese, press `Ctrl+,` and select **外观 → 语言 → English**. The same screen lets you change the theme and adjust the font sizes for the workspace, agent and Markdown preview.
 
 ![English appearance settings showing language, theme and the three font size controls](./images/preferences-en.png)
 
-The screenshots use the Windows v0.1.176 interface. The app can display English while project filenames, sample artwork and in-game text remain in Chinese. The examples below include the Chinese labels you will see inside the games.
+The template walkthrough uses SparkCrate 0.2.1. Some game examples show an earlier interface. The app can display English while project filenames, sample artwork and in-game text remain in Chinese. The examples below include the Chinese labels you will see inside the games.
 
 ## Play a template
 
 Click the logo in the top left to return home. Choose **Pixel Farm** to follow this tutorial. **Dawn and Dusk by the Window** contains a 3D room and an animated cat. **Candy Match-3** is a good portrait layout test.
 
-![The three templates on the English home screen, with New project in the top right](./images/templates-en.png)
+![Six project templates in SparkCrate](./images/start-en.webp)
 
 1. Name the project “Summer Farm”. Choose **This device → Select Directory**. Select a **parent folder**. The app creates a new child folder with the project name.
 2. Leave version control at **Do Not Enable** for a first run, or select Git if you have Git installed and want a history of your changes.
@@ -71,7 +103,7 @@ Look for `Basket.png` alongside the original atlas. The game still uses its orig
 
 ### Make a two-second growth animation
 
-Right-click the library background and create a **New whiteboard**. Use **Add File** to bring in the original atlas. Select it, choose **Split grid**, enter 4 columns and 5 rows, then choose **Save and add to whiteboard**. This creates 20 separate 144 × 144 images. The tenth shows the basket you just cropped.
+Right-click the library background and create a **New whiteboard**. Right-click the empty board and choose **Add media or other files** to bring in the original atlas. Select it, choose **Split grid**, enter 4 columns and 5 rows, then choose **Save and add to whiteboard**. This creates 20 separate 144 × 144 images. The tenth shows the basket you just cropped.
 
 ![The original atlas connected to twenty new PNGs on the board, with the four growth stages in the top row](./images/grid-output.png)
 
@@ -109,7 +141,7 @@ Start a new Agent chat, select the model and try a short question. Other agents 
 
 ## Work from a reference image
 
-Right-click empty space in the asset library and choose **New whiteboard**. Use **Add File** to place `Basket.png` on the board. Select it and choose **Generate from reference → Generate 3D model**. The arrow connects the input to a generation card.
+Right-click empty space in the asset library and choose **New whiteboard**. Right-click the empty board and choose **Add media or other files** to place `Basket.png` on the board. Select it and choose **Generate from reference → Generate 3D model**. The arrow connects the input to a generation card.
 
 ![A basket image linked to a 3D card, with a draft prompt and an example provider](./images/board-3d-en.png)
 
@@ -125,10 +157,10 @@ Press `Ctrl+Shift+G` to open **Version control**. For Git, review the diff, stag
 
 For an SSH workspace, open **Settings → Hosts → Add host**, enter your configured SSH destination and test the connection. Select that host when creating a remote project. Model configuration, tools and credentials must be available on the execution host.
 
-The Windows client checks for updates at startup and every two hours. Click the version number in the lower left and choose **Check for updates** to check manually. Choose **Download in background**, then **Update later** or **Restart and update**. Save documents and finish pending work before restarting. Check the installed version after relaunch.
+The Windows client checks for updates at startup and every two hours. Open Settings → Software update and choose **Check for updates** to check manually. Choose **Download in background**, then **Update later** or **Restart and update**. Save documents and finish pending work before restarting. Check the installed version after relaunch.
 
-If an older installation cannot update, close it and run the installer from the [latest public release](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) once. Never run a package that fails verification.
+If an older installation cannot update, close it and run the installer from the [latest public release](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) once. Never run a package that fails verification.
 
 ---
 
-[Download SparkCrate](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [All releases](https://github.com/SidneyArt/GameSparker-Releases/releases) · [中文图文手册](./README.md)
+[Download SparkCrate](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [All releases](https://github.com/SidneyArt/SparkCrate-Releases/releases) · [中文图文手册](./README.md)

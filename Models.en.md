@@ -1,8 +1,8 @@
 # Agents and generation
 
-**English** · [简体中文](./Models.md) · [Official website](https://sidneyart.github.io/GameSparker-Releases/)
+**English** · [简体中文](./Models.md) · [Official website](https://sidneyart.github.io/SparkCrate-Releases/)
 
-[First project](./English.md) · [Assets and animation](./Assets.en.md) · [Projects and updates](./Workspace.en.md) · [Product overview](https://github.com/SidneyArt/GameSparker-Releases)
+[First project](./English.md) · [Assets and animation](./Assets.en.md) · [Projects and updates](./Workspace.en.md) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 
 You can ask an agent to review a game, search your library by description or turn a reference into a new asset. Each task has its own settings. You can also use the whiteboard to organize references without connecting a service.
 
@@ -62,7 +62,7 @@ For **Semantic Search**, enter a compatible embedding endpoint and model ID. Con
 
 ## Work from a reference
 
-Right-click empty space in the asset library and choose **New whiteboard**. A `.canvas` file belongs to the project. Double-click on the board to add a note. Select **Add File** and choose [the basket](./Assets.en.md#crop-one-icon) you cropped, or drag the image onto the board.
+Right-click empty space in the asset library and choose **New whiteboard**. A `.canvas` file belongs to the project. Double-click on the board to add a note. Right-click the empty board and choose **Add media or other files**. Select [the basket](./Assets.en.md#crop-one-icon) you cropped, or drag the image onto the board.
 
 Select the image, then **Generate from reference → Generate 3D model**. The arrow shows which image feeds the new card. Check the thumbnail before sending anything.
 

@@ -1,17 +1,18 @@
 # SparkCrate 使用手册
 
-[English](./English.md) · **简体中文** · [官方网站](https://sidneyart.github.io/GameSparker-Releases/zh/)
+[English](./English.md) · **简体中文** · [官方网站](https://sidneyart.github.io/SparkCrate-Releases/zh/)
 
-[中文首页](./README.zh-CN.md) · [下载 Windows x64 版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md)
+[中文首页](./README.zh-CN.md) · [下载 Windows x64 版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [更新日志](https://github.com/SidneyArt/SparkCrate-Releases/blob/main/CHANGELOG.md)
 
 SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作台。每个项目分别管理素材、白板与会话。可以从一组插画、一张空白白板或一个游戏原型开始。
 
 ## 从一张图开始
 
-1. 新建或打开项目，把一张图片拖进资产库。按名称、标签或属性筛选。下次启动会直接回到最近成功打开的项目资产库。
-2. 选一张图进入「AI 制作」，选择模型、四份结果和「仅预览」。对比第二张与原图，再决定存为新资产还是放上白板。支持版本的项目也可以保存新版本。
-3. 需要复用时，在「取材」选择另一个项目的具体版本。可复制独立副本、仅用作 AI 参考或以快照放入白板，源项目保持独立。
-4. 可选添加游戏、动画或剪辑等外部工程。交付副本后在相应工具内导入，再把成品拖回资产库。解除入口保留外部文件。
+1. 打开项目，把图片拖入资产库。每份文件对应一张卡片。按名称、颜色、类型或标签查找。再次启动会回到上次成功打开的项目资产库。
+2. 右键一张图片，点「AI 制作」。也可以点标签栏「＋」打开空白制作页。配置自己的模型后，选择「仅预览」，比较几种方案，再另存为资产或放入白板。启用版本管理的项目还可以保存新版本。
+3. 单选或框选素材，右键选择「复制到项目…」或「移动到项目…」。选目标项目和文件夹。同名文件会自动编号，移动前先核对副本。只传递当前文件，不带标签和版本历史。
+4. 只想参考时，在目标项目的资产库空白处右键，选「从其他项目取用」，选择具体版本。可附到 AI 制作、拷贝独立文件，或作为白板快照。来源和目标仍各自独立。
+5. 通过「快捷入口」旁的「＋」打开「外部工程与交付」，按需添加引擎、动画、剪辑工程或文件夹。交付副本后由原工具导入，成品可拖回资产库。解除关联保留外部文件。
 
 原 Game Sparker 已更名为 SparkCrate。已有项目、资料与更新设置沿用原位置，安装包保留原文件名。本版不新增会员或激活要求，自选模型和算力按提供方规则使用。部分教程截图来自早期版本。
 
@@ -24,11 +25,42 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 | 提交修改、使用远程主机、更新客户端 | [版本管理、主机与维护](./Workspace.md) |
 | 只想查一个操作 | [快捷键](./Workspace.md#常用快捷键) · [常见问题](./Workspace.md#常见问题) |
 
+
+## 从一份可以编辑的作品开始
+
+在主页选模板，选择父目录并创建项目。素材、编辑页和成品随项目保存。三个新模板都可以离线使用，无需连接模型。
+
+### 云端邮差
+
+项目包含主视觉、角色三视图、设定手册和人物卡。改角色名、航线、寄语和色卡，或替换两张原画，再保存一张 1800 × 1820 的 PNG。
+
+![修改角色卡与配色。](./images/sky-post-zh.webp)
+
+### 柚光气泡
+
+从日光静物和透明商品图开始，改主标题与色彩，切换横幅、方图或竖版海报。分别保存 PNG，与项目中的三张样稿比较。
+
+![用一组商品图做三种版式。](./images/yuzu-campaign-zh.webp)
+
+### 潮汐电台
+
+项目带有 24 秒原创配乐、鼓组、贝斯、电钢琴、旋律分轨和封面。用 M 静音、S 独奏，调平各轨音量，保存 44.1 kHz 双声道 WAV。
+
+![试听四条分轨，导出混音。](./images/tide-radio-zh.webp)
+
+在资产库双击根目录的 index.html 可以重新打开编辑页。保存按钮会添加一份成品，关闭前记得保存。模板中的输入框和混音滑块不会自动写回源文件。
+
+
+![在制作标签页修改一张插画](./images/studio-zh.webp)
+
+![复制到项目](./images/copy-zh.webp)
+
+
 ## 安装与建项
 
 ### 在 Windows 上安装
 
-1. 打开[最新正式版](https://github.com/SidneyArt/GameSparker-Releases/releases/latest)，展开页面下方的 **Assets**，下载名称以 `GameSparker-Setup-` 开头、以 `.exe` 结尾的安装程序。此安装包适用于 64 位 Windows（x64）。
+1. 打开[最新正式版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)，展开页面下方的 **Assets**，下载名称以 `GameSparker-Setup-` 开头、以 `.exe` 结尾的安装程序。此安装包适用于 64 位 Windows（x64）。
 2. 运行安装程序，按向导完成安装，打开 **SparkCrate**。`windows-x64.json` 供客户端检查更新，GitHub 列出的 **Source code** 压缩包也不用于安装。
 3. 首次可直接进入主页，选普通项目或模板。准备接入模型时，可回到 **设置 → 新手引导**，或直接打开[智能体供应商](./Models.md#选择会话模型)。
 
@@ -38,9 +70,9 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 ### 先选一个可试玩的模板
 
-点左上角的 SparkCrate 标志回到主页，在 **从模板开始创作** 下选择工程。
+点左上角的 SparkCrate 标志回到主页，在 **模板工程** 下选择工程。
 
-![模板工程从左到右为像素农场、窗畔晨昏和糖果三消](./images/templates-light.png)
+![SparkCrate 主页上的六个模板工程](./images/start-zh.webp)
 
 | 模板 | 建议先做一次 | 适合检查 |
 | --- | --- | --- |
@@ -56,7 +88,7 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 ### 已有自己的工程
 
-点主页的 **新建工程**，填写项目名称，选 **本机 → 选择目录**。这次选的是**工程文件所在的目录本身**。保留已有配置时选 **保留目录现状**，确认后点 **创建工程**。已有 SVN 工作副本的连接方式见[版本管理](./Workspace.md#使用-svn)。
+点主页的 **新建项目**，填写项目名称，选 **本机 → 选择目录**。这次选的是**工程文件所在的目录本身**。保留已有配置时选 **保留目录现状**，确认后点 **创建工程**。已有 SVN 工作副本的连接方式见[版本管理](./Workspace.md#使用-svn)。
 
 工程里的网页可以从资产库打开。若项目需要编译、开发服务器或特定引擎，请先按它自己的说明运行，再用浏览器页打开预览地址。只想整理素材时，可以直接打开图片、音频或模型所在的目录。
 
@@ -123,4 +155,4 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 **下一章** · [从图集中裁出菜筐，检查音频和 3D 模型 →](./Assets.md)
 
-*本手册使用 Windows 版 v0.1.176 实拍界面。示例工程名和服务配置用于教学。最新版功能变化见[更新日志](https://github.com/SidneyArt/GameSparker-Releases/blob/main/CHANGELOG.md)。*
+*本手册按 SparkCrate 0.2.1 更新。部分教程沿用早期截图。示例工程名和服务配置用于教学。最新版功能变化见[更新日志](https://github.com/SidneyArt/SparkCrate-Releases/blob/main/CHANGELOG.md)。*
