@@ -175,7 +175,7 @@
         detail.textContent = data.detail
         const next = document.createElement('a')
         next.className = 'more'
-        next.textContent = t('Try it in SparkCrate →', '查看试玩步骤 →')
+        next.textContent = t('Try it in SparkCrate →', '查看操作步骤 →')
         next.href = data.url
         detail.append(next)
       }
@@ -216,7 +216,7 @@
 
   // Keep the ordinary Releases link usable offline or when the public API is rate limited.
   if ($('[data-download]')) {
-    const slug = 'SidneyArt/GameSparker-Releases'
+    const slug = 'SidneyArt/SparkCrate-Releases'
     const releases = 'https://github.com/' + slug + '/releases'
     const abort = new AbortController()
     const timer = setTimeout(() => abort.abort(), 6500)
