@@ -1,8 +1,8 @@
 # 更新日志
 
-[前往下载](https://github.com/SidneyArt/GameSparker-Releases/releases/latest) · [返回使用说明](./README.md)
+[前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
-## [v0.2.0](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.2.0)
+## [v0.2.0](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.0)
 
 ### Game Sparker 更名为 SparkCrate
 
@@ -22,7 +22,7 @@
 - 在桌面端登记一个或多个外部工程，按需打开、定位或解除。交付副本与取回成品都由你发起，不会自动同步工程目录。
 - 原有功能继续按原条件免费开放，无需新增会员或激活。自选模型和计算服务仍按提供方规则使用。
 
-## [v0.1.179](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.179)
+## [v0.1.179](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.1.179)
 
 ### 在白板上继续迭代素材
 
@@ -31,7 +31,7 @@
 - 素材模板带有可直接修改的示例提示词。添加项目文件时可跨多次搜索勾选，一次放入白板。
 - 拖动分组标题移动整组，双击标题重命名。在组内空白处拖动可框选节点，也能直接操作组内连线。按 F 聚焦选区，按 Ctrl+G 分组，按 Ctrl+Shift+G 取消分组并保留内容。
 
-## [v0.1.178](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.178)
+## [v0.1.178](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.1.178)
 
 ### 在模型列表中直接测试回复
 
@@ -41,7 +41,7 @@
 - OpenCode 默认在应用内隔离全局 MCP 服务，减少会话卡住和回复无法结束的情况。可在「连接设置」中恢复加载。Claude Code 增加可选兼容模式，适用于要求系统消息位于开头的模型接口。
 - 资源打标与语义搜索可在保存前测试新配置。测试使用示例文字或程序生成的色块，不会上传项目素材。
 
-## [v0.1.177](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.177)
+## [v0.1.177](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.1.177)
 
 ### Codex 更新后可以直接重新连接
 
@@ -50,7 +50,7 @@
 - 连接失败时，设置页会区分找不到程序、执行权限不足、启动超时和无法读取登录状态，避免将连接异常显示成“尚未绑定 Codex”。
 - 修复 Windows 上 Codex Image 已经返回图片，却因为临时目录仍被占用而提示生成失败的问题。
 
-## [v0.1.176](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.176)
+## [v0.1.176](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.1.176)
 
 ### 修复 Windows 更新后仍是旧版的问题
 
@@ -63,7 +63,7 @@
 - 可以在窗口左下角点击版本号，或从头像菜单打开“软件更新”。更新无需登录 GitHub 或 Game Sparker，也无需安装 GitHub CLI。
 - 如果 v0.1.175 点击更新后没有重新启动，或更早的版本找不到更新，请保存工作、退出应用，运行下方的 GameSparker-Setup-0.1.176.exe，无需先卸载。
 
-## [v0.1.175](https://github.com/SidneyArt/GameSparker-Releases/releases/tag/v0.1.175)
+## [v0.1.175](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.1.175)
 
 ### Windows 更新
 
