@@ -365,7 +365,7 @@
       const tag = data.tag_name
       if (data.draft !== false || data.prerelease !== false || typeof tag !== 'string' ||
           !/^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(tag) || !Array.isArray(data.assets)) return
-      const file = 'GameSparker-Setup-' + tag.slice(1) + '.exe'
+      const file = 'SparkCrate-Setup-' + tag.slice(1) + '.exe'
       const url = releases + '/download/' + tag + '/' + file
       const asset = data.assets.find(a => a.name === file && a.browser_download_url === url &&
         a.state === 'uploaded' && Number.isSafeInteger(a.size) && a.size > 0)
