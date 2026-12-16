@@ -11,7 +11,7 @@ Replace a product image in Yuzu Fizz or take the illustration out of a Sky Post 
 1. **Open a design**<br>
    Drop a PSD into your project or create Yuzu Fizz from Home. Search the library by layer name and open the design. Searches use the last version saved to the library. In Layers, use the eye to toggle visibility or right-click to isolate a layer.
 2. **Replace a product and edit the type**<br>
-   Choose a PSD and select 商品 under 静物. Replace its content with a transparent cutout. Double-click 主标题 to edit the headline. Each size has a separate source file. Export a PSD or a finished image. You can mark text and image layers as replaceable in your own documents.
+   Select 商品 under 商品 · 冰镇气泡水 and replace the product. English is visible by default. Edit the tasting note (口感) as text and change the blue headline by replacing its image. All four formats have separate PSDs.
 
    ![Yuzu Fizz with separate product, lettering and background](./images/layered-ad-en.webp)
 

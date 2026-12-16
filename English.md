@@ -38,31 +38,37 @@ Try the first template, Pixel Farm. Plant carrots, sell your harvest and find th
 
 Use 云端邮差.psd for the character sheet or 飞行表情稿.psd for the expression study. To try a rainy sky, select the sky layer in the postcard and check the reference in AI before running the edit.
 
+Open the picture book PDF in **成品**. In **绘本 → 分层**, open **04 · 托一下.psd** and move the sealed letter (火漆信) closer to the whale’s nose. Export a PNG and compare it with the original on the project board.
+
+![The whale returns the letter](./images/sky-whale.webp)
+
+Follow group 03 on the board from the puffin’s three views to the clay study. Open **手办 → 风铃岛.glb** to inspect the lighthouse, scarf and waves. Edit the parts in **风铃岛.blend** and check scale and supports against the assembly notes before slicing the STL or 3MF files. For animation, open **立体 → 阿岚.glb** and play **05 Flight**.
+
+![A puffin and lighthouse miniature](./images/sky-miniature.webp)
+
 ### Yuzu Fizz
 
-1. Choose the wide, square or portrait PSD in 源稿. In Layers, open 静物 and select 商品. Use Replace content with a transparent cutout. The label stays on the bottle. Move the shadow separately.
-2. Double-click 主标题 to edit the headline. Under 纸与印色, hide 朱红 and show 群青. [This preview](./images/inks-en.webp) shows how the blue version looks.
-3. Each PSD saves separately. Use Export for a layered copy or a finished image. Drag the three exports to a board to compare the space around the cap and the headline.
+1. Open **源稿 → 柚光气泡.psd**. The banner opens in English. Hide English and show 简体中文. Japanese and Korean have their own groups too. Keep one language visible at a time.
+2. Open **商品 · 冰镇气泡水**, select **商品** and choose **Replace content**. Hide the white cutout edge if the new shape differs. Move the figure group to keep the small can in the person’s hand.
+3. Double-click the tasting note (口感) to edit the copy. Replace the transparent artwork to change the handwritten headline. Save a separate PSD or export a PNG, JPG or WebP.
 
-![Product, shadow and headline on separate layers](./images/layered-ad-en.webp)
+![The person and foreground product move independently](./images/layered-ad-en.webp)
 
-![Comparing three separate exports on a board](./images/compare-en.webp)
+The panorama, banner, square and portrait each have their own PSD and share 57 source images. Editing one layout leaves the others intact. Drag the exports onto a board to compare the eyeline, headline and product placement.
 
-![Two ink colors side by side on a board](./images/board-yuzu-campaign-en.webp)
+![Four layouts built from the same cutouts](./images/compare-en.webp)
 
-Drafts live on this computer. Export a PSD before moving to another computer. The export dialog includes the font and its license. Yuzu Fizz uses Bodoni Moda Italic for the headline and Sky Post uses Zhi Mang Xing for the character name.
+### Sea Breeze Calling
 
-### Tide Radio
+1. Open **剪辑 → 落日假期.scut** and press Space. Mute the drums (海风鼓组), listen for the surf and bring the drums back.
+2. Select the clip that starts at 9 seconds. Press S at 10 seconds to split it. Lock the music tracks and ask the Agent to replace just the 6–10 second section in a copy. Listen for gaps at both cuts.
+3. Compare Sunset Break, Midnight Signal and By the Sea. Each runs for 24 seconds. Sunset Break also has a vertical edit and a 15-second version. Each timeline has a matching MP4 in **成品**.
 
-1. Play the finished track. Return to the library, open 分轨 and Ctrl-click the four stems. Right-click the selection and choose Mix tracks.
-2. Click a waveform to seek. M mutes a track and S solos it. Try muting the melody and lowering the drums to leave room for speech. Save the first 12 seconds or the full mix to 成品 as a stereo WAV.
-3. In any project, select two to eight short clips, right-click and choose Mix tracks. Mono and stereo clips start together. Each may be up to two minutes and 24 MB.
+![Picture, sound effects and separate music tracks](./images/sea-timeline.webp)
 
-![Adjusting four selected audio tracks](./images/tide-radio-en.webp)
+In any project, choose **+ → Video editor** and drop in footage, stills and audio. Save a separate edit, export video as MP4 or sound as WAV. Keep the .scut file and its media folders together. Local proxy preview and export require FFmpeg and FFprobe. The narration uses a synthesized voice.
 
-These three templates open directly in the app. Create fresh copies on Home to try them. Older projects keep their files. Use Ctrl + wheel in grid view to resize square previews.
-
-[Layer editing guide](./Assets.en.md#layered-artwork-and-selective-ai-edits)
+[Compare the three films](https://sparkcrate.app/guide/#tide-radio) · [Layer editing guide](./Assets.en.md#layered-artwork-and-selective-ai-edits)
 
 ### From an image to AI Studio
 
@@ -79,11 +85,11 @@ Right-click an image and choose **AI Studio** or open a blank tab. Compare previ
 
 ![English appearance settings showing language, theme and the three font size controls](./images/preferences-en.png)
 
-The template walkthrough uses SparkCrate 0.2.5. The app can display English while project filenames, sample artwork and in-game text remain in Chinese. The examples below include the Chinese labels you will see inside the games.
+The app can display English while project filenames, sample artwork and in-game text remain in Chinese. The examples below include the Chinese labels you will see inside the games.
 
 ## Play a template
 
-Click the logo in the top left to return home. Choose **Pixel Farm** to follow this tutorial. **Dawn and Dusk by the Window** contains a 3D room and an animated cat. **Candy Match-3** is a good portrait layout test.
+Click the logo in the top left to return home. Choose **Pixel Farm** to follow this tutorial. **Dawn and Dusk by the Window** opens a two-level seaside studio. **Candy Match-3** is a good portrait layout test.
 
 1. Name the project “Summer Farm”. Choose **This device → Select Directory**. Select a **parent folder**. The app creates a new child folder with the project name.
 2. Leave version control at **Do Not Enable** for a first run, or select Git if you have Git installed and want a history of your changes.
@@ -97,13 +103,17 @@ Click the logo in the top left to return home. Choose **Pixel Farm** to follow t
 
 1. Select plot 1 and wait for the farmer. Choose carrot (胡萝卜), plant (播种), then water (浇水). The actions change with the plot. Wait for the crop to mature or fertilize it once.
 2. Harvest (收获). Pick up the basket next to the plot or use 拾取. Head to the store with 去商店 or click the red farmhouse.
-3. Sell (出售) the first basket for 16 coins. Buy another plot or save for a fruit tree, a pond or a hive in 设施. When fishing, wait for the exclamation mark before reeling in.
+3. Sell (出售) the first basket for 16 coins. Claim the first order (委托). Buy a second plot or unlock the orchard, pond or hive in 设施. When fishing, wait for a bite before tapping the water again.
 
 ![The first basket is ready to pick up](./images/harvest.webp)
 
 ![Selling the first basket at the red farmhouse](./images/sale.webp)
 
 ![Fishing in the newly unlocked pond](./images/fishing.webp)
+
+![Ripe pumpkins in the autumn field](./images/field.webp)
+
+Each season lasts three days. Sleep six times in the shop loft and buy autumn pumpkins. Look for 栗香南瓜图集.png in the library, read 素材与数值.md and ask the Agent to add another seasonal crop in a copy.
 
 ### Test the layout
 
@@ -119,11 +129,13 @@ Use **Device size** to switch between landscape and portrait. Check the first hi
 
 ### Dawn and Dusk by the Window
 
-Requires WebGL 2. Compare daylight (日光), dusk (黄昏) and night (入夜) using the controls at bottom left. Choose 实时 to follow local time. Click the lamp to switch it on and tap the cat bed to interact.
+The real-time studio needs WebGL 2. Press 1–8 to visit the loft, terrace and workbench. Try morning light and rain using the bottom-left controls. Click the turntable to hear music, or open 窗边布置 for a closer look at the cabinet.
 
-Open the inventory (物品栏), pick a stack of books or a vase and click the cabinet top to place it. Drag an object to move it and turn the ring to rotate. Use the clean view control to hide tools. Press **Esc** to return.
+![Morning light in the two-level studio](./images/desk.webp)
 
-![The cat and rotation control at dusk](./images/room-cat.webp)
+Watch 沿窗推进.mp4 in **成品**. Inspect the turntable in **models** and compare it with the lightweight GLB. To move a light, open a copy of **源稿 / 潮岬工作室.blend** in Blender.
+
+![Rain at the drawing desk](./images/desk-rain.webp)
 
 ## Extract one icon without changing the game
 
