@@ -2,6 +2,16 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.8](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.8)
+
+### 直接编辑源稿
+
+- 「柚光气泡」的横幅、方图和竖版现在各有一份分层 PSD。可以单独替换商品图和修改文字。
+- 「云端邮差」提供设定页、明信片和表情稿三份 PSD。在明信片中切换日航、夜航图层，双击文字层修改寄语。
+- 移除创作模板专用侧栏、选稿弹窗、资产库提示条和额外的游戏引导浮层。编辑、导出和白板沿用普通项目的操作。
+- 「潮汐电台」打开成品试听。选中分轨后右键选择分轨混音。任意项目中的两至八条短音频都可以这样混音。
+- 安装更新不会改写已有项目。可从主页新建模板项目获取这些源文件。
+
 ## [v0.2.7](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.7)
 
 ### 从素材直接做出第一份成品
