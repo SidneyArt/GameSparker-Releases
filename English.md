@@ -28,37 +28,37 @@ Try the first template, Pixel Farm. Plant carrots, sell your harvest and find th
 
 ### Sky Post
 
-1. Open Quick edit and write a note in the Motto field. Try “Meet me at the lighthouse tonight.” Edit the name, message or flying puffin independently.
-2. Choose Preview postcard and artwork, then Compare day and night. Check which sky suits your note. Choose Save to outputs to keep one PNG.
-3. To make a decision with someone else, choose Compare on a board. Write your reason under the two images. The board keeps those snapshots when you edit the PSD again.
+1. Open 风铃岛明信片.psd in 源稿. In Layers, double-click 角色寄语 and type “Meet me at the lighthouse tonight.”
+2. Hide 日航 and show 夜航 using the eye icons. The postcard keeps the same puffin and note. Use Export to save a PNG.
+3. To compare the two skies, drag the daylight and night postcards from 成品 onto a board. You can also export the finished card directly.
 
-![One message under two different skies](./images/cards-en.webp)
+![Editing the postcard note in Layers](./images/cards-en.webp)
 
-![The two postcards with room to record your choice](./images/board-sky-post-en.webp)
+![Day and night postcards side by side on a board](./images/board-sky-post-en.webp)
 
-The full sheet includes all visible layers. The postcard and expression study use named layers only. The flying puffin, turnaround and expression sketches are separate drawings. To try rain over the lighthouse, choose the background for AI editing and check the reference before you run it.
+Use 云端邮差.psd for the character sheet or 飞行表情稿.psd for the expression study. To try a rainy sky, select the sky layer in the postcard and check the reference in AI before running the edit.
 
 ### Yuzu Fizz
 
-1. Choose Replace product and pick a transparent cutout. The label stays with the photo. The shadow, ink color and four text layers can change independently.
-2. Choose Vermilion or Ultramarine and edit the headline. Preview all three sizes to check the spacing around the cap and type. [Compare inks](./images/inks-en.webp) shows both colors at the current size.
-3. Enlarge a proof, save one PNG to the project or download the set. To discuss both colorways, put them on a board and write down your choice below.
+1. Choose the wide, square or portrait PSD in 源稿. In Layers, open 静物 and select 商品. Use Replace content with a transparent cutout. The label stays on the bottle. Move the shadow separately.
+2. Double-click 主标题 to edit the headline. Under 纸与印色, hide 朱红 and show 群青. [This preview](./images/inks-en.webp) shows how the blue version looks.
+3. Each PSD saves separately. Use Export for a layered copy or a finished image. Drag the three exports to a board to compare the space around the cap and the headline.
 
-![The bottle, ink and headline are separate layers](./images/layered-ad-en.webp)
+![Product, shadow and headline on separate layers](./images/layered-ad-en.webp)
 
-![One product shot fitted to three sizes](./images/compare-en.webp)
+![Comparing three separate exports on a board](./images/compare-en.webp)
 
-![Two ink colors on a comparison board](./images/board-yuzu-campaign-en.webp)
+![Two ink colors side by side on a board](./images/board-yuzu-campaign-en.webp)
 
-Quick edit and Layers share a local draft. An optional AI paper edit uses just the paper as a reference. Choose each size and export a separate PSD. For live type in another editor, download the fonts and licenses from the corresponding PSD export panel. Yuzu Fizz uses Bodoni Moda Italic. Sky Post uses Zhi Mang Xing for the name. Missing fonts can change the layout.
+Drafts live on this computer. Export a PSD before moving to another computer. The export dialog includes the font and its license. Yuzu Fizz uses Bodoni Moda Italic for the headline and Sky Post uses Zhi Mang Xing for the character name.
 
 ### Tide Radio
 
-1. Press play and switch to Voice-over. With the melody out of the way, turn Drums down to 42% and read a line aloud. Switch to Original to compare at the same position.
-2. Click a waveform to seek. M mutes a track and S solos it. Save the first 12 seconds or all 24 as a stereo WAV. Reopen Mix tracks from the project library.
+1. Play the finished track. Return to the library, open 分轨 and Ctrl-click the four stems. Right-click the selection and choose Mix tracks.
+2. Click a waveform to seek. M mutes a track and S solos it. Try muting the melody and lowering the drums to leave room for speech. Save the first 12 seconds or the full mix to 成品 as a stereo WAV.
 3. In any project, select two to eight short clips, right-click and choose Mix tracks. Mono and stereo clips start together. Each may be up to two minutes and 24 MB.
 
-![Four waveforms, levels and the voice-over preset](./images/tide-radio-en.webp)
+![Adjusting four selected audio tracks](./images/tide-radio-en.webp)
 
 These three templates open directly in the app. Create fresh copies on Home to try them. Older projects keep their files. Use Ctrl + wheel in grid view to resize square previews.
 

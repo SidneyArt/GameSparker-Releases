@@ -10,8 +10,8 @@ Replace a product image in Yuzu Fizz or take the illustration out of a Sky Post 
 
 1. **Open a design**<br>
    Drop a PSD into your project or create Yuzu Fizz from Home. Search the library by layer name and open the design. Searches use the last version saved to the library. In Layers, use the eye to toggle visibility or right-click to isolate a layer.
-2. **Adapt one layout**<br>
-   Replace the product image and edit the headline. Preview all three sizes to check the banner, square and poster. Choose Compare inks to see both colors side by side. To keep a record, choose Compare on a board and write your decision below the two snapshots. Later edits leave those snapshots unchanged. Export a PSD for each size and include the Bodoni Moda font and license. In your own PSD, mark a basic text or image layer as replaceable in Properties.
+2. **Replace a product and edit the type**<br>
+   Choose a PSD and select 商品 under 静物. Replace its content with a transparent cutout. Double-click 主标题 to edit the headline. Each size has a separate source file. Export a PSD or a finished image. You can mark text and image layers as replaceable in your own documents.
 
    ![Yuzu Fizz with separate product, lettering and background](./images/layered-ad-en.webp)
 
