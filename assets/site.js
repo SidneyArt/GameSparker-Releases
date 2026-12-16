@@ -350,7 +350,7 @@
     setPaused(matchMedia('(prefers-reduced-motion:reduce)').matches)
   })
 
-  // Keep the ordinary Releases link usable offline or when the public API is rate limited.
+  // HTML points to the verified installer from the site build. Prefer the newest public Windows release when available.
   if ($('[data-download]')) {
     const slug = 'SidneyArt/SparkCrate-Releases'
     const releases = 'https://github.com/' + slug + '/releases'
