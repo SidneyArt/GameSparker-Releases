@@ -18,6 +18,12 @@ Press `Ctrl+,`. Under **Host configuration**, select **This device** for a local
 
 Check what you are sending and how the provider charges. A request may include prompts, project context and selected files. Keep credentials in the provider’s settings. Do not add them to chat messages, boards, screenshots or your project. Tests and generation may incur fees. The example names and addresses shown here are for illustration only.
 
+## Favorite a model
+
+Open the model menu below the prompt. Select the star at the end of a row. Favorites from all agents appear together at the top, with their source logos. Select a name to switch models or the star again to remove a favorite. With a keyboard, press Right to reach the star, Space to toggle it and Left to return to the name.
+
+Projects in the same workspace on the same execution host share favorites. A model must still be configured and available to appear.
+
 ## Connect an agent
 
 1. Under **Agent providers**, expand **SparkCrate** and enable it. Use **Quick connect** if a suitable preset is available. For manual setup choose **Add Model Vendor**.

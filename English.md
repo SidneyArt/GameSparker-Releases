@@ -28,6 +28,8 @@ Try the first template, Pixel Farm. Plant carrots, sell your harvest and find th
 
 ### Sky Post
 
+Open **给守灯人的信.html** in the project root or [play in your browser](https://sparkcrate.app/play/sky-post/?lang=en). Pack a letter into the satchel and guide the puffin through Whale Bay. Collect all six postmarks, then drag to see the lighthouse figurine from every angle.
+
 1. Open 风铃岛明信片.psd in 源稿. In Layers, double-click 角色寄语 and type “Meet me at the lighthouse tonight.”
 2. Hide 日航 and show 夜航 using the eye icons. The postcard keeps the same puffin and note. Use Export to save a PNG.
 3. To compare the two skies, drag the daylight and night postcards from 成品 onto a board. You can also export the finished card directly.
@@ -54,7 +56,9 @@ Follow group 03 on the board from the puffin’s three views to the clay study. 
 
 ![The person and foreground product move independently](./images/layered-ad-en.webp)
 
-The panorama, banner, square and portrait each have their own PSD and share 57 source images. Editing one layout leaves the others intact. Drag the exports onto a board to compare the eyeline, headline and product placement.
+Each of the four layouts has a PSD. All four draw from 59 PNGs. Hair, hand and the smaller can stay together in the portrait. Each splash has its own solid white backing. Hide the backing independently from the water.
+
+Compare the three additional posters along the bottom of the board. Open a PSD in **海报变体** and replace the product. In the citrus version, adjust the mask where the peel passes in front of the can. [Explore the layers and download the PSDs](https://sparkcrate.app/#editions).
 
 ![Four layouts built from the same cutouts](./images/compare-en.webp)
 
@@ -101,7 +105,7 @@ Click the logo in the top left to return home. Choose **Pixel Farm** to follow t
 
 ### Pixel Farm
 
-1. Select plot 1 and wait for the farmer. Choose carrot (胡萝卜), plant (播种), then water (浇水). The actions change with the plot. Wait for the crop to mature or fertilize it once.
+1. Tap 去田里 above plot 1, or choose carrots (胡萝卜) and plant (播种). The farmer walks over. Water or fertilize for an earlier harvest. If you run out of seeds, use the restock shortcut on the plot.
 2. Harvest (收获). Pick up the basket next to the plot or use 拾取. Head to the store with 去商店 or click the red farmhouse.
 3. Sell (出售) the first basket for 16 coins. Claim the first order (委托). Buy a second plot or unlock the orchard, pond or hive in 设施. When fishing, wait for a bite before tapping the water again.
 
@@ -128,6 +132,8 @@ Use **Device size** to switch between landscape and portrait. Check the first hi
 ![First move and target on the opening board](./images/match-board.webp)
 
 ### Dawn and Dusk by the Window
+
+In the 成品 folder, compare 海景工作台 with 雨夜 · 工作台. Open `models/唱片机.glb` and its lighter counterpart, then switch to wireframe to compare the meshes. To edit the room, open `源稿/潮岬工作室.blend` in Blender and save a copy.
 
 The real-time studio needs WebGL 2. Press 1–8 to visit the loft, terrace and workbench. Try morning light and rain using the bottom-left controls. Click the turntable to hear music, or open 窗边布置 for a closer look at the cabinet.
 
