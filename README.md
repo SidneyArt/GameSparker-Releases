@@ -35,7 +35,7 @@ In the library, hold Ctrl and scroll to resize the square thumbnails. When an Ag
 
 ## Install or update
 
-Choose the Windows installer under **[Releases → Assets](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)**. The source archives contain the release documentation. The installer keeps the GameSparker-Setup filename for upgrade compatibility. You can also check **Settings → Software update**.
+Choose the Windows installer under **[Releases → Assets](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)**. The source archives contain the release documentation. Choose `SparkCrate-Setup-<version>.exe`. The file with the previous name is for automatic updates on older clients. You can also check **Settings → Software update**.
 
 Current features have no new subscription or activation requirement. Your chosen model and compute providers may charge separately.
 
@@ -73,7 +73,7 @@ SparkCrate 是面向个人创作者和小团队的数字资产管理与 AI 创�
 
 ### 安装与更新
 
-在 [最新版本](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) 的 Assets 下选择 Windows 安装包。为兼容已有安装，文件名继续使用 GameSparker-Setup 前缀。也可以在「设置 → 软件更新」中检查更新。
+在 [最新版本](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) 的 Assets 下选择 Windows 安装包。请选择 `SparkCrate-Setup-<版本号>.exe`。同版旧名称的附件供早期客户端自动更新。也可以在「设置 → 软件更新」中检查更新。
 
 现有功能继续免费开放，无新增会员或激活要求。你选择的模型或算力服务商可能另行收费。
 
