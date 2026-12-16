@@ -10,16 +10,22 @@ SparkCrate is a digital asset manager and AI creation workspace for Windows. Org
 
 ## Start with work you can edit
 
-Pick a template on Home and select a parent folder. Each new project includes the source material, an editor and finished examples. The three creative templates work offline without a model.
+Pick a template on Home and select a parent folder. Each project includes its source material and finished examples. You can edit the artwork, arrange layouts and mix audio offline.
 
 | Project | Source files and output |
 | --- | --- |
-| [Sky Post](https://sidneyart.github.io/SparkCrate-Releases/guide/#sky-post) | Start with the key art, turnaround, art brief and finished example. Edit the name, route, caption and palette or replace both images, then save a new 1800 × 1820 PNG. |
-| [Yuzu Fizz](https://sidneyart.github.io/SparkCrate-Releases/guide/#yuzu-campaign) | Edit the headline and colors, switch between the still life and transparent cutout, then save a banner, a square post or a portrait poster. Compare with the three finished PNGs. |
+| [Sky Post](https://sidneyart.github.io/SparkCrate-Releases/guide/#sky-post) | Open a layered PSD to change the character name, caption, palette, key art or turnaround. Export just the illustration or deliver the full character sheet with its editable layers. |
+| [Yuzu Fizz](https://sidneyart.github.io/SparkCrate-Releases/guide/#yuzu-campaign) | Edit the headline and product image in one PSD. Lock the lettering and product while changing the background. Switch between banner, square and poster layouts and export each as a layered file, PNG, JPG or WebP. |
 | [Tide Radio](https://sidneyart.github.io/SparkCrate-Releases/guide/#tide-radio) | Listen to the original 24-second recording and isolate drums, bass, electric piano or melody with S. Mute tracks with M, balance the levels and save a stereo WAV at 44.1 kHz. |
 | Pixel Farm, Dawn and Dusk by the Window, Candy Match-3 | Explore sprites, animation, 3D props and interactive scenes. Try a change in the built-in preview. |
 
-Double-click index.html at the project root to return to the editor. Save a new file before closing the tab. Text fields and mixer levels reset when the editor closes.
+Both visual templates open a PSD in the 源稿 folder. Quick edits and the layer tree share the same artwork. Drafts stay on this computer. Save a layered copy before handing off a design. Older projects and Tide Radio still use index.html at the project root. Save your work before closing that tab.
+
+## Keep the product and change the background
+
+Open the PSD in the 源稿 folder and brush over part of the background. Send that area to your model, compare variations and add a layer. Keep the text, product and shadow separate when exporting a layered copy. [Layer editing guide](https://sidneyart.github.io/SparkCrate-Releases/guide/assets/#layers)
+
+![Yuzu Fizz with separate product, lettering and background](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/layered-ad-en.webp)
 
 ## Project libraries and AI creation
 
@@ -49,16 +55,22 @@ SparkCrate 是面向个人创作者和小团队的 Windows 数字资产管理与
 
 ### 从一份可以编辑的作品开始
 
-在主页选模板，选择父目录并创建项目。素材、编辑页和成品随项目保存。三个新模板都可以离线使用，无需连接模型。
+在主页选模板，选择父目录并创建项目。原始素材、可编辑源稿和成品随项目保存。改图、排版和混音都可离线完成。
 
 | 模板 | 可以完成的作品 |
 | --- | --- |
-| [云端邮差](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/#sky-post) | 项目包含主视觉、角色三视图、设定手册和人物卡。改角色名、航线、寄语和色卡，或替换两张原画，再保存一张 1800 × 1820 的 PNG。 |
-| [柚光气泡](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/#yuzu-campaign) | 从日光静物和透明商品图开始，改主标题与色彩，切换横幅、方图或竖版海报。分别保存 PNG，与项目中的三张样稿比较。 |
+| [云端邮差](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/#sky-post) | 在分层 PSD 里改角色名、寄语和色卡，替换主视觉或三视图。可单独导出插画，也能交付整张角色设定卡和可继续编辑的分层稿。 |
+| [柚光气泡](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/#yuzu-campaign) | 在同一份 PSD 上改标题和商品图，锁定商品与品牌，只替换背景。切换横幅、方图和竖版海报，分别导出分层稿或 PNG、JPG、WebP 成品。 |
 | [潮汐电台](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/#tide-radio) | 项目带有 24 秒原创配乐、鼓组、贝斯、电钢琴、旋律分轨和封面。用 M 静音、S 独奏，调平各轨音量，保存 44.1 kHz 双声道 WAV。 |
 | 像素农场、窗畔晨昏、糖果三消 | 使用现成的图集、动画、3D 道具和场景，打开预览验证你的修改。 |
 
-在资产库双击根目录的 index.html 可以重新打开编辑页。保存按钮会添加一份成品，关闭前记得保存。模板中的输入框和混音滑块不会自动写回源文件。
+两套视觉模板默认打开「源稿」里的 PSD。图层面板与快捷编辑共用一份画稿，草稿留在本机。交付或换机前请另存分层稿。旧项目和潮汐电台仍可双击根目录的 index.html 打开，关闭前请保存作品。
+
+### 商品不变，只换背景
+
+打开「源稿」里的 PSD，选中背景层并用画笔圈出一小块。可以只把这部分送给 AI，比较结果后加入新层。导出时保留文字、商品和阴影各自的图层。 [分层稿操作指南](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/assets/#layers)
+
+![柚光气泡的标题、商品与背景可以分别修改](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/layered-ad-zh.webp)
 
 ### 项目资产库和 AI 创作
 
