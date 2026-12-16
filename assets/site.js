@@ -6,6 +6,36 @@
   const t = (en, cn) => zh ? cn : en
   document.body.classList.add('enhanced')
 
+  const spread = $('.spread')
+  if (spread) {
+    const link = $('.plate', spread)
+    const image = $('img', link)
+    const toggles = all('[data-lighting]')
+    const group = $('.day-switch',spread)
+    group.hidden=false
+    let current=0
+    function switchSky(button){
+      const id=++current
+      const shot=new Image()
+      const next=button.dataset.lighting
+      if (image.getAttribute('src')===next){ group.removeAttribute('aria-busy');return }
+      group.setAttribute('aria-busy','true')
+      shot.onload=()=>{
+        if(id!==current)return
+        group.removeAttribute('aria-busy')
+        image.src=next
+        image.alt=button.dataset.description
+        link.href=next
+        link.dataset.title=button.dataset.caption
+        link.setAttribute('aria-label',t('Enlarge · ','放大查看 · ')+button.dataset.caption)
+        for(const toggle of toggles)toggle.setAttribute('aria-pressed',String(button===toggle))
+      }
+      shot.onerror=()=>{ if(id===current)group.removeAttribute('aria-busy') }
+      shot.src=next
+    }
+    toggles.forEach(button=>button.addEventListener('click',()=>switchSky(button)))
+  }
+
   const header = $('.top')
   const trigger = $('.menu-trigger')
   const toggleNav = open => {
@@ -66,11 +96,11 @@
     const tabs = Array.from(list.querySelectorAll('[data-tab]'))
     const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)))
     const enlarge = $('[data-enlarge]', group)
-    const vertical = group.classList.contains('case-body') ? matchMedia('(min-width:901px)') : null
-    const orientation = () => list.setAttribute('aria-orientation',vertical?.matches ? 'vertical' : 'horizontal')
+    const vertical = matchMedia('(min-width:901px)')
+    const orientation = () => list.setAttribute('aria-orientation',vertical.matches ? 'vertical' : 'horizontal')
     list.setAttribute('role','tablist')
     orientation()
-    vertical?.addEventListener('change',orientation)
+    vertical.addEventListener('change',orientation)
     const current = () => panels.find(panel => !panel.hidden)
     const activate = index => {
       tabs.forEach((tab,i) => {
@@ -105,7 +135,7 @@
         const count = tabs.length
         const prev = (i+count-1)%count, next = (i+1)%count
         const keys = {Home:0, End:count-1, ' ':i, ArrowLeft:prev, ArrowRight:next}
-        if(vertical?.matches) Object.assign(keys,{ArrowUp:prev,ArrowDown:next})
+        if(vertical.matches) Object.assign(keys,{ArrowUp:prev,ArrowDown:next})
         if(!Object.hasOwn(keys,e.key)) return
         e.preventDefault()
         const target = tabs[keys[e.key]]

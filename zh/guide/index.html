@@ -23,10 +23,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=b61938793c">
+<link rel="stylesheet" href="../../assets/site.css?v=b563d80252">
 <link rel="stylesheet" href="../../assets/guide.css?v=419aec0f34">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"第一个工程 · SparkCrate 使用手册","url":"https://sparkcrate.app/zh/guide/","description":"用 SparkCrate 分层模板制作角色卡、商品海报，体验分轨混音、AI 制作、跨项目复制和互动游戏示例。","inLanguage":"zh-CN","headline":"第一个工程 · SparkCrate 使用手册"}</script>
-<script defer src="../../assets/site.js?v=0b00c3c119"></script>
+<script defer src="../../assets/site.js?v=5bedc98033"></script>
 </head>
 <body class="manual">
 <a href="#main" class="skip">跳到正文</a>
@@ -92,35 +92,38 @@
 <h2 id="creative-templates">从一份可以编辑的作品开始</h2>
 <p>在主页选择一张模板封面，选父目录，点 <strong>创建模板工程</strong>。每次都得到一份独立项目，包含素材、说明和可修改的作品。六套示例都可以离线使用。升级会保留已建项目，想试新版请另建副本。</p>
 <a class="screenshot" data-preview data-title="主页上的六套项目模板" aria-label="主页上的六套项目模板" href="/media/start-zh.webp"><img src="/media/start-zh.webp" alt="主页上的六套项目模板" width="1700" height="1094" loading="lazy" decoding="async"></a>
+<p>想先玩一局？选第一张卡片「像素农场」。跟着引导种一筐胡萝卜，卖掉收成，再打开素材库找动画用的图集。 <a href="#pixel-farm">试玩像素农场</a></p>
 <h3 id="sky-post">云端邮差</h3>
 <ol>
-<li>创建后会打开 <code>源稿</code> 里的 PSD。在 <strong>快捷编辑</strong> 点缩略图，分别替换插画、三视图和三联表情稿。它们是独立图层，插画内的角色和天空仍在同一张画里。</li>
-<li>修改角色名、航线和寄语，点五色色卡中的色块调整配色。切到 <strong>图层</strong>，隐藏主视觉，检查其他画稿仍在原位，再把主视觉打开。</li>
-<li>点 <strong>导出</strong>，另存 PSD 或导出人物卡。另一个练习是双击根目录的 <code>index.html</code>，切到 <strong>航空明信片</strong>、<strong>表情稿</strong> 或 <strong>原画</strong>，试排单幅作品。</li>
+<li>在「源稿」里打开 PSD。海鹦、日航和夜航背景是独立图层。在 <strong>快捷编辑</strong> 选 <strong>夜航</strong>，看灯塔亮起，信袋和红围巾留在原位。</li>
+<li>填角色名、航线和寄语。点 <strong>预览套图</strong> 检查设定页、明信片和表情稿。改一次名字，三张图都会更新。想换成自己的角色时，分别换掉飞行原画、三视图和表情稿。五色色卡用于标注颜色。</li>
+<li>点一张图放大，下载单张 PNG 或 <strong>放到新白板</strong>。快照保留了这轮排版，下次调整后还可以对照。明信片和表情稿取用模板内相应图层，自由添加的图层保留在设定页。</li>
 </ol>
-<a class="screenshot" data-preview data-title="角色设定卡和独立图层" aria-label="角色设定卡和独立图层" href="/media/layered-tree-zh.webp"><img src="/media/layered-tree-zh.webp" alt="角色设定卡和独立图层" width="2220" height="1420" loading="lazy" decoding="async"></a>
-<a class="screenshot" data-preview data-title="在快捷页排一张航空明信片" aria-label="在快捷页排一张航空明信片" href="/media/airmail-zh.webp"><img src="/media/airmail-zh.webp" alt="在快捷页排一张航空明信片" width="1700" height="1111" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="海鹦和两张海岛底图分别位于独立图层" aria-label="海鹦和两张海岛底图分别位于独立图层" href="/media/layered-tree-zh.webp"><img src="/media/layered-tree-zh.webp" alt="海鹦和两张海岛底图分别位于独立图层" width="2220" height="1373" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="同一份稿件生成的设定页、明信片与表情稿" aria-label="同一份稿件生成的设定页、明信片与表情稿" href="/media/collection-zh.webp"><img src="/media/collection-zh.webp" alt="同一份稿件生成的设定页、明信片与表情稿" width="2220" height="1373" loading="lazy" decoding="async"></a>
+<p>想做一场阵雨？打开根目录的 <strong>创作白板.canvas</strong>，从灯塔底图找到「下一站 · 雨港」。只连接了底图，预留了空中的角色位置。检查提示词和参考，再决定是否选择模型运行。要在整套成图中使用新背景，请在 PSD 里替换日航或夜航背景。</p>
+<a class="screenshot" data-preview data-title="创作白板上的角色原画、雨港提示词和昼夜样张" aria-label="创作白板上的角色原画、雨港提示词和昼夜样张" href="/media/board-sky-post-zh.webp"><img src="/media/board-sky-post-zh.webp" alt="创作白板上的角色原画、雨港提示词和昼夜样张" width="1800" height="1112" loading="lazy" decoding="async"></a>
 <h3 id="yuzu-campaign">柚光气泡</h3>
 <ol>
-<li>打开项目，在 <strong>快捷编辑</strong> 中点商品图替换为透明图片。换口味时，记得单独替换或隐藏鲜柚。改系列名、标题、副标题和页脚。</li>
-<li>锁定商品和品牌文字。在 <strong>图层</strong> 里隐藏「日光与树影」，选中「背景色」，用 <strong>替换内容</strong> 选择项目里的 <code>布景/泳池日光.webp</code>。检查接触阴影是否贴合罐底。</li>
-<li>也可以在配置图像模型后点 <strong>AI 只改背景</strong>，只把选定的背景交给模型。预览后再决定添加或替换。示例配图用的是项目自带的泳池底图。</li>
-<li>回到 <strong>快捷编辑</strong>，依次切到横幅 1600 × 900、方图 1080 × 1080、竖版 1080 × 1440。每次检查裁切和文字，再另存一份带尺寸名的 PSD 或导出 PNG、JPG、WebP。</li>
+<li>打开 PSD，在 <strong>快捷编辑</strong> 点商品缩略图换成透明底的包装照。改系列名、主标题、副标题和页脚。包装上的字属于照片，手写标题和收笔的黄色笔触可以分别编辑。</li>
+<li>锁定商品和系列名。切换 <strong>晴海</strong>、<strong>泳池</strong> 或 <strong>日光</strong>。切到「图层」，单独挪动果切或隐藏浪花。如果已配置模型，可以点 <strong>AI 只改背景</strong>，仅用当前底图生成变体。</li>
+<li>点 <strong>对比三种版式</strong> 检查 1600 × 900 横幅、1080 × 1080 方图和 1080 × 1440 海报。切版会重排模板图层，选好版式再微调位置。可直接 <strong>打包下载 PNG</strong> 或把三张放到新白板。</li>
+<li>交付可继续编辑的文件时，切到相应版式，在 <strong>导出</strong> 里另存 PSD。四行文案仍是文字层。换电脑改字时，可在导出窗口下载手写字体和许可。</li>
 </ol>
-<a class="screenshot" data-preview data-title="选中泳池背景，商品、鲜柚和文案各自独立" aria-label="选中泳池背景，商品、鲜柚和文案各自独立" href="/media/blue-zh.webp"><img src="/media/blue-zh.webp" alt="选中泳池背景，商品、鲜柚和文案各自独立" width="2220" height="1420" loading="lazy" decoding="async"></a>
-<p>只想试稿时，打开 <code>index.html</code>，把日光、泳池、静物三种布景与三种尺寸自由搭配。选中版式后点击 <strong>保存 PNG 到资产库</strong>。</p>
-<a class="screenshot" data-preview data-title="用泳池布景输出一张社交方图" aria-label="用泳池布景输出一张社交方图" href="/media/yuzu-campaign-zh.webp"><img src="/media/yuzu-campaign-zh.webp" alt="用泳池布景输出一张社交方图" width="1700" height="1111" loading="lazy" decoding="async"></a>
-<p><strong>两种工作方式分开保存。</strong> 在 PSD 里，快捷编辑和图层面板共用一份画稿。本机草稿需要另存分层文件才能交接。根目录的 <code>index.html</code> 有独立表单，关闭前先保存成图，它不会改写 PSD。</p>
+<a class="screenshot" data-preview data-title="分层商品、鲜柚、手写标题与可切换的背景" aria-label="分层商品、鲜柚、手写标题与可切换的背景" href="/media/layered-ad-zh.webp"><img src="/media/layered-ad-zh.webp" alt="分层商品、鲜柚、手写标题与可切换的背景" width="2220" height="1373" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="用同一份分层稿检查横幅、方图和竖版" aria-label="用同一份分层稿检查横幅、方图和竖版" href="/media/compare-zh.webp"><img src="/media/compare-zh.webp" alt="用同一份分层稿检查横幅、方图和竖版" width="2220" height="1373" loading="lazy" decoding="async"></a>
+<p><strong>原稿、白板与快捷页</strong>　两套模板的「快捷编辑」和「图层」共用 PSD 本机草稿。项目里的 <strong>创作白板.canvas</strong> 已摆好原始素材、样张和一条待运行的提示，打开时不会调用模型。根目录的 <strong>index.html</strong> 适合离线试稿，也能输出无边框的单幅插画。网页表单独立于 PSD，关闭前请保存 PNG。</p>
+<p>查看示例　<a href="/media/board-yuzu-campaign-zh.webp" data-preview data-title="柚光气泡的创作白板">柚光气泡的创作白板</a> · <a href="/media/yuzu-campaign-zh.webp" data-preview data-title="独立试稿页">独立试稿页</a> · <a href="/media/airmail-zh.webp" data-preview data-title="航空明信片">航空明信片</a></p>
 <h3 id="tide-radio">潮汐电台</h3>
 <p>打开 <code>index.html</code>，点波形跳到副歌附近，按 <strong>S</strong> 单听一条分轨，用 <strong>M</strong> 静音。对照 <strong>原曲</strong>、<strong>旁白底乐</strong> 和 <strong>夜航</strong> 三套混音，按需调节四条分轨音量。点 <strong>保存 WAV 到资产库</strong> 会导出完整的 24 秒、44.1 kHz、16 位立体声混音。</p>
-<a class="screenshot" data-preview data-title="四条分轨的波形、独奏与音量控制" aria-label="四条分轨的波形、独奏与音量控制" href="/media/tide-radio-zh.webp"><img src="/media/tide-radio-zh.webp" alt="四条分轨的波形、独奏与音量控制" width="1700" height="1111" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="四条分轨的波形、独奏与音量控制" aria-label="四条分轨的波形、独奏与音量控制" href="/media/tide-radio-zh.webp"><img src="/media/tide-radio-zh.webp" alt="四条分轨的波形、独奏与音量控制" width="1536" height="955" loading="lazy" decoding="async"></a>
 
 <p><a href="./assets/#layers">分层编辑与 AI 取材 →</a></p>
 <h2 id="workflow-tabs">项目资产库和 AI 创作</h2>
 <p>右键一张图片，点「AI 制作」。也可以点标签栏「＋」打开空白制作页。配置自己的模型后，选择「仅预览」，比较几种方案，再另存为资产或放入白板。启用版本管理的项目还可以保存新版本。</p>
-<p><a class="screenshot" data-preview="" data-title="从图片进入 AI 制作" aria-label="从图片进入 AI 制作" href="../../media/studio-zh.webp"><img src="../../media/studio-zh.webp" alt="从图片进入 AI 制作" width="2220" height="1335" loading="lazy" decoding="async"></a></p>
+<p><a class="screenshot" data-preview="" data-title="从图片进入 AI 制作" aria-label="从图片进入 AI 制作" href="../../media/studio-zh.webp"><img src="../../media/studio-zh.webp" alt="从图片进入 AI 制作" width="2220" height="1359" loading="lazy" decoding="async"></a></p>
 <p>单选或框选素材，右键选择「复制到项目…」或「移动到项目…」。选目标项目和文件夹。同名文件会自动编号，移动前先核对副本。只传递当前文件，不带标签和版本历史。</p>
-<p><a class="screenshot" data-preview="" data-title="复制到另一个项目" aria-label="复制到另一个项目" href="../../media/copy-zh.webp"><img src="../../media/copy-zh.webp" alt="复制到另一个项目" width="1700" height="1022" loading="lazy" decoding="async"></a></p>
+<p><a class="screenshot" data-preview="" data-title="复制到另一个项目" aria-label="复制到另一个项目" href="../../media/copy-zh.webp"><img src="../../media/copy-zh.webp" alt="复制到另一个项目" width="1700" height="1040" loading="lazy" decoding="async"></a></p>
 <h2 id="安装与建项">安装与建项 <a href="#安装与建项" class="permalink" aria-label="链接到安装与建项">#</a></h2>
 <h3 id="在-windows-上安装">在 Windows 上安装 <a href="#在-windows-上安装" class="permalink" aria-label="链接到在 Windows 上安装">#</a></h3>
 <ol>
@@ -204,7 +207,7 @@
 
 <p>单独查看猫的毛发、几何细节和动作，可继续做<a href="./assets/#检查睡猫的动画和材质">模型预览练习</a>。</p>
     <nav class="continue" aria-label="继续阅读"><a href="../../zh/guide/assets/" rel="next"><span>下一章 →</span>资产与动画</a></nav>
-    <div class="source-note">模板操作已更新到 SparkCrate 0.2.4。部分章节含旧版截图。 <a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">查看更新日志</a></div>
+    <div class="source-note">模板操作已更新到 SparkCrate 0.2.5。部分章节含旧版截图。 <a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">查看更新日志</a></div>
   </article></div></main>
   <footer class="bottom">
   <div class="wrap footer-row"><a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg" alt="" width="32" height="32">SparkCrate</a>
