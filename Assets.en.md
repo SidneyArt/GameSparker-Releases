@@ -1,6 +1,6 @@
 # Assets and animation
 
-**English** · [简体中文](./Assets.md) · [Official website](https://sidneyart.github.io/SparkCrate-Releases/)
+**English** · [简体中文](./Assets.md) · [Official website](https://sparkcrate.app/)
 
 [First project](./English.md) · [Agents and generation](./Models.en.md) · [Projects and updates](./Workspace.en.md) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 

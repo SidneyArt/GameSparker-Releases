@@ -1,6 +1,6 @@
 # Projects and updates
 
-**English** · [简体中文](./Workspace.md) · [Official website](https://sidneyart.github.io/SparkCrate-Releases/)
+**English** · [简体中文](./Workspace.md) · [Official website](https://sparkcrate.app/)
 
 [First project](./English.md) · [Assets and animation](./Assets.en.md) · [Agents and generation](./Models.en.md) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 

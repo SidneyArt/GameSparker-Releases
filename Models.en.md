@@ -1,6 +1,6 @@
 # Agents and generation
 
-**English** · [简体中文](./Models.md) · [Official website](https://sidneyart.github.io/SparkCrate-Releases/)
+**English** · [简体中文](./Models.md) · [Official website](https://sparkcrate.app/)
 
 [First project](./English.md) · [Assets and animation](./Assets.en.md) · [Projects and updates](./Workspace.en.md) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 

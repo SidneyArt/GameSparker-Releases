@@ -1,6 +1,6 @@
 # 资产处理与预览
 
-[English](./Assets.en.md) · **简体中文** · [官方网站](https://sidneyart.github.io/SparkCrate-Releases/zh/)
+[English](./Assets.en.md) · **简体中文** · [官方网站](https://sparkcrate.app/zh/)
 
 [手册目录](./README.md) · [模型设置与白板](./Models.md) · [版本管理、主机与维护](./Workspace.md) · [中文首页](./README.zh-CN.md)
 

@@ -1,6 +1,6 @@
 # SparkCrate for Windows
 
-**English** · [简体中文](./README.md) · [Official website](https://sidneyart.github.io/SparkCrate-Releases/) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
+**English** · [简体中文](./README.md) · [Official website](https://sparkcrate.app/) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 
 SparkCrate is a Windows workspace for managing digital assets and creating with AI. Keep each project’s files, boards and conversations together. You can start with a folder of artwork, a blank board or a game prototype.
 
@@ -18,36 +18,51 @@ The desktop app was previously called Game Sparker. Existing project data and up
 
 [Install](#install-and-choose-a-language) · [Play a template](#play-a-template) · [Crop a sprite](#extract-one-icon-without-changing-the-game) · [Inspect 3D assets](#check-a-model-in-motion) · [Connect a model](#choose-the-right-model-settings) · [Use the whiteboard](#work-from-a-reference-image) · [Save and update](#save-your-work-and-update)
 
-
 ## Start with work you can edit
 
-Pick a template on Home and select a parent folder. Each project includes its source material and finished examples. You can edit the artwork, arrange layouts and mix audio offline.
+Choose a template on Home, select a parent folder and click **Create from template**. Each opens as an independent project with its own assets and notes. All six work offline. Updates leave your projects alone. Create a fresh copy to see the new designs.
+
+![The six project templates on Home](./images/start-en.webp)
 
 ### Sky Post
 
-Open a layered PSD to change the character name, caption, palette, key art or turnaround. Export just the illustration or deliver the full character sheet with its editable layers.
+1. The project opens the PSD in `源稿`. In **Quick edit**, replace the illustration, character views or expression strip. Each is a layer. The courier and sky within the illustration are painted together.
+2. Edit the name, route and message. Click one of the five color swatches. In **Layers**, hide the key art, check that the other drawings stay put, then show it again.
+3. Use **Export** to save a layered copy or deliver the character sheet. For a postcard, expression strip or the illustration on its own, double-click `index.html` at the project root.
 
-![Edit a character sheet and its colors.](./images/layered-tree-en.webp)
+![The character sheet and its layers](./images/layered-tree-en.webp)
+
+![Laying out a postcard in the quick proof](./images/airmail-en.webp)
 
 ### Yuzu Fizz
 
-Edit the headline and product image in one PSD. Lock the lettering and product while changing the background. Switch between banner, square and poster layouts and export each as a layered file, PNG, JPG or WebP.
+1. Open the PSD and use **Quick edit** to replace the product with a transparent cutout. For another flavor, replace or hide the citrus layer too. Edit the series, headline, subtitle and footer.
+2. Lock the product and brand copy. In **Layers**, hide 日光与树影 (sun and shade), select 背景色 (background) and replace its contents with `布景/泳池日光.webp`. Check that the shadow touches the base of the can.
+3. With a compatible model, you can also select the background alone and try an AI variation. Preview before adding or replacing a layer. The example here uses the pool backdrop supplied with the project.
+4. Return to **Quick edit**. Switch between the 1600 × 900 banner, 1080 × 1080 square and 1080 × 1440 poster. Check cropping and type in each. Save a PSD per size or export PNG, JPG or WebP.
 
-![Design three layouts from one photo set.](./images/layered-ad-en.webp)
+![Pool background selected with separate product, fruit and copy layers](./images/blue-en.webp)
+
+For a quick proof, open `index.html`, try the three backdrops in any of the three formats and click **Save PNG to library**.
+
+![A square campaign proof with the pool backdrop](./images/yuzu-campaign-en.webp)
+
+**Keep the two editing paths separate.** Quick edit and Layers share one PSD draft on this computer. Save a layered copy to hand it off. The project’s `index.html` is a separate proof sheet. Save an image before closing it. It does not overwrite the PSD.
 
 ### Tide Radio
 
-Listen to the original 24-second recording and isolate drums, bass, electric piano or melody with S. Mute tracks with M, balance the levels and save a stereo WAV at 44.1 kHz.
+Open `index.html` and click a waveform to seek. Solo a stem with **S** or mute it with **M**. Compare **Original**, **Voiceover** and **After dark**, then balance the four faders. Click **Save WAV to library** to export the complete 24-second mix as 44.1 kHz, 16-bit stereo.
 
-![Remix four tracks and save the result.](./images/tide-radio-en.webp)
+![Four stems with waveform, solo and volume controls](./images/tide-radio-en.webp)
 
-Both visual templates open a PSD in the 源稿 folder. Quick edits and the layer tree share the same artwork. Drafts stay on this computer. Save a layered copy before handing off a design. Older projects and Tide Radio still use index.html at the project root. Save your work before closing that tab. [Layer editing guide](./Assets.en.md#layered-artwork-and-selective-ai-edits)
+[Layer editing guide](./Assets.en.md#layered-artwork-and-selective-ai-edits)
 
+### From an image to AI Studio
 
+Right-click an image and choose **AI Studio** or open a blank tab. Compare previews before adding anything to the library.
 ![Editing an illustration in AI Studio](./images/studio-en.webp)
 
 ![Copy to project](./images/copy-en.webp)
-
 
 ## Install and choose a language
 
@@ -57,37 +72,51 @@ Both visual templates open a PSD in the 源稿 folder. Quick edits and the layer
 
 ![English appearance settings showing language, theme and the three font size controls](./images/preferences-en.png)
 
-The template walkthrough uses SparkCrate 0.2.1. Some game examples show an earlier interface. The app can display English while project filenames, sample artwork and in-game text remain in Chinese. The examples below include the Chinese labels you will see inside the games.
+The template walkthrough uses SparkCrate 0.2.4. The app can display English while project filenames, sample artwork and in-game text remain in Chinese. The examples below include the Chinese labels you will see inside the games.
 
 ## Play a template
 
 Click the logo in the top left to return home. Choose **Pixel Farm** to follow this tutorial. **Dawn and Dusk by the Window** contains a 3D room and an animated cat. **Candy Match-3** is a good portrait layout test.
 
-![Six project templates in SparkCrate](./images/start-en.webp)
-
 1. Name the project “Summer Farm”. Choose **This device → Select Directory**. Select a **parent folder**. The app creates a new child folder with the project name.
 2. Leave version control at **Do Not Enable** for a first run, or select Git if you have Git installed and want a history of your changes.
 3. Click **Create from template**. Look for the `index.html` tab. If you close it, double-click the file in the project root in **Asset library**.
-
-<img src="./images/create-en.png" width="536" alt="Create from template dialog waiting for a parent folder">
 
 **Already have files?** Choose **New project** and select the existing project folder itself. Use **Keep the existing configuration** to retain its setup. If the game requires a dev server or engine, start it using the project instructions and open its preview URL in a browser tab.
 
 ### Sell a basket of carrots
 
-Click the tilled plot and wait for the farmer. Choose carrot (**胡萝卜**), plant (**播种**) and water (**浇水**). When the crop is ready, harvest it (**收获**). Click the basket on the soil to pick it up, then click the red farmhouse or the shop sign (**商店**).
+### Pixel Farm
 
-| Pick up the basket | Sell it at the shop |
-| --- | --- |
-| ![The harvested carrots are in a basket on the soil. Click the basket once more.](./images/basket.png) | ![The green button in the top row sells the basket for 16 coins.](./images/sell.png) |
+1. Select plot 1 and wait for the farmer. Choose carrot (胡萝卜), plant (播种), then water (浇水). The actions change with the plot. Wait for the crop to mature or fertilize it once.
+2. Harvest (收获). Pick up the basket next to the plot or use 拾取. Head to the store with 去商店 or click the red farmhouse.
+3. Sell (出售) the first basket for 16 coins. Buy another plot or save for a fruit tree, a pond or a hive in 设施. When fishing, wait for the exclamation mark before reeling in.
 
-Click **出售 · 16 金币**. On the first sale your balance should change from 0 to 16. If you cannot see the sell button, go back and check whether the basket is still on the ground.
+![The first basket is ready to pick up](./images/harvest.webp)
+
+![Selling the first basket at the red farmhouse](./images/sale.webp)
+
+![Fishing in the newly unlocked pond](./images/fishing.webp)
 
 ### Test the layout
 
 Right-click the **Asset library** tab and choose **Move to left pane**. Keep `index.html` on the right. Choose **Device size** to test a preset or custom viewport, then switch orientation. Check that the plot and shop controls are still easy to reach. Use **Preview on phone** on a trusted network for touch testing. Stop the preview afterwards and keep temporary links and QR codes private.
 
-![English workspace showing seven files on the left and the running farm in a landscape preview on the right](./images/workspace-light-en.png)
+### Candy Match-3
+
+Slide the blue square on the first row down one cell to align three stars. Score 420 in 10 moves, then collect 9 hearts in 12 moves and 13 stars in 14 moves. Invalid swaps cost no moves. Cascades count toward the goal.
+
+Use **Device size** to switch between landscape and portrait. Check the first hint, the bottom row and the restart control. You can also play with a keyboard.
+
+![First move and target on the opening board](./images/match-board.webp)
+
+### Dawn and Dusk by the Window
+
+Requires WebGL 2. Compare daylight (日光), dusk (黄昏) and night (入夜) using the controls at bottom left. Choose 实时 to follow local time. Click the lamp to switch it on and tap the cat bed to interact.
+
+Open the inventory (物品栏), pick a stack of books or a vase and click the cabinet top to place it. Drag an object to move it and turn the ring to rotate. Use the clean view control to hide tools. Press **Esc** to return.
+
+![The cat and rotation control at dusk](./images/room-cat.webp)
 
 ## Extract one icon without changing the game
 
