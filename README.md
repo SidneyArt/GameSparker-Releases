@@ -88,7 +88,7 @@ SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作�
 
 ### 在 Windows 上安装
 
-1. 打开[最新正式版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)，展开页面下方的 **Assets**，下载名称以 `GameSparker-Setup-` 开头、以 `.exe` 结尾的安装程序。此安装包适用于 64 位 Windows（x64）。
+1. 打开[最新正式版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)，展开页面下方的 **Assets**，下载名称以 `SparkCrate-Setup-` 开头、以 `.exe` 结尾的安装程序。此安装包适用于 64 位 Windows（x64）。
 2. 运行安装程序，按向导完成安装，打开 **SparkCrate**。`windows-x64.json` 供客户端检查更新，GitHub 列出的 **Source code** 压缩包也不用于安装。
 3. 首次可直接进入主页，选普通项目或模板。准备接入模型时，可回到 **设置 → 新手引导**，或直接打开[智能体供应商](./Models.md#选择会话模型)。
 

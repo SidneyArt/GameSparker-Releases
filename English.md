@@ -79,7 +79,7 @@ Right-click an image and choose **AI Studio** or open a blank tab. Compare previ
 
 ## Install and choose a language
 
-1. Open the [latest release](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest). Under **Assets**, download the Windows installer named `GameSparker-Setup-<version>.exe`. The JSON file is for the updater. GitHub’s source archives do not contain the desktop installer.
+1. Open the [latest release](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest). Under **Assets**, download the Windows installer named `SparkCrate-Setup-<version>.exe`. The JSON file is for the updater. GitHub’s source archives do not contain the desktop installer.
 2. Run the installer and open SparkCrate. Explore the library and templates before setting up a model if you wish. Downloads and app updates require no GitHub account, GitHub CLI or SparkCrate sign-in.
 3. To switch from Chinese, press `Ctrl+,` and select **外观 → 语言 → English**. The same screen lets you change the theme and adjust the font sizes for the workspace, agent and Markdown preview.
 
