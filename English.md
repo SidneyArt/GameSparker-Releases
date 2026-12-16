@@ -28,38 +28,39 @@ Try the first template, Pixel Farm. Plant carrots, sell your harvest and find th
 
 ### Sky Post
 
-1. Open the PSD in the 源稿 folder. The puffin and two skies have separate layers. In **Quick edit**, choose **Night flight**. The lighthouse lights up and the scarf and satchel stay in place.
-2. Change the name, route and message. Select **Preview collection** to check the character sheet, postcard and expression study. Change the name once for all three. For a different character, replace the flight pose, turnaround and expressions separately. Swatches record the palette.
-3. Enlarge a print or download one PNG. Send the set to a new board for a snapshot you can compare later. The postcard and expression study use the relevant template layers. Extra layers you add to the sheet stay on that sheet.
+1. Open Quick edit and write a note in the Motto field. Try “Meet me at the lighthouse tonight.” Edit the name, message or flying puffin independently.
+2. Choose Preview postcard and artwork, then Compare day and night. Check which sky suits your note. Choose Save to outputs to keep one PNG.
+3. To make a decision with someone else, choose Compare on a board. Write your reason under the two images. The board keeps those snapshots when you edit the PSD again.
 
-![The flying puffin and each sky on separate layers](./images/layered-tree-en.webp)
+![One message under two different skies](./images/cards-en.webp)
 
-![Character sheet, postcard and expression study from one PSD](./images/collection-en.webp)
+![The two postcards with room to record your choice](./images/board-sky-post-en.webp)
 
-To try a rainy flight, open **创作白板.canvas** and follow the link from the lighthouse to the rain prompt. Only the landscape feeds the prompt. Check the reference before you choose a model and start the job. Replace the day or night backdrop in the PSD to use your new sky throughout the set.
-
-![The source puffin, island, optional rain prompt and postcard proofs](./images/board-sky-post-en.webp)
+The full sheet includes all visible layers. The postcard and expression study use named layers only. The flying puffin, turnaround and expression sketches are separate drawings. To try rain over the lighthouse, choose the background for AI editing and check the reference before you run it.
 
 ### Yuzu Fizz
 
-1. In **Quick edit**, click the product thumbnail to insert a transparent cutout. Edit the series name, script headline, subtitle and footer. The label is part of the product photo. The yellow brushstroke has its own layer.
-2. Lock the product and series name. Compare **Coast**, **Pool** and **Sunlight**. Open Layers to move the slice or hide the splash. With a configured model, choose **AI background only** to send just the active backdrop.
-3. Open **Compare layouts** to check the 1600 × 900 banner, 1080 × 1080 square and 1080 × 1440 poster. Make final adjustments after selecting a size. Download all three PNGs as a ZIP or put snapshots on a new board.
-4. To hand off a layered file, choose a size and export a PSD. All four text layers stay editable. SparkCrate includes the script font. Before editing a headline or character name in Photoshop, download the font and license from the export dialog and install Zhi Mang Xing. Without it the artwork may look right until you edit the text, when Photoshop may substitute another face.
+1. Choose Replace product and pick a transparent cutout. The label stays with the photo. The shadow, ink color and four text layers can change independently.
+2. Choose Vermilion or Ultramarine and edit the headline. Preview all three sizes to check the spacing around the cap and type. [Compare inks](./images/inks-en.webp) shows both colors at the current size.
+3. Enlarge a proof, save one PNG to the project or download the set. To discuss both colorways, put them on a board and write down your choice below.
 
-![The can, slice, script headline and backgrounds in a layered design](./images/layered-ad-en.webp)
+![The bottle, ink and headline are separate layers](./images/layered-ad-en.webp)
 
-![Compare the banner, square and poster before delivery](./images/compare-en.webp)
+![One product shot fitted to three sizes](./images/compare-en.webp)
 
-**Where to save.** Quick edit and Layers share the local PSD draft. Each project contains **创作白板.canvas** with sources, finished prints and an optional background prompt. Opening it never starts a model. Open **index.html** for a separate offline proof or a borderless Sky Post illustration. Save the PNG before closing that page. It does not change the PSD.
+![Two ink colors on a comparison board](./images/board-yuzu-campaign-en.webp)
 
-View examples　[Yuzu Fizz board](./images/board-yuzu-campaign-en.webp) · [Offline proof sheet](./images/yuzu-campaign-en.webp) · [Sky Post postcard](./images/airmail-en.webp)
+Quick edit and Layers share a local draft. An optional AI paper edit uses just the paper as a reference. Choose each size and export a separate PSD. For live type in another editor, download the fonts and licenses from the corresponding PSD export panel. Yuzu Fizz uses Bodoni Moda Italic. Sky Post uses Zhi Mang Xing for the name. Missing fonts can change the layout.
 
 ### Tide Radio
 
-Open `index.html` and click a waveform to seek. Solo a stem with **S** or mute it with **M**. Compare **Original**, **Voiceover** and **After dark**, then balance the four faders. Click **Save WAV to library** to export the complete 24-second mix as 44.1 kHz, 16-bit stereo.
+1. Press play and switch to Voice-over. With the melody out of the way, turn Drums down to 42% and read a line aloud. Switch to Original to compare at the same position.
+2. Click a waveform to seek. M mutes a track and S solos it. Save the first 12 seconds or all 24 as a stereo WAV. Reopen Mix tracks from the project library.
+3. In any project, select two to eight short clips, right-click and choose Mix tracks. Mono and stereo clips start together. Each may be up to two minutes and 24 MB.
 
-![Four stems with waveform, solo and volume controls](./images/tide-radio-en.webp)
+![Four waveforms, levels and the voice-over preset](./images/tide-radio-en.webp)
+
+These three templates open directly in the app. Create fresh copies on Home to try them. Older projects keep their files. Use Ctrl + wheel in grid view to resize square previews.
 
 [Layer editing guide](./Assets.en.md#layered-artwork-and-selective-ai-edits)
 
