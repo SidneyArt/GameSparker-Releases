@@ -2,7 +2,7 @@
 
 [English](#sparkcrate) · [简体中文](#简体中文)
 
-**[Download for Windows x64](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)** · [Website](https://sidneyart.github.io/SparkCrate-Releases/) · [Illustrated guide](https://sidneyart.github.io/SparkCrate-Releases/guide/) · [Release notes](./CHANGELOG.md)
+**[Download for Windows x64](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)** · [Website](https://sparkcrate.app/) · [Illustrated guide](https://sparkcrate.app/guide/) · [Release notes](./CHANGELOG.md)
 
 SparkCrate is a digital asset manager and AI creation workspace for Windows. Organize images, audio, video and 3D files by project. Compare AI variations, build a visual board and send finished work to the tools you use. No game engine is required.
 
@@ -10,22 +10,24 @@ SparkCrate is a digital asset manager and AI creation workspace for Windows. Org
 
 ## Start with work you can edit
 
-Pick a template on Home and select a parent folder. Each project includes its source material and finished examples. You can edit the artwork, arrange layouts and mix audio offline.
+Choose a template on Home, then a parent folder. All six include ready-to-edit examples and work offline without a model. Existing projects stay as you left them. Create a fresh copy to try the new designs.
 
-| Project | Source files and output |
+| Template | What to do first |
 | --- | --- |
-| [Sky Post](https://sidneyart.github.io/SparkCrate-Releases/guide/#sky-post) | Open a layered PSD to change the character name, caption, palette, key art or turnaround. Export just the illustration or deliver the full character sheet with its editable layers. |
-| [Yuzu Fizz](https://sidneyart.github.io/SparkCrate-Releases/guide/#yuzu-campaign) | Edit the headline and product image in one PSD. Lock the lettering and product while changing the background. Switch between banner, square and poster layouts and export each as a layered file, PNG, JPG or WebP. |
-| [Tide Radio](https://sidneyart.github.io/SparkCrate-Releases/guide/#tide-radio) | Listen to the original 24-second recording and isolate drums, bass, electric piano or melody with S. Mute tracks with M, balance the levels and save a stereo WAV at 44.1 kHz. |
-| Pixel Farm, Dawn and Dusk by the Window, Candy Match-3 | Explore sprites, animation, 3D props and interactive scenes. Try a change in the built-in preview. |
+| [Sky Post](https://sparkcrate.app/guide/#sky-post) | Edit the character sheet, expression strip and palette in a PSD. Make a postcard or export the original illustration from the quick proof. |
+| [Yuzu Fizz](https://sparkcrate.app/guide/#yuzu-campaign) | Edit the product, fruit, shadows and copy as separate layers. Compare three backdrops in banner, square and poster formats. |
+| [Tide Radio](https://sparkcrate.app/guide/#tide-radio) | Seek on any waveform, mute or solo four stems and compare three mixes. Export a 24-second stereo WAV. |
+| [Pixel Farm](https://sparkcrate.app/guide/#pixel-farm) | Grow crops beside the stream. Actions follow the selected plot. Sell your harvest to buy land, fruit trees, a pond or a hive. |
+| [Dawn and Dusk by the Window](https://sparkcrate.app/guide/#room) | Arrange books and a vase, switch on the lamp, interact with the cat and compare the room under daylight, dusk and night lighting. |
+| [Candy Match-3](https://sparkcrate.app/guide/#match) | Reach 420 points, collect hearts, then gather stars in three 6 × 6 challenges. Play in portrait or landscape with a mouse, touch or keyboard. |
 
-Both visual templates open a PSD in the 源稿 folder. Quick edits and the layer tree share the same artwork. Drafts stay on this computer. Save a layered copy before handing off a design. Older projects and Tide Radio still use index.html at the project root. Save your work before closing that tab.
+Both visual projects open the PSD in the `源稿` folder. Quick edit and Layers share a local draft. Save a layered copy before handoff. The root `index.html` is an independent proof sheet, so save its output before closing it.
 
 ## Keep the product and change the background
 
-Open the PSD in the 源稿 folder and brush over part of the background. Send that area to your model, compare variations and add a layer. Keep the text, product and shadow separate when exporting a layered copy. [Layer editing guide](https://sidneyart.github.io/SparkCrate-Releases/guide/assets/#layers)
+Open Yuzu Fizz and lock the product and brand type. Hide the sunlight layer and use the supplied pool image, or generate a background with a compatible model. Check each crop and export the banner, square and poster separately. [Layer editing guide](https://sparkcrate.app/guide/assets/#layers)
 
-![Yuzu Fizz with separate product, lettering and background](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/layered-ad-en.webp)
+![Yuzu Fizz with separate product, lettering and background](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/blue-en.webp)
 
 ## Project libraries and AI creation
 
@@ -43,11 +45,11 @@ Download the Windows x64 installer from **[Releases](https://github.com/SidneyAr
 
 The installer retains the GameSparker-Setup filename for upgrade compatibility. Run it in the existing installation to refresh the shortcuts. Keep your project folders and settings. Downloads and updates require no login. Current features are open without a new subscription. Model and computing providers may charge separately.
 
-[Asset editing](https://sidneyart.github.io/SparkCrate-Releases/guide/assets/) · [Models and whiteboards](https://sidneyart.github.io/SparkCrate-Releases/guide/models/) · [Shortcuts and troubleshooting](https://sidneyart.github.io/SparkCrate-Releases/guide/workspace/) · [Printable guides](https://github.com/SidneyArt/SparkCrate-Releases/tree/codex/guide)
+[Asset editing](https://sparkcrate.app/guide/assets/) · [Models and whiteboards](https://sparkcrate.app/guide/models/) · [Shortcuts and troubleshooting](https://sparkcrate.app/guide/workspace/) · [Printable guides](https://github.com/SidneyArt/SparkCrate-Releases/tree/codex/guide)
 
 ## 简体中文
 
-**[下载 Windows x64 版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)** · [中文使用手册](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/) · [更新记录](./CHANGELOG.md)
+**[下载 Windows x64 版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)** · [中文使用手册](https://sparkcrate.app/zh/guide/) · [更新记录](./CHANGELOG.md)
 
 SparkCrate 是面向个人创作者和小团队的 Windows 数字资产管理与 AI 创作工作台。每个项目独立管理素材、白板和制作记录。你可以从插画、商品设计、音频或一个空文件夹开始，无需连接游戏引擎。
 
@@ -55,22 +57,24 @@ SparkCrate 是面向个人创作者和小团队的 Windows 数字资产管理与
 
 ### 从一份可以编辑的作品开始
 
-在主页选模板，选择父目录并创建项目。原始素材、可编辑源稿和成品随项目保存。改图、排版和混音都可离线完成。
+从主页选择模板，指定父目录。六套项目都带有素材和可修改的作品，无需连接模型就能开始。已有项目保留原样，要试新版请新建副本。
 
 | 模板 | 可以完成的作品 |
 | --- | --- |
-| [云端邮差](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/#sky-post) | 在分层 PSD 里改角色名、寄语和色卡，替换主视觉或三视图。可单独导出插画，也能交付整张角色设定卡和可继续编辑的分层稿。 |
-| [柚光气泡](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/#yuzu-campaign) | 在同一份 PSD 上改标题和商品图，锁定商品与品牌，只替换背景。切换横幅、方图和竖版海报，分别导出分层稿或 PNG、JPG、WebP 成品。 |
-| [潮汐电台](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/#tide-radio) | 项目带有 24 秒原创配乐、鼓组、贝斯、电钢琴、旋律分轨和封面。用 M 静音、S 独奏，调平各轨音量，保存 44.1 kHz 双声道 WAV。 |
-| 像素农场、窗畔晨昏、糖果三消 | 使用现成的图集、动画、3D 道具和场景，打开预览验证你的修改。 |
+| [云端邮差](https://sparkcrate.app/zh/guide/#sky-post) | 在 PSD 里换主视觉、三视图和表情稿，调整角色色卡。打开快捷页可导出一张航空明信片。 |
+| [柚光气泡](https://sparkcrate.app/zh/guide/#yuzu-campaign) | 透明商品、鲜柚、树影和文字各自分层。用同一套文案比较日光、泳池和静物三种布景的横幅、方图、海报。 |
+| [潮汐电台](https://sparkcrate.app/zh/guide/#tide-radio) | 在波形上定位，静音或独奏四条分轨。对照原曲、旁白底乐和夜航三个版本，输出 24 秒立体声 WAV。 |
+| [像素农场](https://sparkcrate.app/zh/guide/#pixel-farm) | 在溪边农场播种、照料、收获。工具随地块切换，卖菜赚来的金币可以换新田、果树、鱼池或蜂箱。 |
+| [窗畔晨昏](https://sparkcrate.app/zh/guide/#room) | 在三维房间里摆好书叠和花瓶，点亮台灯，与猫互动，再切换实时、日光、黄昏和入夜查看光影。 |
+| [糖果三消](https://sparkcrate.app/zh/guide/#match) | 在 6 × 6 棋盘上连闯三关。先拿到 420 分，再收集爱心和星星。支持横屏、竖屏、触控和键盘。 |
 
-两套视觉模板默认打开「源稿」里的 PSD。图层面板与快捷编辑共用一份画稿，草稿留在本机。交付或换机前请另存分层稿。旧项目和潮汐电台仍可双击根目录的 index.html 打开，关闭前请保存作品。
+两套视觉模板默认打开 `源稿` 里的 PSD。快捷编辑和图层面板共用一份本机草稿，交付前请另存分层稿。根目录的 `index.html` 用于独立试稿，两边互不覆盖。关闭前请保存作品。
 
 ### 商品不变，只换背景
 
-打开「源稿」里的 PSD，选中背景层并用画笔圈出一小块。可以只把这部分送给 AI，比较结果后加入新层。导出时保留文字、商品和阴影各自的图层。 [分层稿操作指南](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/assets/#layers)
+打开「柚光气泡」，锁定商品和品牌文字。隐藏「日光与树影」，试试模板里的泳池照片，或把背景层单独交给已配置的 AI 模型。检查裁切，依次导出横幅、方图和海报。 [分层稿操作指南](https://sparkcrate.app/zh/guide/assets/#layers)
 
-![柚光气泡的标题、商品与背景可以分别修改](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/layered-ad-zh.webp)
+![柚光气泡的标题、商品与背景可以分别修改](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/blue-zh.webp)
 
 ### 项目资产库和 AI 创作
 
@@ -86,4 +90,4 @@ SparkCrate 是面向个人创作者和小团队的 Windows 数字资产管理与
 
 下载和更新无需登录。当前开放功能不新增会员要求，自选模型和算力按提供方规则使用。
 
-[资产编辑](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/assets/) · [模型与白板](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/models/) · [快捷键和问题排查](https://sidneyart.github.io/SparkCrate-Releases/zh/guide/workspace/) · [图文手册](https://github.com/SidneyArt/SparkCrate-Releases/tree/codex/guide)
+[资产编辑](https://sparkcrate.app/zh/guide/assets/) · [模型与白板](https://sparkcrate.app/zh/guide/models/) · [快捷键和问题排查](https://sparkcrate.app/zh/guide/workspace/) · [图文手册](https://github.com/SidneyArt/SparkCrate-Releases/tree/codex/guide)
