@@ -24,30 +24,36 @@ Choose a template on Home, select a parent folder and click **Create from templa
 
 ![The six project templates on Home](./images/start-en.webp)
 
+Try the first template, Pixel Farm. Plant carrots, sell your harvest and find the matching sprite sheet in the project library. [Play Pixel Farm](#pixel-farm)
+
 ### Sky Post
 
-1. The project opens the PSD in `源稿`. In **Quick edit**, replace the illustration, character views or expression strip. Each is a layer. The courier and sky within the illustration are painted together.
-2. Edit the name, route and message. Click one of the five color swatches. In **Layers**, hide the key art, check that the other drawings stay put, then show it again.
-3. Use **Export** to save a layered copy or deliver the character sheet. For a postcard, expression strip or the illustration on its own, double-click `index.html` at the project root.
+1. Open the PSD in the 源稿 folder. The puffin and two skies have separate layers. In **Quick edit**, choose **Night flight**. The lighthouse lights up and the scarf and satchel stay in place.
+2. Change the name, route and message. Select **Preview collection** to check the character sheet, postcard and expression study. Change the name once for all three. For a different character, replace the flight pose, turnaround and expressions separately. Swatches record the palette.
+3. Enlarge a print or download one PNG. Send the set to a new board for a snapshot you can compare later. The postcard and expression study use the relevant template layers. Extra layers you add to the sheet stay on that sheet.
 
-![The character sheet and its layers](./images/layered-tree-en.webp)
+![The flying puffin and each sky on separate layers](./images/layered-tree-en.webp)
 
-![Laying out a postcard in the quick proof](./images/airmail-en.webp)
+![Character sheet, postcard and expression study from one PSD](./images/collection-en.webp)
+
+To try a rainy flight, open **创作白板.canvas** and follow the link from the lighthouse to the rain prompt. Only the landscape feeds the prompt. Check the reference before you choose a model and start the job. Replace the day or night backdrop in the PSD to use your new sky throughout the set.
+
+![The source puffin, island, optional rain prompt and postcard proofs](./images/board-sky-post-en.webp)
 
 ### Yuzu Fizz
 
-1. Open the PSD and use **Quick edit** to replace the product with a transparent cutout. For another flavor, replace or hide the citrus layer too. Edit the series, headline, subtitle and footer.
-2. Lock the product and brand copy. In **Layers**, hide 日光与树影 (sun and shade), select 背景色 (background) and replace its contents with `布景/泳池日光.webp`. Check that the shadow touches the base of the can.
-3. With a compatible model, you can also select the background alone and try an AI variation. Preview before adding or replacing a layer. The example here uses the pool backdrop supplied with the project.
-4. Return to **Quick edit**. Switch between the 1600 × 900 banner, 1080 × 1080 square and 1080 × 1440 poster. Check cropping and type in each. Save a PSD per size or export PNG, JPG or WebP.
+1. In **Quick edit**, click the product thumbnail to insert a transparent cutout. Edit the series name, script headline, subtitle and footer. The label is part of the product photo. The yellow brushstroke has its own layer.
+2. Lock the product and series name. Compare **Coast**, **Pool** and **Sunlight**. Open Layers to move the slice or hide the splash. With a configured model, choose **AI background only** to send just the active backdrop.
+3. Open **Compare layouts** to check the 1600 × 900 banner, 1080 × 1080 square and 1080 × 1440 poster. Make final adjustments after selecting a size. Download all three PNGs as a ZIP or put snapshots on a new board.
+4. To hand off a layered file, choose a size and export a PSD. All four text layers stay editable. The export dialog offers the script font and license for other editors.
 
-![Pool background selected with separate product, fruit and copy layers](./images/blue-en.webp)
+![The can, slice, script headline and backgrounds in a layered design](./images/layered-ad-en.webp)
 
-For a quick proof, open `index.html`, try the three backdrops in any of the three formats and click **Save PNG to library**.
+![Compare the banner, square and poster before delivery](./images/compare-en.webp)
 
-![A square campaign proof with the pool backdrop](./images/yuzu-campaign-en.webp)
+**Where to save.** Quick edit and Layers share the local PSD draft. Each project contains **创作白板.canvas** with sources, finished prints and an optional background prompt. Opening it never starts a model. Open **index.html** for a separate offline proof or a borderless Sky Post illustration. Save the PNG before closing that page. It does not change the PSD.
 
-**Keep the two editing paths separate.** Quick edit and Layers share one PSD draft on this computer. Save a layered copy to hand it off. The project’s `index.html` is a separate proof sheet. Save an image before closing it. It does not overwrite the PSD.
+View examples　[Yuzu Fizz board](./images/board-yuzu-campaign-en.webp) · [Offline proof sheet](./images/yuzu-campaign-en.webp) · [Sky Post postcard](./images/airmail-en.webp)
 
 ### Tide Radio
 
@@ -72,7 +78,7 @@ Right-click an image and choose **AI Studio** or open a blank tab. Compare previ
 
 ![English appearance settings showing language, theme and the three font size controls](./images/preferences-en.png)
 
-The template walkthrough uses SparkCrate 0.2.4. The app can display English while project filenames, sample artwork and in-game text remain in Chinese. The examples below include the Chinese labels you will see inside the games.
+The template walkthrough uses SparkCrate 0.2.5. The app can display English while project filenames, sample artwork and in-game text remain in Chinese. The examples below include the Chinese labels you will see inside the games.
 
 ## Play a template
 

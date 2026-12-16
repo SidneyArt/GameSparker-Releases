@@ -11,7 +11,7 @@ Replace a product image in Yuzu Fizz or take the illustration out of a Sky Post 
 1. **Open a design**<br>
    Drop a PSD into your project or create Yuzu Fizz from Home. Search the library by layer name and open the design. Searches use the last version saved to the library. In Layers, use the eye to toggle visibility or right-click to isolate a layer.
 2. **Adapt one layout**<br>
-   Use Quick edit to swap the product or rewrite the headline. Switch between a 1600 × 900 banner, a 1080 × 1080 square and a 1080 × 1440 poster. Lock the product and brand to work on the background alone. Export each layout separately. In your own PSD, make an image or simple text layer replaceable in Properties and save a layered copy to reuse it.
+   Replace the cutout and script headline. Lock the product and series name and change the setting. Use Compare layouts to inspect the banner, square and poster, download the three PNGs as a ZIP or send snapshots to a board. Export a PSD for each size you need. The export dialog offers the font and license. In your own PSD, mark a basic text or image layer as replaceable in Properties.
 
    ![Yuzu Fizz with separate product, lettering and background](./images/layered-ad-en.webp)
 
