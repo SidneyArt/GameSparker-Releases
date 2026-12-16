@@ -4,7 +4,28 @@
 
 [First project](./English.md) · [Agents and generation](./Models.en.md) · [Projects and updates](./Workspace.en.md) · [Product overview](https://github.com/SidneyArt/SparkCrate-Releases)
 
-You can do every editing exercise in this chapter using the files in the built-in templates. Start in **Pixel Farm**. You will find the basket from the first harvest, mark a playtest issue and turn four stages of growth into a short animation.
+Replace a product image in Yuzu Fizz or take the illustration out of a Sky Post character sheet. To practise search, annotation, cropping and animation, skip to the next section and open the sprite sheet in Pixel Farm.
+
+## Layered artwork and selective AI edits
+
+1. **Open a design**<br>
+   Drop a PSD into your project or create Yuzu Fizz from Home. Search the library by layer name and open the design. Searches use the last version saved to the library. In Layers, use the eye to toggle visibility or right-click to isolate a layer.
+2. **Adapt one layout**<br>
+   Use Quick edit to swap the product or rewrite the headline. Switch between a 1600 × 900 banner, a 1080 × 1080 square and a 1080 × 1440 poster. Lock the product and brand to work on the background alone. Export each layout separately. In your own PSD, make an image or simple text layer replaceable in Properties and save a layered copy to reuse it.
+
+   ![Yuzu Fizz with separate product, lettering and background](./images/layered-ad-en.webp)
+
+3. **Take a detail**<br>
+   Select a layer, a group or a brushed area. Export a transparent PNG cropped to its bounds or keep its position on the canvas. Drag a layer into a board or a chat to make an independent snapshot.
+
+   ![Sky Post with separate artwork, text and palette layers](./images/layered-tree-en.webp)
+
+4. **Try AI on a selection**<br>
+   Right-click and open AI Studio to generate a variation, extract a subject or fill the background. Only the selection is shared by default. Including the visible composite is optional. Preview the result before adding a layer or group. Check areas the model reconstructed behind the subject. Your provider may charge for requests. Ordinary editing works offline.
+5. **Keep a layered copy**<br>
+   Drafts stay on this device. Export a PSD, PSB or a supported OpenRaster pixel stack for further editing. Choose PNG, JPG or WebP for delivery. The original stays intact. If another app changed it, review those changes or save a separate copy.
+
+Use 8-bit RGB PSD for best results. Ordinary text stays editable, but typography depends on installed fonts. Very large PSB files may offer a proxy only. KRA, ORA and XCF expose supported pixel layers and groups. ASE and ASEPRITE open by frame. TIFF distinguishes Photoshop layers, pages and flat images. Check advanced type, smart object contents, animation, filters and high bit depths in the source application.
 
 ## Find the right file
 

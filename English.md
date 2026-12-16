@@ -21,19 +21,19 @@ The desktop app was previously called Game Sparker. Existing project data and up
 
 ## Start with work you can edit
 
-Pick a template on Home and select a parent folder. Each new project includes the source material, an editor and finished examples. The three creative templates work offline without a model.
+Pick a template on Home and select a parent folder. Each project includes its source material and finished examples. You can edit the artwork, arrange layouts and mix audio offline.
 
 ### Sky Post
 
-Start with the key art, turnaround, art brief and finished example. Edit the name, route, caption and palette or replace both images, then save a new 1800 × 1820 PNG.
+Open a layered PSD to change the character name, caption, palette, key art or turnaround. Export just the illustration or deliver the full character sheet with its editable layers.
 
-![Edit a character sheet and its colors.](./images/sky-post-en.webp)
+![Edit a character sheet and its colors.](./images/layered-tree-en.webp)
 
 ### Yuzu Fizz
 
-Edit the headline and colors, switch between the still life and transparent cutout, then save a banner, a square post or a portrait poster. Compare with the three finished PNGs.
+Edit the headline and product image in one PSD. Lock the lettering and product while changing the background. Switch between banner, square and poster layouts and export each as a layered file, PNG, JPG or WebP.
 
-![Design three layouts from one photo set.](./images/yuzu-campaign-en.webp)
+![Design three layouts from one photo set.](./images/layered-ad-en.webp)
 
 ### Tide Radio
 
@@ -41,7 +41,7 @@ Listen to the original 24-second recording and isolate drums, bass, electric pia
 
 ![Remix four tracks and save the result.](./images/tide-radio-en.webp)
 
-Double-click index.html at the project root to return to the editor. Save a new file before closing the tab. Text fields and mixer levels reset when the editor closes.
+Both visual templates open a PSD in the 源稿 folder. Quick edits and the layer tree share the same artwork. Drafts stay on this computer. Save a layered copy before handing off a design. Older projects and Tide Radio still use index.html at the project root. Save your work before closing that tab. [Layer editing guide](./Assets.en.md#layered-artwork-and-selective-ai-edits)
 
 
 ![Editing an illustration in AI Studio](./images/studio-en.webp)
