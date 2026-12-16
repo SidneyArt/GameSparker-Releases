@@ -124,7 +124,7 @@
     const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)))
     const enlarge = $('[data-enlarge]', group)
     const vertical = matchMedia('(min-width:901px)')
-    const orientation = () => list.setAttribute('aria-orientation',vertical.matches ? 'vertical' : 'horizontal')
+    const orientation = () => list.setAttribute('aria-orientation',vertical.matches && !group.hasAttribute("data-inline") ? 'vertical' : 'horizontal')
     list.setAttribute('role','tablist')
     orientation()
     vertical.addEventListener('change',orientation)
@@ -162,7 +162,7 @@
         const count = tabs.length
         const prev = (i+count-1)%count, next = (i+1)%count
         const keys = {Home:0, End:count-1, ' ':i, ArrowLeft:prev, ArrowRight:next}
-        if(vertical.matches) Object.assign(keys,{ArrowUp:prev,ArrowDown:next})
+        if(vertical.matches && !group.hasAttribute("data-inline")) Object.assign(keys,{ArrowUp:prev,ArrowDown:next})
         if(!Object.hasOwn(keys,e.key)) return
         e.preventDefault()
         const target = tabs[keys[e.key]]
@@ -184,7 +184,7 @@
       all('[data-lang]').forEach(a => { a.hash = project?.hash || '' })
       return
     }
-    const section = ['#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#tools'].includes(location.hash) ||
+    const section = ['#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#tools','#editions','#loft'].includes(location.hash) ||
        previewGroups.some(g=>g.panels.some(p=>'#'+p.id===location.hash)) ? location.hash : ''
     all('[data-lang]').forEach(a=>a.hash=section)
   }
@@ -195,6 +195,8 @@
     previewGroups.forEach(({group,panels,activate})=>{
       const index = panels.findIndex(p=>'#'+p.id===hash)
       if(index<0)return
+      const fold=group.closest("details")
+      if (fold) fold.open=true
       activate(index)
       group.scrollIntoView({block:'start',behavior:'instant'})
     })
@@ -277,6 +279,7 @@
         movie.load()
         movie.remove()
       }
+      image.previewKey=null
       image.hidden=false
       image.className=''
       image.removeAttribute('src')
@@ -285,9 +288,10 @@
       zoom.setAttribute('aria-label',prompt)
       zoom.setAttribute('aria-pressed','false')
       detail.replaceChildren()
+      stage.classList.remove("open-grid")
       viewer.style.removeProperty('width')
     })
-    all('a[data-preview]').forEach(a=>a.addEventListener('click',e=>{
+    all('a[data-preview]').forEach(a=>a.addEventListener('click',async e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
       e.preventDefault()
       const data=a.dataset
@@ -304,16 +308,47 @@
         next.href=data.url
         detail.append(next)
       }
+      if (data.play) {
+        const play=document.createElement('a')
+        play.className='more play-now'
+        play.href=data.play
+        play.target='_blank'
+        play.rel='noopener'
+        play.textContent=t(data.play.includes('/sky-post/')?'Play in browser ↗':'Play in Chinese ↗','打开试玩 ↗')
+        detail.append(play)
+      }
+      if ('sample' in data) {
+        const save=document.createElement('a')
+        save.className='more save-sample'
+        save.textContent=t('Save a copy ↓','保存副本 ↓')
+        save.href=a.href
+        save.download=data.title+'.webp'
+        detail.append(save)
+      }
       viewer.showModal()
       if ('film' in data) {
         image.hidden=true
         const movie = document.createElement('video')
         movie.controls = movie.playsInline = true
         movie.preload = 'none'
-        movie.poster = $('img',a).src
+        movie.poster = $('img',a)?.src || $('.room-image img')?.src || ''
         movie.src = a.href
         movie.setAttribute('aria-label',data.title)
         stage.append(movie)
+      } else if (data.proof && $('img[hidden]',a)) {
+        // Rebuild the enlarged proof with exactly the planes the visitor chose.
+        const planes = [...a.querySelectorAll('img:not([hidden])')]
+        const large = document.createElement('canvas')
+        large.width=720
+        large.height=960
+        const pen=large.getContext('2d')
+        const key=Symbol()
+        image.previewKey=key
+        stage.classList.add('open-grid')
+        await Promise.all(planes.map(layer=>layer.decode().catch(()=>{})))
+        if (!viewer.open || image.previewKey!==key) return
+        for(const layer of planes) if(layer.naturalWidth) pen.drawImage(layer,0,0,720,960)
+        image.src=large.toDataURL('image/png')
       } else image.src=a.href
       viewer.scrollTop=stage.scrollLeft=stage.scrollTop=0
     }))

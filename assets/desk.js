@@ -9,6 +9,23 @@
     button.setAttribute('aria-pressed', String(active === button)))
   const time = seconds => '00:' + String(Math.floor(seconds)).padStart(2, '0')
 
+  // Visitors see a layer-by-layer example, with no inference or uploads.
+  const toggles = all('[data-visibility]')
+  const reset = $('[data-restore]')
+  function plane(button, visible) {
+    button.setAttribute('aria-pressed', String(visible))
+    const key = button.dataset.visibility
+    const planes = key === 'scene' ? ['scene', 'front'] : [key]
+    for (const id of planes) {
+      all('[data-plane="' + id + '"]').forEach(img => { img.hidden = !visible })
+    }
+    reset.disabled = toggles.every(b => b.getAttribute('aria-pressed') === 'true')
+  }
+  toggles.forEach(button => button.addEventListener('click', () => {
+    plane(button,button.getAttribute('aria-pressed') !== 'true')
+  }))
+  reset.addEventListener('click', () => toggles.forEach(b => plane(b,true)))
+
   // Search the small, local selection by title or supplied keywords.
   const input = $('[data-find]')
   const items = all('[data-match]')
@@ -58,7 +75,7 @@
         scene.removeAttribute('aria-busy')
       }
       shot.onerror = () => { if (order === change) scene.removeAttribute('aria-busy') }
-      shot.src = '/media/works/' + button.dataset.room + '.webp'
+      shot.src = button.dataset.image
     }
   })
 
@@ -108,18 +125,14 @@
   spinState()
 
   const pages = all('.leaf')
-  const narrow = matchMedia('(max-width:680px)')
   const book = $('#book')
   let page = 0
   function openSpread(by = 0) {
-    const count = narrow.matches ? 1 : 2
-    const first = Math.floor(page / count) * count
-    page = (first + by * count + pages.length) % pages.length
+    page = (page + by + pages.length) % pages.length
     const pad = n => String(n).padStart(2, '0')
-    pages.forEach((entry, index) => { entry.hidden = index < page || index >= page + count })
-    $('.position').textContent = pad(page + 1) + (count === 1 ? '' : ' – ' + pad(page + 2)) + ' / 06'
+    pages.forEach((entry, index) => { entry.hidden = index !== page })
+    $('.position').textContent = pad(page + 1) + ' / 06'
   }
-  narrow.addEventListener('change', () => openSpread())
   openSpread()
   all('[data-page]').forEach(b => { b.onclick = () => openSpread(Number(b.dataset.page)) })
   $('.narrative').addEventListener('keydown', e => {
