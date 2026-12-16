@@ -45,7 +45,7 @@ To try a rainy flight, open **创作白板.canvas** and follow the link from the
 1. In **Quick edit**, click the product thumbnail to insert a transparent cutout. Edit the series name, script headline, subtitle and footer. The label is part of the product photo. The yellow brushstroke has its own layer.
 2. Lock the product and series name. Compare **Coast**, **Pool** and **Sunlight**. Open Layers to move the slice or hide the splash. With a configured model, choose **AI background only** to send just the active backdrop.
 3. Open **Compare layouts** to check the 1600 × 900 banner, 1080 × 1080 square and 1080 × 1440 poster. Make final adjustments after selecting a size. Download all three PNGs as a ZIP or put snapshots on a new board.
-4. To hand off a layered file, choose a size and export a PSD. All four text layers stay editable. The export dialog offers the script font and license for other editors.
+4. To hand off a layered file, choose a size and export a PSD. All four text layers stay editable. SparkCrate includes the script font. Before editing a headline or character name in Photoshop, download the font and license from the export dialog and install Zhi Mang Xing. Without it the artwork may look right until you edit the text, when Photoshop may substitute another face.
 
 ![The can, slice, script headline and backgrounds in a layered design](./images/layered-ad-en.webp)
 
