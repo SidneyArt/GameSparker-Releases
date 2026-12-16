@@ -2,6 +2,12 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.2](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.2)
+
+### 启动窗口
+
+修复了 Windows 启动动画右上角出现异色矩形的问题。最小化、最大化和关闭按钮下方的背景现在会随动画淡出，再切换到工作区主题。浅色、深色和减少动态效果模式均生效。
+
 ## [v0.2.1](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.1)
 
 ### 从主页直接开始创作
