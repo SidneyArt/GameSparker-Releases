@@ -61,126 +61,180 @@
     updateMarker()
   }
 
-  const tabs = all('[data-tab]')
-  const panels = all('[data-panel]')
-  if (tabs.length) {
-    const languageLinks = all('[data-lang]')
-    const alternate = languageLinks[0].getAttribute('href')
-    const switchLanguage = () => {
-      const section = ['#features','#templates','#faq'].includes(location.hash) ? location.hash : ''
-      const panel = panels.find(item => !item.hidden)
-      const hash = section === '#templates' || section === '#faq' ? section :
-        panel !== panels[0] || location.hash.startsWith('#feature-') ? '#' + panel.id : section
-      languageLinks.forEach(a => a.setAttribute('href', alternate + hash))
-    }
-    $('.tabbar').setAttribute('role', 'tablist')
-    const showTab = active => {
-      tabs.forEach((a, i) => {
-        a.setAttribute('aria-selected', String(i === active))
-        a.tabIndex = i === active ? 0 : -1
-        panels[i].hidden = i !== active
+  const previewGroups = all('[data-tabs]').map(group => {
+    const list = $('[data-tablist]', group)
+    const tabs = Array.from(list.querySelectorAll('[data-tab]'))
+    const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)))
+    const enlarge = $('[data-enlarge]', group)
+    const vertical = group.classList.contains('case-body') ? matchMedia('(min-width:901px)') : null
+    const orientation = () => list.setAttribute('aria-orientation',vertical?.matches ? 'vertical' : 'horizontal')
+    list.setAttribute('role','tablist')
+    orientation()
+    vertical?.addEventListener('change',orientation)
+    const current = () => panels.find(panel => !panel.hidden)
+    const activate = index => {
+      tabs.forEach((tab,i) => {
+        const selected = index === i
+        tab.setAttribute('aria-selected',String(selected))
+        tab.tabIndex = selected ? 0 : -1
+        const hint = document.getElementById(tab.id+'-hint')
+        if (hint) hint.hidden = !selected
+        panels[i].hidden = !selected
       })
-      switchLanguage()
+      if (enlarge) enlarge.href = $('[data-preview]',panels[index]).href
     }
-    tabs.forEach((a, i) => {
-      a.setAttribute('role', 'tab')
-      a.setAttribute('aria-controls', panels[i].id)
-      panels[i].setAttribute('role', 'tabpanel')
-      panels[i].setAttribute('aria-labelledby', a.id)
-      panels[i].tabIndex = 0
-      a.addEventListener('click', e => {
+    tabs.forEach((tab,i) => {
+      tab.setAttribute('role','tab')
+      tab.setAttribute('aria-controls',panels[i].id)
+      panels[i].setAttribute('role','tabpanel')
+      panels[i].setAttribute('aria-labelledby',tab.id)
+      const label = $('.step-label',tab)
+      if (label){
+        label.id = tab.id+'-label'
+        tab.setAttribute('aria-labelledby',label.id)
+        panels[i].setAttribute('aria-describedby',tab.id+'-hint')
+      }
+      tab.addEventListener('click',e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         e.preventDefault()
-        history.replaceState(null, '', '#' + panels[i].id)
-        showTab(i)
+        activate(i)
+        history.replaceState(null,'',tab.hash)
+        updateLanguage()
       })
-      a.addEventListener('keydown', e => {
+      tab.addEventListener('keydown',e => {
         const count = tabs.length
-        const index = {ArrowLeft:(i+count-1)%count,ArrowRight:(i+1)%count,Home:0,End:count-1,' ':i}[e.key]
-        if (index === undefined) return
+        const prev = (i+count-1)%count, next = (i+1)%count
+        const keys = {Home:0, End:count-1, ' ':i, ArrowLeft:prev, ArrowRight:next}
+        if(vertical?.matches) Object.assign(keys,{ArrowUp:prev,ArrowDown:next})
+        if(!Object.hasOwn(keys,e.key)) return
         e.preventDefault()
-        tabs[index].focus()
-        tabs[index].click()
+        const target = tabs[keys[e.key]]
+        target.focus({preventScroll:true})
+        target.click()
       })
     })
-    const followAnchor = () => {
-      const id = panels.findIndex(el => '#' + el.id === location.hash)
-      if (id >= 0) {
-        showTab(id)
-        $('#features').scrollIntoView({behavior:'instant', block:'start'})
-      } else switchLanguage()
-    }
-    showTab(0)
-    followAnchor()
-    window.addEventListener('hashchange', followAnchor)
-    window.addEventListener('load', followAnchor, {once:true})
-    const slider = $('.compare input')
-    slider.addEventListener('input', () => slider.parentElement.style.setProperty('--split', slider.value + '%'))
+    enlarge?.addEventListener('click',e => {
+      if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || typeof HTMLDialogElement === 'undefined')return
+      e.preventDefault()
+      $('[data-preview]',current()).click()
+    })
+    activate(Number(group.dataset.default || 0))
+    return {group,panels,activate}
+  })
+  function updateLanguage(){
+    if(!previewGroups.length) return
+    const section = ['#features','#case','#templates','#faq'].includes(location.hash) ||
+       previewGroups.some(g=>g.panels.some(p=>'#'+p.id===location.hash)) ? location.hash : ''
+    all('[data-lang]').forEach(a=>a.hash=section)
   }
-
-  const copy = $('[data-copy]')
-  if (copy) {
-    const label = $('span', copy)
-    const initial = label.textContent
-    label.setAttribute('aria-live', 'polite')
-    let timer
-    copy.addEventListener('click', async () => {
-      const prompt = $('#prompt')
-      try {
-        await navigator.clipboard.writeText(prompt.textContent)
-        label.textContent = t('Copied', '已复制')
-      } catch {
-        const range = document.createRange()
-        range.selectNodeContents(prompt)
-        const selection = window.getSelection()
-        selection.removeAllRanges()
-        selection.addRange(range)
-        label.textContent = t('Selected. Copy to clipboard', '已选中，请手动复制')
+  function followHash(){
+    if(!previewGroups.length) return
+    const old = {'#feature-image':'#feature-assets','#feature-bot':'#feature-studio','#feature-model':'#feature-assets','#feature-panels':'#feature-assets'}
+    const hash = old[location.hash] || location.hash
+    previewGroups.forEach(({group,panels,activate})=>{
+      const index = panels.findIndex(p=>'#'+p.id===hash)
+      if(index<0)return
+      activate(index)
+      group.scrollIntoView({block:'start',behavior:'instant'})
+    })
+    updateLanguage()
+  }
+  const initialSection=location.hash
+  followHash()
+  window.addEventListener('pageshow',e=>{
+    if(!e.persisted && initialSection && location.hash===initialSection) requestAnimationFrame(followHash)
+  },{once:true})
+  window.addEventListener('hashchange',followHash)
+  const compare = $('.compare input')
+  if(compare){
+    const setPosition=()=>compare.parentElement.style.setProperty('--split',compare.value+'%')
+    compare.addEventListener('input',setPosition)
+    setPosition()
+  }
+  const expand = $('[data-expand]')
+  if(expand){
+    const extra = document.getElementById(expand.getAttribute('aria-controls'))
+    extra.hidden = true
+    expand.addEventListener('click',()=>{
+      extra.hidden = !extra.hidden
+      expand.setAttribute('aria-expanded',String(!extra.hidden))
+      expand.firstChild.nodeValue=extra.hidden?t('All templates','查看全部模板'):t('Show fewer','收起模板')
+      if(!extra.hidden && extra.getBoundingClientRect().top>innerHeight*.78){
+        extra.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
       }
-      clearTimeout(timer)
-      timer = setTimeout(() => { label.textContent = initial }, 3000)
     })
   }
 
   const viewer = $('#viewer')
-  if (viewer && typeof viewer.showModal === 'function') {
-    const image = $('.viewer-stage img', viewer)
-    const detail = $('.viewer-detail', viewer)
+  if(viewer && typeof viewer.showModal === 'function'){
+    const image = $('.viewer-stage img',viewer)
+    const detail = $('.viewer-detail',viewer)
+    const zoom = $('[data-zoom]',viewer)
     const stage = image.parentElement
-    image.addEventListener('load', () => {
-      image.classList.toggle('can-zoom', image.clientWidth < image.naturalWidth)
+    const prompt = t('View at actual size','原图尺寸'), fit = t('Fit image','适应窗口')
+    const zoomAt = (x=.5,y=.5) => {
+      if(zoom.hidden) return
+      const full = image.classList.toggle('full')
+      zoom.setAttribute('aria-pressed',String(full))
+      zoom.title = full?fit:prompt
+      stage.scrollLeft = full?image.clientWidth*x - stage.clientWidth/2:0
+      stage.scrollTop = full?image.clientHeight*y - stage.clientHeight/2:0
+    }
+    const measure = () => {
+      if(!image.naturalWidth || image.classList.contains('full'))return
+      zoom.hidden = image.clientWidth >= image.naturalWidth
+      image.classList.toggle('can-zoom',!zoom.hidden)
+    }
+    image.addEventListener('load',measure)
+    window.addEventListener('resize',()=>{ if(viewer.open)measure() })
+    zoom.addEventListener('click',()=>zoomAt())
+    image.addEventListener('click',e=>{
+      const r=image.getBoundingClientRect()
+      zoomAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
     })
-    image.addEventListener('click', () => {
-      if (image.classList.contains('can-zoom')) image.classList.toggle('full')
+    $('[data-close]',viewer).addEventListener('click',()=>viewer.close())
+    viewer.addEventListener('click',e=>{
+      if(e.target===viewer||e.target===stage)viewer.close()
     })
-    $('[data-close]', viewer).addEventListener('click', () => viewer.close())
-    viewer.addEventListener('click', e => {
-      const b = viewer.getBoundingClientRect()
-      if (e.target === viewer && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) viewer.close()
+    viewer.addEventListener('keydown',e=>{
+      if(e.altKey||e.metaKey||e.ctrlKey)return
+      if(e.key==='+'||e.key==='='||e.key==='-'){
+        e.preventDefault()
+        if((e.key==='-')===image.classList.contains('full')) zoomAt()
+      }else if(image.classList.contains('full') && /^Arrow/.test(e.key)){
+        e.preventDefault()
+        const offset = ({ArrowDown:[0,90],ArrowUp:[0,-90],ArrowLeft:[-90,0],ArrowRight:[90,0]})[e.key]
+        stage.scrollBy(...offset)
+      }
     })
-    viewer.addEventListener('close', () => {
+    viewer.addEventListener('close',()=>{
+      image.className=''
       image.removeAttribute('src')
-      image.className = ''
+      zoom.hidden=true
+      zoom.setAttribute('aria-pressed','false')
       detail.replaceChildren()
+      viewer.style.removeProperty('width')
     })
-    all('a[data-preview]').forEach(a => a.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    all('a[data-preview]').forEach(a=>a.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
       e.preventDefault()
-      const data = a.dataset
-      $('#viewer-title').textContent = data.title
-      image.alt = data.alt || data.title
-      image.src = a.href
-      viewer.classList.toggle('example-popup', Boolean(data.detail))
-      if (data.detail) {
-        detail.textContent = data.detail
-        const next = document.createElement('a')
-        next.className = 'more'
-        next.textContent = t('Try it in SparkCrate →', '查看操作步骤 →')
-        next.href = data.url
+      const data=a.dataset
+      $('#viewer-title').textContent=data.title
+      image.alt=data.alt||$('img',a)?.alt||data.title
+      zoom.hidden=true
+      zoom.title=prompt
+      viewer.classList.toggle('example-popup',Boolean(data.detail))
+      if(data.detail){
+        detail.textContent=data.detail
+        const next=document.createElement('a')
+        next.className='more'
+        next.textContent=t('Open the guide →','查看操作步骤 →')
+        next.href=data.url
         detail.append(next)
       }
       viewer.showModal()
-      viewer.scrollTop = stage.scrollTop = stage.scrollLeft = 0
+      image.src=a.href
+      viewer.scrollTop=stage.scrollLeft=stage.scrollTop=0
     }))
   }
 

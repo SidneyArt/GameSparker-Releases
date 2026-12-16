@@ -3,33 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c1031">
+<meta name="theme-color" content="#18191b">
 <title>第一个工程 · SparkCrate 使用手册</title>
 <meta name="description" content="用 SparkCrate 分层模板制作角色卡、商品海报，体验分轨混音、AI 制作、跨项目复制和互动游戏示例。">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="canonical" href="https://sidneyart.github.io/SparkCrate-Releases/zh/guide/">
-<link rel="alternate" hreflang="en" href="https://sidneyart.github.io/SparkCrate-Releases/guide/">
-<link rel="alternate" hreflang="zh-CN" href="https://sidneyart.github.io/SparkCrate-Releases/zh/guide/">
-<link rel="alternate" hreflang="x-default" href="https://sidneyart.github.io/SparkCrate-Releases/guide/">
+<link rel="canonical" href="https://sparkcrate.app/zh/guide/">
+<link rel="alternate" hreflang="en" href="https://sparkcrate.app/guide/">
+<link rel="alternate" hreflang="zh-CN" href="https://sparkcrate.app/zh/guide/">
+<link rel="alternate" hreflang="x-default" href="https://sparkcrate.app/guide/">
 <meta property="og:site_name" content="SparkCrate">
 <meta property="og:title" content="第一个工程 · SparkCrate 使用手册">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://sidneyart.github.io/SparkCrate-Releases/zh/guide/">
+<meta property="og:url" content="https://sparkcrate.app/zh/guide/">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:description" content="用 SparkCrate 分层模板制作角色卡、商品海报，体验分轨混音、AI 制作、跨项目复制和互动游戏示例。">
-<meta property="og:image" content="https://sidneyart.github.io/SparkCrate-Releases/assets/workshop.webp">
-<meta property="og:image:width" content="1817">
-<meta property="og:image:height" content="866">
+<meta property="og:image" content="https://sparkcrate.app/media/library-preview-zh.webp">
+<meta property="og:image:width" content="1184">
+<meta property="og:image:height" content="712">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/guide.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"第一个工程 · SparkCrate 使用手册","url":"https://sidneyart.github.io/SparkCrate-Releases/zh/guide/","description":"用 SparkCrate 分层模板制作角色卡、商品海报，体验分轨混音、AI 制作、跨项目复制和互动游戏示例。","inLanguage":"zh-CN","headline":"第一个工程 · SparkCrate 使用手册"}</script>
-<script defer src="../../assets/site.js"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=b61938793c">
+<link rel="stylesheet" href="../../assets/guide.css?v=419aec0f34">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"第一个工程 · SparkCrate 使用手册","url":"https://sparkcrate.app/zh/guide/","description":"用 SparkCrate 分层模板制作角色卡、商品海报，体验分轨混音、AI 制作、跨项目复制和互动游戏示例。","inLanguage":"zh-CN","headline":"第一个工程 · SparkCrate 使用手册"}</script>
+<script defer src="../../assets/site.js?v=0b00c3c119"></script>
 </head>
 <body class="manual">
-<a href="#main" class="skip">跳到正文</a><header class="top"><div class="wrap topbar"><a class="brand" href="../../zh/" aria-label="SparkCrate 首页"><img src="../../assets/mark.svg" alt="" width="38" height="38">SparkCrate</a><nav id="main-nav" class="navlinks" aria-label="主导航"><a href="../../zh/#features">功能</a><a href="../../zh/#templates">工程模板</a><a href="../../zh/guide/" aria-current="page">使用手册</a><a href="../../zh/#faq">常见问题</a><a class="mobile-only" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav><div class="tools"><a class="github" href="https://github.com/SidneyArt/SparkCrate-Releases" aria-label="SparkCrate on GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.55 11.55 0 0 0-3.65 22.5c.58.1.79-.25.79-.56v-2.22c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05a4.48 4.48 0 0 1 1.19 3.1c0 4.44-2.7 5.42-5.27 5.71.42.36.78 1.06.78 2.14v3.22c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7z"/></svg><span>GitHub</span></a><i class="vline"></i><a class="language" data-lang href="../../guide/" lang="en" hreflang="en"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>English</span></a><button class="theme-control" type="button" aria-label="切换阅读主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z"/></svg></button><button class="menu-trigger" type="button" aria-label="导航菜单" aria-controls="main-nav" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div></div></header>
+<a href="#main" class="skip">跳到正文</a>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg" alt="" width="32" height="32">SparkCrate</a>
+    <nav id="main-nav" class="navlinks" aria-label="主导航"><a href="/zh/#templates">项目模板</a><a href="/zh/guide/" aria-current="page">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">更新日志</a><a class="mobile-only" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <div class="tools"><a class="github" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="language" data-lang href="/guide/" lang="en" hreflang="en"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5.2 5-5.2 15 0 20 5.2-5 5.2-15 0-20Z"/></svg><span>English</span></a><button class="theme-control" type="button" aria-label="切换阅读主题"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12A5 5 0 0 0 7 12a5 5 0 0 0 10 0M12 2v2M12 20v2M22 12h-2M4 12H2m17 7-1.5-1.5m-11-11L5 5m14 0-1.5 1.5m-11 11L5 19"/></svg><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.6 8.6 0 0 1 10.6 3.5a8.7 8.7 0 1 0 9.9 9.9Z"/></svg></button>
+      <button class="menu-trigger" type="button" aria-label="导航菜单" aria-controls="main-nav" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+  </div>
+</header>
 <main id="main"><div class="wrap guide-layout">
   <aside class="side"><nav aria-label="手册章节">
     <a class="manual-home" href="../../zh/guide/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1zM12 6v14"/></svg>使用手册</a>
@@ -81,22 +90,37 @@
 </tr>
 </tbody></table></div>
 <h2 id="creative-templates">从一份可以编辑的作品开始</h2>
-<p>在主页选模板，选择父目录并创建项目。原始素材、可编辑源稿和成品随项目保存。改图、排版和混音都可离线完成。</p>
+<p>在主页选择一张模板封面，选父目录，点 <strong>创建模板工程</strong>。每次都得到一份独立项目，包含素材、说明和可修改的作品。六套示例都可以离线使用。升级会保留已建项目，想试新版请另建副本。</p>
+<a class="screenshot" data-preview data-title="主页上的六套项目模板" aria-label="主页上的六套项目模板" href="/media/start-zh.webp"><img src="/media/start-zh.webp" alt="主页上的六套项目模板" width="1700" height="1094" loading="lazy" decoding="async"></a>
 <h3 id="sky-post">云端邮差</h3>
-<p>在分层 PSD 里改角色名、寄语和色卡，替换主视觉或三视图。可单独导出插画，也能交付整张角色设定卡和可继续编辑的分层稿。</p>
-<p><a class="screenshot" data-preview="" data-title="云端邮差" aria-label="云端邮差" href="../../media/layered-tree-zh.webp"><img src="../../media/layered-tree-zh.webp" alt="云端邮差" width="1420" height="900" loading="lazy" decoding="async"></a></p>
+<ol>
+<li>创建后会打开 <code>源稿</code> 里的 PSD。在 <strong>快捷编辑</strong> 点缩略图，分别替换插画、三视图和三联表情稿。它们是独立图层，插画内的角色和天空仍在同一张画里。</li>
+<li>修改角色名、航线和寄语，点五色色卡中的色块调整配色。切到 <strong>图层</strong>，隐藏主视觉，检查其他画稿仍在原位，再把主视觉打开。</li>
+<li>点 <strong>导出</strong>，另存 PSD 或导出人物卡。另一个练习是双击根目录的 <code>index.html</code>，切到 <strong>航空明信片</strong>、<strong>表情稿</strong> 或 <strong>原画</strong>，试排单幅作品。</li>
+</ol>
+<a class="screenshot" data-preview data-title="角色设定卡和独立图层" aria-label="角色设定卡和独立图层" href="/media/layered-tree-zh.webp"><img src="/media/layered-tree-zh.webp" alt="角色设定卡和独立图层" width="2220" height="1420" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="在快捷页排一张航空明信片" aria-label="在快捷页排一张航空明信片" href="/media/airmail-zh.webp"><img src="/media/airmail-zh.webp" alt="在快捷页排一张航空明信片" width="1700" height="1111" loading="lazy" decoding="async"></a>
 <h3 id="yuzu-campaign">柚光气泡</h3>
-<p>在同一份 PSD 上改标题和商品图，锁定商品与品牌，只替换背景。切换横幅、方图和竖版海报，分别导出分层稿或 PNG、JPG、WebP 成品。</p>
-<p><a class="screenshot" data-preview="" data-title="柚光气泡" aria-label="柚光气泡" href="../../media/layered-ad-zh.webp"><img src="../../media/layered-ad-zh.webp" alt="柚光气泡" width="1420" height="900" loading="lazy" decoding="async"></a></p>
+<ol>
+<li>打开项目，在 <strong>快捷编辑</strong> 中点商品图替换为透明图片。换口味时，记得单独替换或隐藏鲜柚。改系列名、标题、副标题和页脚。</li>
+<li>锁定商品和品牌文字。在 <strong>图层</strong> 里隐藏「日光与树影」，选中「背景色」，用 <strong>替换内容</strong> 选择项目里的 <code>布景/泳池日光.webp</code>。检查接触阴影是否贴合罐底。</li>
+<li>也可以在配置图像模型后点 <strong>AI 只改背景</strong>，只把选定的背景交给模型。预览后再决定添加或替换。示例配图用的是项目自带的泳池底图。</li>
+<li>回到 <strong>快捷编辑</strong>，依次切到横幅 1600 × 900、方图 1080 × 1080、竖版 1080 × 1440。每次检查裁切和文字，再另存一份带尺寸名的 PSD 或导出 PNG、JPG、WebP。</li>
+</ol>
+<a class="screenshot" data-preview data-title="选中泳池背景，商品、鲜柚和文案各自独立" aria-label="选中泳池背景，商品、鲜柚和文案各自独立" href="/media/blue-zh.webp"><img src="/media/blue-zh.webp" alt="选中泳池背景，商品、鲜柚和文案各自独立" width="2220" height="1420" loading="lazy" decoding="async"></a>
+<p>只想试稿时，打开 <code>index.html</code>，把日光、泳池、静物三种布景与三种尺寸自由搭配。选中版式后点击 <strong>保存 PNG 到资产库</strong>。</p>
+<a class="screenshot" data-preview data-title="用泳池布景输出一张社交方图" aria-label="用泳池布景输出一张社交方图" href="/media/yuzu-campaign-zh.webp"><img src="/media/yuzu-campaign-zh.webp" alt="用泳池布景输出一张社交方图" width="1700" height="1111" loading="lazy" decoding="async"></a>
+<p><strong>两种工作方式分开保存。</strong> 在 PSD 里，快捷编辑和图层面板共用一份画稿。本机草稿需要另存分层文件才能交接。根目录的 <code>index.html</code> 有独立表单，关闭前先保存成图，它不会改写 PSD。</p>
 <h3 id="tide-radio">潮汐电台</h3>
-<p>项目带有 24 秒原创配乐、鼓组、贝斯、电钢琴、旋律分轨和封面。用 M 静音、S 独奏，调平各轨音量，保存 44.1 kHz 双声道 WAV。</p>
-<p><a class="screenshot" data-preview="" data-title="潮汐电台" aria-label="潮汐电台" href="../../media/tide-radio-zh.webp"><img src="../../media/tide-radio-zh.webp" alt="潮汐电台" width="1440" height="952" loading="lazy" decoding="async"></a></p>
-<p>两套视觉模板默认打开「源稿」里的 PSD。图层面板与快捷编辑共用一份画稿，草稿留在本机。交付或换机前请另存分层稿。旧项目和潮汐电台仍可双击根目录的 index.html 打开，关闭前请保存作品。 <a href="./assets/#layers">分层编辑与 AI 取材</a></p>
+<p>打开 <code>index.html</code>，点波形跳到副歌附近，按 <strong>S</strong> 单听一条分轨，用 <strong>M</strong> 静音。对照 <strong>原曲</strong>、<strong>旁白底乐</strong> 和 <strong>夜航</strong> 三套混音，按需调节四条分轨音量。点 <strong>保存 WAV 到资产库</strong> 会导出完整的 24 秒、44.1 kHz、16 位立体声混音。</p>
+<a class="screenshot" data-preview data-title="四条分轨的波形、独奏与音量控制" aria-label="四条分轨的波形、独奏与音量控制" href="/media/tide-radio-zh.webp"><img src="/media/tide-radio-zh.webp" alt="四条分轨的波形、独奏与音量控制" width="1700" height="1111" loading="lazy" decoding="async"></a>
+
+<p><a href="./assets/#layers">分层编辑与 AI 取材 →</a></p>
 <h2 id="workflow-tabs">项目资产库和 AI 创作</h2>
 <p>右键一张图片，点「AI 制作」。也可以点标签栏「＋」打开空白制作页。配置自己的模型后，选择「仅预览」，比较几种方案，再另存为资产或放入白板。启用版本管理的项目还可以保存新版本。</p>
-<p><a class="screenshot" data-preview="" data-title="从图片进入 AI 制作" aria-label="从图片进入 AI 制作" href="../../media/studio-zh.webp"><img src="../../media/studio-zh.webp" alt="从图片进入 AI 制作" width="1440" height="952" loading="lazy" decoding="async"></a></p>
+<p><a class="screenshot" data-preview="" data-title="从图片进入 AI 制作" aria-label="从图片进入 AI 制作" href="../../media/studio-zh.webp"><img src="../../media/studio-zh.webp" alt="从图片进入 AI 制作" width="2220" height="1335" loading="lazy" decoding="async"></a></p>
 <p>单选或框选素材，右键选择「复制到项目…」或「移动到项目…」。选目标项目和文件夹。同名文件会自动编号，移动前先核对副本。只传递当前文件，不带标签和版本历史。</p>
-<p><a class="screenshot" data-preview="" data-title="复制到另一个项目" aria-label="复制到另一个项目" href="../../media/copy-zh.webp"><img src="../../media/copy-zh.webp" alt="复制到另一个项目" width="1440" height="952" loading="lazy" decoding="async"></a></p>
+<p><a class="screenshot" data-preview="" data-title="复制到另一个项目" aria-label="复制到另一个项目" href="../../media/copy-zh.webp"><img src="../../media/copy-zh.webp" alt="复制到另一个项目" width="1700" height="1022" loading="lazy" decoding="async"></a></p>
 <h2 id="安装与建项">安装与建项 <a href="#安装与建项" class="permalink" aria-label="链接到安装与建项">#</a></h2>
 <h3 id="在-windows-上安装">在 Windows 上安装 <a href="#在-windows-上安装" class="permalink" aria-label="链接到在 Windows 上安装">#</a></h3>
 <ol>
@@ -104,11 +128,9 @@
 <li>运行安装程序，按向导完成安装，打开 <strong>SparkCrate</strong>。<code>windows-x64.json</code> 供客户端检查更新，GitHub 列出的 <strong>Source code</strong> 压缩包也不用于安装。</li>
 <li>首次可直接进入主页，选普通项目或模板。准备接入模型时，可回到 <strong>设置 → 新手引导</strong>，或直接打开<a href="../../zh/guide/models/#选择会话模型">智能体供应商</a>。</li>
 </ol>
-<p><a class="screenshot" data-preview="" data-title="新手引导第一步，左边介绍工作区，右下角可以跳过或开始连接 Agent" aria-label="放大图片。新手引导第一步，左边介绍工作区，右下角可以跳过或开始连接 Agent" href="../../media/welcome.webp" style="max-width:1056px"><img src="../../media/welcome.webp" alt="新手引导第一步，左边介绍工作区，右下角可以跳过或开始连接 Agent" width="1056" height="632" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
 <p>下载和更新客户端无需 GitHub 账号、GitHub 命令行工具或 SparkCrate 账号。使用第三方模型、外部 Agent、远程主机或版本仓库时，各服务可能要求单独登录或授权。</p>
 <h3 id="先选一个可试玩的模板">先选一个可试玩的模板 <a href="#先选一个可试玩的模板" class="permalink" aria-label="链接到先选一个可试玩的模板">#</a></h3>
 <p>点左上角的 SparkCrate 标志回到主页，在 <strong>模板工程</strong> 下选择工程。</p>
-<p><a class="screenshot" data-preview="" data-title="SparkCrate 主页上的六个模板工程" href="../../media/start-zh.webp"><img src="../../media/start-zh.webp" alt="SparkCrate 主页上的六个模板工程" width="1440" height="952" loading="lazy" decoding="async"></a></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="模板 · 建议先做一次 · 适合检查"><table>
 <thead>
 <tr>
@@ -133,32 +155,22 @@
 <td>触控、计分、按钮可达性</td>
 </tr>
 </tbody></table></div>
-<p>选择 <strong>像素农场</strong>，把项目命名为“夏日农场”。在 <strong>工程位置</strong> 选 <strong>本机</strong>，点 <strong>选择目录</strong>，选一个可写的<strong>父目录</strong>。应用会在里面创建名为“夏日农场”的文件夹。若同名文件夹已经存在，换个名称或位置。</p>
-<a class="screenshot" data-preview="" data-title="创建模板工程对话框。尚未选择本机父目录时，创建模板工程按钮为灰色" aria-label="放大图片。创建模板工程对话框。尚未选择本机父目录时，创建模板工程按钮为灰色" href="../../media/create-farm.webp" style="max-width:540px"><img src="../../media/create-farm.webp" width="540" alt="创建模板工程对话框。尚未选择本机父目录时，创建模板工程按钮为灰色" height="514" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a><p>只想试玩，版本管理选 <strong>不启用</strong>。想跟着手册练习提交，先确认本机有 Git，再选 <strong>Git</strong>。点 <strong>创建模板工程</strong>。进入工作区后找 <code>index.html</code> 页签，若已关闭，双击资产库根目录里的同名文件即可重新打开。</p>
+<p>选择 <strong>像素农场</strong>。在 <strong>工程位置</strong> 选 <strong>本机 → 选择目录</strong>，指定一个可写的父目录。应用会创建同名子文件夹。如果同名目录已经存在，请改项目名称或换个位置。</p>
+<a class="screenshot narrow" data-preview data-title="为模板选择父目录" href="/media/create-template.webp"><img alt="为模板选择父目录" width="500" height="474" src="/media/create-template.webp" loading="lazy"></a>
+<p>先试玩可保持 <strong>不启用</strong>，需要跟踪修改时可选择已安装的 Git。点击 <strong>创建模板工程</strong>。如果关闭了游玩页，双击项目根目录中的 <code>index.html</code> 可以再次打开。</p>
 <h3 id="已有自己的工程">已有自己的工程 <a href="#已有自己的工程" class="permalink" aria-label="链接到已有自己的工程">#</a></h3>
 <p>点主页的 <strong>新建项目</strong>，填写项目名称，选 <strong>本机 → 选择目录</strong>。这次选的是<strong>工程文件所在的目录本身</strong>。保留已有配置时选 <strong>保留目录现状</strong>，确认后点 <strong>创建工程</strong>。已有 SVN 工作副本的连接方式见<a href="../../zh/guide/workspace/#使用-svn">版本管理</a>。</p>
 <p>工程里的网页可以从资产库打开。若项目需要编译、开发服务器或特定引擎，请先按它自己的说明运行，再用浏览器页打开预览地址。只想整理素材时，可以直接打开图片、音频或模型所在的目录。</p>
 <h2 id="收获第一筐胡萝卜">收获第一筐胡萝卜 <a href="#收获第一筐胡萝卜" class="permalink" aria-label="链接到收获第一筐胡萝卜">#</a></h2>
-<p><strong>先让种子发芽。</strong> 点击最上方已经开垦的 1 号地，等农夫靠近。选 <strong>胡萝卜</strong>，点 <strong>播种</strong>，再点 <strong>浇水</strong>。右下角显示生长进度，倒计时结束后可以收获。</p>
-<p><a class="screenshot" data-preview="" data-title="1 号地已经播种，右侧操作面板显示胡萝卜的剩余生长时间" aria-label="放大图片。1 号地已经播种，右侧操作面板显示胡萝卜的剩余生长时间" href="../../media/farm-planted.webp" style="max-width:872px"><img src="../../media/farm-planted.webp" alt="1 号地已经播种，右侧操作面板显示胡萝卜的剩余生长时间" width="872" height="401" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
-<p><strong>再把菜筐带走。</strong> 点 <strong>收获</strong> 后留意地面。此时菜已装筐，金币还没有增加。再点一下地上的筐，等顶部出现携带胡萝卜筐的提示，然后点红房子或门口的商店牌。</p>
-<p><a class="screenshot" data-preview="" data-title="胡萝卜已装筐，农夫身旁的菜筐仍在地里，左下角提示点击拾取" aria-label="放大图片。胡萝卜已装筐，农夫身旁的菜筐仍在地里，左下角提示点击拾取" href="../../media/basket.webp" style="max-width:872px"><img src="../../media/basket.webp" alt="胡萝卜已装筐，农夫身旁的菜筐仍在地里，左下角提示点击拾取" width="872" height="401" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="还拿着菜筐 · 卖出后"><table>
-<thead>
-<tr>
-<th>还拿着菜筐</th>
-<th>卖出后</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><a class="screenshot" data-preview="" data-title="商店中出现出售 16 金币的按钮" aria-label="放大图片。商店中出现出售 16 金币的按钮" href="../../media/sell.webp" style="max-width:872px"><img src="../../media/sell.webp" alt="商店中出现出售 16 金币的按钮" width="872" height="401" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></td>
-<td><a class="screenshot" data-preview="" data-title="商店显示获得 16 金币，出售栏已消失" aria-label="放大图片。商店显示获得 16 金币，出售栏已消失" href="../../media/sold.webp" style="max-width:872px"><img src="../../media/sold.webp" alt="商店显示获得 16 金币，出售栏已消失" width="872" height="401" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></td>
-</tr>
-<tr>
-<td>点 <strong>出售 · 16 金币</strong>。</td>
-<td>看右上角，第一次出售后余额从 0 变为 16。</td>
-</tr>
-</tbody></table></div>
+<h3 id="pixel-farm">像素农场</h3>
+<ol>
+<li>点已开垦的 1 号地，等农夫靠近。选 <strong>胡萝卜 → 播种 → 浇水</strong>。操作栏随地块状态变化。等它成熟，或用一次肥料缩短等待。</li>
+<li>点 <strong>收获</strong> 看菜筐落在田边。点菜筐或 <strong>拾取</strong>，再点 <strong>去商店</strong>，也可以直接点红房子。</li>
+<li>点 <strong>出售</strong>，第一筐胡萝卜能卖 16 金币。开第二块田，或存钱在 <strong>设施</strong> 页解锁果树、鱼池和蜂箱。钓鱼时等鱼漂旁出现感叹号再收竿。</li>
+</ol>
+<a class="screenshot" data-preview data-title="胡萝卜已装筐，接下来点拾取" aria-label="胡萝卜已装筐，接下来点拾取" href="/media/harvest.webp"><img src="/media/harvest.webp" alt="胡萝卜已装筐，接下来点拾取" width="1200" height="736" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="到红房子出售第一筐胡萝卜" aria-label="到红房子出售第一筐胡萝卜" href="/media/sale.webp"><img src="/media/sale.webp" alt="到红房子出售第一筐胡萝卜" width="1200" height="736" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="升级设施后在鱼池收竿" aria-label="升级设施后在鱼池收竿" href="/media/fishing.webp"><img src="/media/fishing.webp" alt="升级设施后在鱼池收竿" width="1200" height="736" loading="lazy" decoding="async"></a>
 <p>商店里没有出售按钮时，先看农夫有没有带着菜筐。这个细节也可以变成一条试玩意见——玩家会不会以为点完“收获”就结束了？下一章会用<a href="../../zh/guide/assets/#给菜筐写一条批注">画面批注</a>把问题指给 Agent 看。</p>
 <h2 id="安排工作区">安排工作区 <a href="#安排工作区" class="permalink" aria-label="链接到安排工作区">#</a></h2>
 <ol>
@@ -166,15 +178,17 @@
 <li>在左栏打开 <strong>素材</strong>。左边的农夫、地块、房屋和按钮可以与右边的游戏直接对照。想恢复布局时，右键点页签移回另一栏。</li>
 <li>在页签旁点 <strong>＋</strong>，可重新打开已关闭的面板，或在支持的环境里新建浏览器页、终端。终端中的命令会在对应工作区执行，先确认当前项目和主机。</li>
 </ol>
-<p><a class="screenshot" data-preview="" data-title="左栏打开七张农场素材，右栏以横屏视口运行 index.html，胡萝卜已经成熟" aria-label="放大图片。左栏打开七张农场素材，右栏以横屏视口运行 index.html，胡萝卜已经成熟" href="../../media/workspace.webp" style="max-width:1448px"><img src="../../media/workspace.webp" alt="左栏打开七张农场素材，右栏以横屏视口运行 index.html，胡萝卜已经成熟" width="1448" height="686" loading="lazy" decoding="async" data-dark="../../media/workspace.webp" data-light="../../media/workspace-light.webp"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
 <p><strong>把试玩问题说清楚。</strong> 桌面预览工具栏提供 <strong>选择网页元素</strong> 和 <strong>网页截图</strong>。网页按钮可以先选元素再批注。若整幅游戏画在同一个画布里，选元素可能只选到整块画布。此时用截图标出具体位置，或回到资产库标注图集。</p>
 <h2 id="换一块屏幕试玩">换一块屏幕试玩 <a href="#换一块屏幕试玩" class="permalink" aria-label="链接到换一块屏幕试玩">#</a></h2>
 <h3 id="横屏和竖屏">横屏和竖屏 <a href="#横屏和竖屏" class="permalink" aria-label="链接到横屏和竖屏">#</a></h3>
 <p>在 <code>index.html</code> 页签顶部点 <strong>设备尺寸</strong>，选预设或输入自定义宽高。看布局时关注 <strong>视口 CSS px</strong>，它表示网页可用的宽高。切换横竖屏，再开关 <strong>显示设备外框</strong> 和 <strong>显示摄像头与开孔</strong>，观察页面边缘的文字与按钮。</p>
-<p>在《像素农场》里，检查右下角的“收获”会不会挡住地块，左上角的房子能否点到。切换回 <strong>自适应</strong> 可以恢复随窗口伸缩的预览。</p>
-<h3 id="用糖果三消试手势">用《糖果三消》试手势 <a href="#用糖果三消试手势" class="permalink" aria-label="链接到用《糖果三消》试手势">#</a></h3>
-<p>回到主页，按上面的方式再创建一个 <strong>糖果三消</strong> 工程。在竖屏下按引导滑动交换相邻糖果。先看一眼底部的反馈，再看分数、剩余步数和目标。</p>
-<p><a class="screenshot" data-preview="" data-title="竖屏三消的第一次有效交换，消除三颗后获得 30 分，还剩 9 步，目标是 420 分" aria-label="放大图片。竖屏三消的第一次有效交换，消除三颗后获得 30 分，还剩 9 步，目标是 420 分" href="../../media/candy.webp" style="max-width:260px"><img src="../../media/candy.webp" width="354" alt="竖屏三消的第一次有效交换，消除三颗后获得 30 分，还剩 9 步，目标是 420 分" height="768" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p><p>这次交换消除了 3 颗，得了 30 分，剩余 9 步。换个更矮的视口试一遍，检查底部“重新开始”是否仍够得着，棋盘最后一行是否能滑动。</p>
+<p>在《像素农场》里，检查底部的“收获”会不会挡住地块，左上角的房子能否点到。切换回 <strong>自适应</strong> 可以恢复随窗口伸缩的预览。</p>
+<div id="用糖果三消试手势"><h3 id="match">糖果三消</h3>
+<p>第一排的蓝色方糖向下滑一格，三颗星星就会相连。第一关在 10 步内拿到 420 分。后两关分别用 12 步收集 9 颗爱心、14 步收集 13 颗星星。无效交换不扣步数，连消也计入目标。</p>
+<p>在 <strong>设备尺寸</strong> 切换横竖屏，检查第一步提示、底行棋子和重新开始按钮。也可以用键盘操作。</p>
+<a class="screenshot" data-preview data-title="第一关的目标和第一次交换" aria-label="第一关的目标和第一次交换" href="/media/match-board.webp"><img src="/media/match-board.webp" alt="第一关的目标和第一次交换" width="1200" height="736" loading="lazy" decoding="async"></a>
+
+</div>
 <h3 id="在手机上复查">在手机上复查 <a href="#在手机上复查" class="permalink" aria-label="链接到在手机上复查">#</a></h3>
 <p>电脑上的设备外框适合快速检查布局。要确认手指能否点中菜筐，还需在真机上试一次。</p>
 <ol>
@@ -183,12 +197,28 @@
 <li>测试结束，点 <strong>停止手机预览</strong>。避免在公开截图或群聊中留下二维码和临时地址。</li>
 </ol>
 <h2 id="看看光线如何影响场景">看看光线如何影响场景 <a href="#看看光线如何影响场景" class="permalink" aria-label="链接到看看光线如何影响场景">#</a></h2>
-<p>创建 <strong>窗畔晨昏</strong> 工程。打开预览右上角的齿轮，在 <strong>画面设置</strong> 中取消 <strong>环境随本地时间同步</strong>，拖动 <strong>场景时间</strong> 到黄昏。观察窗影、台灯和柜子正面的亮度，再试着只调一项 <strong>辉光</strong> 或 <strong>窗光光束</strong>。</p>
-<p><a class="screenshot" data-preview="" data-title="窗畔晨昏的画面设置，场景光照手动调到 18 时 05 分，台灯照亮柜面和猫窝" aria-label="放大图片。窗畔晨昏的画面设置，场景光照手动调到 18 时 05 分，台灯照亮柜面和猫窝" href="../../media/room-settings.webp" style="max-width:1004px"><img src="../../media/room-settings.webp" alt="窗畔晨昏的画面设置，场景光照手动调到 18 时 05 分，台灯照亮柜面和猫窝" width="1004" height="565" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
-<p>想恢复时间变化可以重新勾选同步。若要单独看猫的毛发、几何细节和动作，打开<a href="../../zh/guide/assets/#检查睡猫的动画和材质">模型预览练习</a>。</p>
+<h3 id="room">窗畔晨昏</h3>
+<p>需要 WebGL 2。点左下角的 <strong>日光</strong>、<strong>黄昏</strong>、<strong>入夜</strong>，对比窗影和灯光。选择 <strong>实时</strong> 可让光照跟随本地时间。点台灯开关灯光，点猫窝和猫互动。</p>
+<p>从右下角的 <strong>物品栏</strong> 选择书或花瓶，点柜面放置。拖动选中的物件，转动圆环调整角度。点 <strong>纯净画面</strong> 收起工具，按 <strong>Esc</strong> 返回。</p>
+<a class="screenshot" data-preview data-title="黄昏下的橘猫与旋转手柄" aria-label="黄昏下的橘猫与旋转手柄" href="/media/room-cat.webp"><img src="/media/room-cat.webp" alt="黄昏下的橘猫与旋转手柄" width="1200" height="736" loading="lazy" decoding="async"></a>
+
+<p>单独查看猫的毛发、几何细节和动作，可继续做<a href="./assets/#检查睡猫的动画和材质">模型预览练习</a>。</p>
     <nav class="continue" aria-label="继续阅读"><a href="../../zh/guide/assets/" rel="next"><span>下一章 →</span>资产与动画</a></nav>
-    <div class="source-note">界面以 SparkCrate 0.2.1 为准，部分教程沿用早期示例。 <a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">查看更新日志</a></div>
+    <div class="source-note">模板操作已更新到 SparkCrate 0.2.4。部分章节含旧版截图。 <a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">查看更新日志</a></div>
   </article></div></main>
-  <footer class="bottom"><div class="wrap footer-row"><a class="brand" href="../../zh/" aria-label="SparkCrate 首页"><img src="../../assets/mark.svg" alt="" width="38" height="38">SparkCrate</a><nav aria-label="页尾导航"><a href="../../zh/guide/">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">全部版本</a><a href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="language" data-lang href="../../guide/" lang="en" hreflang="en"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>English</span></a></nav></div></footer>
-<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><strong id="viewer-title"></strong><button type="button" data-close aria-label="关闭预览"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="viewer-stage"><img alt=""></div><div class="viewer-detail"></div></dialog>
-</body></html>
+  <footer class="bottom">
+  <div class="wrap footer-row"><a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg" alt="" width="32" height="32">SparkCrate</a>
+    <nav aria-label="页尾导航"><a href="/zh/guide/">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">更新日志</a><a class="github" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="language" data-lang href="/guide/" lang="en" hreflang="en"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5.2 5-5.2 15 0 20 5.2-5 5.2-15 0-20Z"/></svg><span>English</span></a></nav>
+    <a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/latest"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 版</a>
+  </div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><strong id="viewer-title"></strong>
+    <button type="button" data-zoom aria-pressed="false" aria-label="原图尺寸"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5M7 10.5h7m-3.5-3.5v7"/></svg></button>
+    <button type="button" data-close aria-label="关闭预览" autofocus><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="viewer-stage"><img alt="" draggable="false"></div>
+  <div class="viewer-detail"></div>
+</dialog>
+</body>
+</html>

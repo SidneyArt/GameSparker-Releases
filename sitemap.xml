@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/guide/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/guide/assets/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/guide/models/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/guide/workspace/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/zh/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/zh/guide/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/zh/guide/assets/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/zh/guide/models/</loc></url>
-  <url><loc>https://sidneyart.github.io/SparkCrate-Releases/zh/guide/workspace/</loc></url>
+  <url><loc>https://sparkcrate.app/</loc></url>
+  <url><loc>https://sparkcrate.app/guide/</loc></url>
+  <url><loc>https://sparkcrate.app/guide/assets/</loc></url>
+  <url><loc>https://sparkcrate.app/guide/models/</loc></url>
+  <url><loc>https://sparkcrate.app/guide/workspace/</loc></url>
+  <url><loc>https://sparkcrate.app/zh/</loc></url>
+  <url><loc>https://sparkcrate.app/zh/guide/</loc></url>
+  <url><loc>https://sparkcrate.app/zh/guide/assets/</loc></url>
+  <url><loc>https://sparkcrate.app/zh/guide/models/</loc></url>
+  <url><loc>https://sparkcrate.app/zh/guide/workspace/</loc></url>
 </urlset>

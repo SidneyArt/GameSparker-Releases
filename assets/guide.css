@@ -1,6 +1,6 @@
 .manual{
-  --g-bg:#0b0f20;--g-block:#141a30;--g-border:#2a3350;--g-text:#cbd5ec;--g-main:#f5f8ff;
-  --g-accent:#88ddff;--g-faint:#a4b2d0;--g-focus:#162742;--g-hover:#92c7ff;
+  --g-bg:#18191b;--g-block:#242629;--g-border:#393b3f;--g-text:#cacdd2;--g-main:#f2f3f4;
+  --g-accent:#96bff7;--g-faint:#adb0b6;--g-focus:#293442;--g-hover:#c1dcff;
 }
 .manual.reading-light{
   --g-bg:#fff;--g-block:#f4f7fc;--g-border:#dbe2ee;--g-text:#344059;--g-main:#141a32;
@@ -47,10 +47,17 @@ article :is(kbd,code){font-family:Consolas,ui-monospace,monospace;font-size:.91e
 article pre{white-space:pre-wrap;overflow:auto;background:var(--g-block);border:1px solid var(--g-border);padding:20px;border-radius:12px}
 article pre code{padding:0;border:none}
 article blockquote{margin:24px 0;padding:2px 24px;font-size:15px;background:var(--g-block);border-radius:0 10px 10px 0;border-inline-start:3px solid var(--g-accent)}
-.manual main article .screenshot{position:relative;display:block;margin:24px auto 30px;cursor:zoom-in;overflow:hidden;border-radius:12px;border:1px solid var(--g-border);box-shadow:0 6px 20px rgb(9 23 55 / 8%)}
+.manual main article .screenshot{position:relative;display:block;margin:24px auto 30px;cursor:zoom-in;overflow:hidden;border-radius:12px;border:1px solid var(--g-border);box-shadow:none}
 .screenshot img{width:100%}
-.screenshot span{display:block;position:absolute;top:7px;right:7px;background:#101936e6;color:#fff;padding:9px;border-radius:7px;border:1px solid #959fc366}
-.screenshot:hover span{background:#284682}
+.manual article .screenshot.narrow{max-width:500px}
+.reading-light main{color-scheme:light}
+.reading-light main a:focus-visible{outline-color:#175a91}
+.manual article h3[id],.manual article div[id]{scroll-margin-top:10px}
+.manual .theme-control{margin-left:-7px}
+@media(max-width:790px){.manual .theme-control{margin:0}.manual .topbar .tools{gap:7px}}
+
+.screenshot span{display:block;position:absolute;top:7px;right:7px;background:#222425eb;color:#fff;padding:9px;border-radius:7px;border:1px solid #69707766}
+.screenshot:hover span{background:#435369}
 .gif-area{background:var(--g-block);border:1px solid var(--g-border);padding:20px 0 12px;border-radius:12px}
 .gif-area>*{display:block;margin:auto;image-rendering:pixelated}
 .gif-area .playback{margin-top:10px}
