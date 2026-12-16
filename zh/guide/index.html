@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#18191b">
 <title>第一个工程 · SparkCrate 使用手册</title>
-<meta name="description" content="用 SparkCrate 分层模板制作角色卡、商品海报，体验分轨混音、AI 制作、跨项目复制和互动游戏示例。">
+<meta name="description" content="从像素农场开始试玩，或打开绘本、四语海报和短片工程。学习管理素材、修改分层稿、调整时间线和交付成品。">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://sparkcrate.app/zh/guide/">
 <link rel="alternate" hreflang="en" href="https://sparkcrate.app/guide/">
@@ -16,17 +16,17 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sparkcrate.app/zh/guide/">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:description" content="用 SparkCrate 分层模板制作角色卡、商品海报，体验分轨混音、AI 制作、跨项目复制和互动游戏示例。">
+<meta property="og:description" content="从像素农场开始试玩，或打开绘本、四语海报和短片工程。学习管理素材、修改分层稿、调整时间线和交付成品。">
 <meta property="og:image" content="https://sparkcrate.app/media/library-preview-zh.webp">
 <meta property="og:image:width" content="1184">
 <meta property="og:image:height" content="712">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg?v=a0ebf466b6b5">
 <link rel="preload" href="../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=b563d80252">
-<link rel="stylesheet" href="../../assets/guide.css?v=419aec0f34">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"第一个工程 · SparkCrate 使用手册","url":"https://sparkcrate.app/zh/guide/","description":"用 SparkCrate 分层模板制作角色卡、商品海报，体验分轨混音、AI 制作、跨项目复制和互动游戏示例。","inLanguage":"zh-CN","headline":"第一个工程 · SparkCrate 使用手册"}</script>
-<script defer src="../../assets/site.js?v=5bedc98033"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=9e9c2789b0">
+<link rel="stylesheet" href="../../assets/guide.css?v=da36302a3c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"第一个工程 · SparkCrate 使用手册","url":"https://sparkcrate.app/zh/guide/","description":"从像素农场开始试玩，或打开绘本、四语海报和短片工程。学习管理素材、修改分层稿、调整时间线和交付成品。","inLanguage":"zh-CN","headline":"第一个工程 · SparkCrate 使用手册"}</script>
+<script defer src="../../assets/site.js?v=f8e00d808f"></script>
 </head>
 <body class="manual">
 <a href="#main" class="skip">跳到正文</a>
@@ -46,12 +46,12 @@
 <a href="../../zh/guide/assets/"><span>02</span>资产与动画</a>
 <a href="../../zh/guide/models/"><span>03</span>模型与白板</a>
 <a href="../../zh/guide/workspace/"><span>04</span>工程管理与更新</a></div></nav>
-    <nav class="section-links" aria-label="本章目录"><strong>本章目录</strong><a href="#asset-workflow">从一张图开始</a><a href="#creative-templates">三个创作模板</a><a href="#workflow-tabs">制作与跨项目复制</a><a href="#安装与建项">安装与建项</a><a href="#收获第一筐胡萝卜">收获第一筐胡萝卜</a><a href="#安排工作区">安排工作区</a><a href="#换一块屏幕试玩">换一块屏幕试玩</a><a href="#看看光线如何影响场景">看看光线如何影响场景</a></nav>
+    <nav class="section-links" aria-label="本章目录"><strong>本章目录</strong><a href="#asset-workflow">从一张图开始</a><a href="#creative-templates">六套项目模板</a><a href="#workflow-tabs">制作与跨项目复制</a><a href="#安装与建项">安装与建项</a><a href="#收获第一筐胡萝卜">收获第一筐胡萝卜</a><a href="#安排工作区">安排工作区</a><a href="#换一块屏幕试玩">换一块屏幕试玩</a><a href="#看看光线如何影响场景">看看光线如何影响场景</a></nav>
     <a class="download-text" href="https://github.com/SidneyArt/SparkCrate-Releases/releases/latest"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 3h9.2v8.3H2zm10.8 0H22v8.3h-9.2zM2 12.8h9.2V21H2zm10.8 0H22V21h-9.2z"/></svg>下载 Windows 版<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
   </aside>
   <article>
     <div class="guide-label">第 1 章 / 共 4 章</div>
-    <details class="mobile-toc"><summary>本章目录</summary><a href="#asset-workflow">从一张图开始</a><a href="#creative-templates">三个创作模板</a><a href="#workflow-tabs">制作与跨项目复制</a><a href="#安装与建项">安装与建项</a><a href="#收获第一筐胡萝卜">收获第一筐胡萝卜</a><a href="#安排工作区">安排工作区</a><a href="#换一块屏幕试玩">换一块屏幕试玩</a><a href="#看看光线如何影响场景">看看光线如何影响场景</a></details>
+    <details class="mobile-toc"><summary>本章目录</summary><a href="#asset-workflow">从一张图开始</a><a href="#creative-templates">六套项目模板</a><a href="#workflow-tabs">制作与跨项目复制</a><a href="#安装与建项">安装与建项</a><a href="#收获第一筐胡萝卜">收获第一筐胡萝卜</a><a href="#安排工作区">安排工作区</a><a href="#换一块屏幕试玩">换一块屏幕试玩</a><a href="#看看光线如何影响场景">看看光线如何影响场景</a></details>
     <h1 id="game-sparker-使用手册">SparkCrate 使用手册</h1>
 <p>SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作台。每个项目分别管理素材、白板与会话。可以从一组插画、一张空白白板或一个游戏原型开始。</p>
 <h2 id="asset-workflow">从一张图开始</h2>
@@ -66,7 +66,7 @@
 </thead>
 <tbody><tr>
 <td>创建工程，跑通第一个玩法</td>
-<td><a href="#creative-templates">三个创作模板</a> · <a href="#workflow-tabs">制作与跨项目复制</a> · <a href="#安装与建项">安装与建项</a> · <a href="#收获第一筐胡萝卜">收获第一筐胡萝卜</a></td>
+<td><a href="#creative-templates">六套项目模板</a> · <a href="#workflow-tabs">制作与跨项目复制</a> · <a href="#安装与建项">安装与建项</a> · <a href="#收获第一筐胡萝卜">收获第一筐胡萝卜</a></td>
 </tr>
 <tr>
 <td>看横屏、竖屏和真实手机上的差别</td>
@@ -91,8 +91,13 @@
 </tbody></table></div>
 <h2 id="creative-templates">从一份可以编辑的作品开始</h2>
 <p>在主页选择一张模板封面，选父目录，点 <strong>创建模板工程</strong>。每次都得到一份独立项目，包含素材、说明和可修改的作品。六套示例都可以离线使用。升级会保留已建项目，想试新版请另建副本。</p>
-<a class="screenshot" data-preview data-title="主页上的六套项目模板" aria-label="主页上的六套项目模板" href="/media/start-zh.webp"><img src="/media/start-zh.webp" alt="主页上的六套项目模板" width="1800" height="1158" loading="lazy" decoding="async"></a>
-<p>想先玩一局？选第一张卡片「像素农场」。跟着引导种一筐胡萝卜，卖掉收成，再打开素材库找动画用的图集。 <a href="#pixel-farm">试玩像素农场</a></p>
+<nav class="project-index" aria-label="跳转到项目玩法"><a href="#pixel-farm"><img src="/media/pixel-farm.webp?v=a2360ef5f1" width="1672" height="941" loading="lazy" decoding="async" alt=""><span>像素农场</span></a>
+<a href="#sky-post"><img src="/media/sky-post-cover.webp?v=611579bea7" width="1672" height="941" loading="lazy" decoding="async" alt=""><span>云端邮差</span></a>
+<a href="#yuzu-campaign"><img src="/media/yuzu-campaign-cover.webp?v=c2225476f6" width="1280" height="720" loading="lazy" decoding="async" alt=""><span>柚光气泡</span></a>
+<a href="#tide-radio"><img src="/media/tide-radio-cover.webp?v=5af72c6a01" width="1672" height="941" loading="lazy" decoding="async" alt=""><span>海风来电</span></a>
+<a href="#room"><img src="/media/realistic-interior.webp?v=2f3bb8fda9" width="960" height="540" loading="lazy" decoding="async" alt=""><span>窗畔晨昏</span></a>
+<a href="#match"><img src="/media/cartoon-match.webp?v=6baa4b1be4" width="1672" height="941" loading="lazy" decoding="async" alt=""><span>糖果三消</span></a></nav>
+<p>先玩一局，可以从第一张卡片<a href="#pixel-farm">像素农场</a>开始。想剪视频，请打开<a href="#tide-radio">海风来电</a>里的剪辑工程。用现成素材练习，无需配置模型。</p><details class="home-view"><summary>在主页哪里找模板？</summary><a class="screenshot" data-preview data-title="在主页找到最近项目和六套模板" aria-label="在主页找到最近项目和六套模板" href="/media/start-zh.webp?v=d1da43f9c0"><img src="/media/start-zh.webp?v=d1da43f9c0" width="1440" height="1152" loading="lazy" decoding="async" alt="在主页找到最近项目和六套模板"></a></details>
 <h3 id="sky-post">云端邮差</h3>
 <ol>
 <li>打开「源稿」里的「风铃岛明信片.psd」。在「图层」双击「角色寄语」，写下「今晚，灯塔见」。</li>
@@ -101,25 +106,29 @@
 </ol>
 <a class="screenshot" data-preview data-title="图层面板里的明信片寄语" aria-label="图层面板里的明信片寄语" href="/media/cards-zh.webp"><img src="/media/cards-zh.webp" alt="图层面板里的明信片寄语" width="1950" height="1206" loading="lazy" decoding="async"></a>
 <a class="screenshot" data-preview data-title="在白板上并排查看日航和夜航" aria-label="在白板上并排查看日航和夜航" href="/media/board-sky-post-zh.webp"><img src="/media/board-sky-post-zh.webp" alt="在白板上并排查看日航和夜航" width="1856" height="1024" loading="lazy" decoding="async"></a>
-<p>「云端邮差.psd」是角色设定页，「飞行表情稿.psd」用于表情研究。要试雨天的灯塔，在明信片里选中天空图层，打开「AI」，检查参考图后再生成。</p>
+<p>打开「成品」中的《给守灯人的信》PDF，读完阿岚第一次送信的故事。再打开「绘本 / 分层 / 04 · 托一下.psd」，单独移动「火漆信」，试试让它离鲸的鼻尖更近些。另存 PNG，和原稿一起拖到「云端邮差 · 创作线.canvas」比较。</p><div class="scene-pair"><a class="screenshot" data-preview data-title="第四页，鲸把信托了起来" aria-label="第四页，鲸把信托了起来" href="/media/sky-whale.webp?v=73dfd2a935"><img src="/media/sky-whale.webp?v=73dfd2a935" width="1248" height="1000" loading="lazy" decoding="async" alt="第四页，鲸把信托了起来"></a><a class="screenshot" data-preview data-title="阿岚和灯塔的手办效果图" aria-label="阿岚和灯塔的手办效果图" href="/media/sky-miniature.webp?v=8c165bfdad"><img src="/media/sky-miniature.webp?v=8c165bfdad" width="1680" height="1680" loading="lazy" decoding="async" alt="阿岚和灯塔的手办效果图"></a></div><p>「角色」和「成品」里有八种动作、十二张独立表情和配件。在「立体 / 阿岚.glb」里播放「05 Flight」，用同目录的 Blender 源文件调整姿势。</p><p>想做手办？打开「云端邮差 · 创作线.canvas」，第 03 组可以看到从三视图到黏土稿的变化。在「手办 / 风铃岛.glb」里转动模型，检查灯塔、围巾和浪花。用「风铃岛.blend」改造分件，切片前对照装配说明检查 3MF 或 STL 的尺寸和支撑。</p><a class="screenshot narrow" data-preview data-title="阿岚的角色模型" aria-label="阿岚的角色模型" href="/media/sky-model.webp?v=301de67da2"><img src="/media/sky-model.webp?v=301de67da2" width="800" height="800" loading="lazy" decoding="async" alt="阿岚的角色模型"></a>
 <h3 id="yuzu-campaign">柚光气泡</h3>
 <ol>
-<li>在「源稿」选择横幅、方图或竖版 PSD。在「图层」展开「静物」，选择「商品」和「替换内容」，换上透明底商品图。瓶贴跟随照片，阴影可以单独移动。</li>
-<li>双击「主标题」改字。展开「纸与印色」，隐藏「朱红」并显示「群青」。<a data-preview data-title="在白板上比较两种印色" href="/media/inks-zh.webp">查看群青版</a>可以先看另一种颜色的效果。</li>
-<li>三份 PSD 各自保存。用「导出」另存分层稿或成品图。检查版面时，将三张成品拖到同一张白板，比较标题、瓶盖与画面边缘的距离。</li>
+<li>打开「源稿 / 柚光气泡.psd」。英文组默认可见。隐藏「English」后打开「简体中文」，顶部小字和手写标题一起切换。日文、韩文也各有一组。一次只打开一组。</li>
+<li>展开「商品 · 冰镇气泡水」，选「商品」再点「替换内容」。若轮廓不同，先隐藏「主罐 · 贴纸白边」。移动「人物 · 饮用动作」时，手持小罐和人物保持接触。</li>
+<li>双击当前语言里的「口感」文字层改文案。蓝色手写标题是透明图，可替换图像。想换海景就单选「晴空」或「海面」交给 AI，提交前检查参考图。</li>
 </ol>
-<a class="screenshot" data-preview data-title="商品、阴影与标题分别位于普通图层中" aria-label="商品、阴影与标题分别位于普通图层中" href="/media/layered-ad-zh.webp"><img src="/media/layered-ad-zh.webp" alt="商品、阴影与标题分别位于普通图层中" width="1950" height="1206" loading="lazy" decoding="async"></a>
-<a class="screenshot" data-preview data-title="在白板上检查三种尺寸的成品" aria-label="在白板上检查三种尺寸的成品" href="/media/compare-zh.webp"><img src="/media/compare-zh.webp" alt="在白板上检查三种尺寸的成品" width="1856" height="1024" loading="lazy" decoding="async"></a>
-<a class="screenshot" data-preview data-title="在白板上比较两种印色" aria-label="在白板上比较两种印色" href="/media/board-yuzu-campaign-zh.webp"><img src="/media/board-yuzu-campaign-zh.webp" alt="在白板上比较两种印色" width="1856" height="1024" loading="lazy" decoding="async"></a>
-<p>图层修改先保存在本机草稿中。换机前请导出 PSD。导出窗口还提供对应字体与许可，商品标题使用 Bodoni Moda Italic，角色名使用 Zhi Mang Xing。</p>
-<h3 id="tide-radio">潮汐电台</h3>
+<a class="screenshot" data-preview data-title="切换到简体中文，人物和主罐保持原位" aria-label="切换到简体中文，人物和主罐保持原位" href="/media/layered-ad-zh.webp?v=cfe881b78c"><img src="/media/layered-ad-zh.webp?v=cfe881b78c" width="1620" height="992" loading="lazy" decoding="async" alt="切换到简体中文，人物和主罐保持原位"></a>
+<p>「素材」里有 57 份独立素材。「源稿」有全景、横幅、方图和竖版四份 PSD，分别保存。修改其中一份不会改变另外三份。可以把成品拖到同一张白板，比较人物视线、手写标题与罐身的位置。</p>
+<a class="screenshot" data-preview data-title="英文版全景、横幅、方图和海报" aria-label="英文版全景、横幅、方图和海报" href="/media/compare-zh.webp?v=cde63912c2"><img src="/media/compare-zh.webp?v=cde63912c2" width="1540" height="1010" loading="lazy" decoding="async" alt="英文版全景、横幅、方图和海报"></a>
+<p>本机草稿适合继续修改。换机前另存分层 PSD，交付成品可导出 PNG、JPG 或 WebP。</p>
+<h3 id="tide-radio">海风来电</h3>
+<p>八段海岸原片，能剪出三种气氛。先选一条 24 秒短片，点播放。重点听收音机旋钮转动前后，音乐和海浪的关系。</p><section class="sea-cuts" aria-label="比较三条成片">
+<div class="cut-list"><button type="button" data-cut="sunset" data-description="暖色与 City Pop · 24 秒" aria-pressed="true" aria-controls="film">落日假期</button><button type="button" data-cut="midnight" data-description="电流声和低频节奏 · 24 秒" aria-pressed="false" aria-controls="film">午夜信号</button><button type="button" data-cut="voice" data-description="钢琴、海浪与旁白 · 24 秒" aria-pressed="false" aria-controls="film">海边独白</button></div>
+<video id="film" poster="/media/tide-radio-cover.webp?v=5af72c6a01" width="1280" height="720" preload="none" controls playsinline aria-label="落日假期" src="/media/sea-sunset.mp4"></video>
+<p class="cut-description" role="status">暖色与 City Pop · 24 秒</p></section>
 <ol>
-<li>先播放成品。返回资产库，进入「分轨」，按住 Ctrl 选中四条音轨，右键选择「分轨混音」。</li>
-<li>点击波形跳转，M 静音，S 独奏。试试给解说留空间，先静音旋律，再调低鼓组。选择前 12 秒或完整音频，点「存入成品」保存立体声 WAV。</li>
-<li>在其他项目中，多选 2 至 8 段短音频，右键点「分轨混音」。每段最多两分钟、24 MB，支持单声道或立体声。轨道从零秒对齐。</li>
+<li>在「剪辑」里打开 <code>落日假期.scut</code>。时间线会出现在剪辑标签页。按空格试听。静音「海风鼓组」听海浪，再恢复鼓声。第 6 秒从窗帘切到旋钮。选中第 9 秒开始的「落日余晖」，在第 10 秒按 S 分割。</li>
+<li>锁定音乐轨，选中第 6 到 10 秒的三个片段。从「原片」选一段海景替换这四秒，或让 Agent 在副本里试剪。预览前后两处切点，确认音乐没有中断。</li>
+<li>另存一份剪辑工程，再导出 MP4。配乐和拟音可以单独导出 WAV。另两份 24 秒工程是《午夜信号》和《海边独白》。加上《落日假期》的竖屏版和 15 秒版，一共五份工程和五条成片。</li>
 </ol>
-<a class="screenshot" data-preview data-title="多选四条音轨后调节音量" aria-label="多选四条音轨后调节音量" href="/media/tide-radio-zh.webp"><img src="/media/tide-radio-zh.webp" alt="多选四条音轨后调节音量" width="1786" height="1168" loading="lazy" decoding="async"></a>
-<p>这三个模板直接用应用内工具。既有项目保留原文件。要试新版，请从主页新建同名模板的副本。资产库网格中，按住 Ctrl 滚动滚轮，方形缩略图会连续改变大小。</p>
+<a class="screenshot" data-preview data-title="落日假期的镜头、音效和音乐分轨" aria-label="落日假期的镜头、音效和音乐分轨" href="/media/sea-timeline.webp?v=301f99ef7c"><img src="/media/sea-timeline.webp?v=301f99ef7c" width="1440" height="900" loading="lazy" decoding="async" alt="落日假期的镜头、音效和音乐分轨"></a><p>在普通项目里也可以点标签栏的「＋」打开「剪辑」，拖入镜头、图像和声音。移动项目时，把「原片」「分轨」「音效」「旁白」与剪辑工程一起带走。原文件单独存放，剪辑记录保存在 <code>.scut</code> 中。</p>
+<p>本机代理预览和导出需要 FFmpeg 与 FFprobe，配音示例为合成声音。</p>
 
 <p><a href="./assets/#layers">分层编辑与 AI 取材 →</a></p>
 <h2 id="workflow-tabs">项目资产库和 AI 创作</h2>
@@ -152,7 +161,7 @@
 </tr>
 <tr>
 <td>窗畔晨昏</td>
-<td>调整场景光照，打开睡猫模型</td>
+<td>对比雨夜和晨光，单独打开唱片机</td>
 <td>3D 场景、材质与动画</td>
 </tr>
 <tr>
@@ -172,12 +181,12 @@
 <ol>
 <li>点已开垦的 1 号地，等农夫靠近。选 <strong>胡萝卜 → 播种 → 浇水</strong>。操作栏随地块状态变化。等它成熟，或用一次肥料缩短等待。</li>
 <li>点 <strong>收获</strong> 看菜筐落在田边。点菜筐或 <strong>拾取</strong>，再点 <strong>去商店</strong>，也可以直接点红房子。</li>
-<li>点 <strong>出售</strong>，第一筐胡萝卜能卖 16 金币。开第二块田，或存钱在 <strong>设施</strong> 页解锁果树、鱼池和蜂箱。钓鱼时等鱼漂旁出现感叹号再收竿。</li>
+<li>点「出售」换到 16 金币，再点「委托」领取酬金。开第二块田，或在「设施」解锁果树、鱼池和蜂箱。钓鱼时等提示「鱼上钩了」再点池面收竿。</li>
 </ol>
-<a class="screenshot" data-preview data-title="胡萝卜已装筐，接下来点拾取" aria-label="胡萝卜已装筐，接下来点拾取" href="/media/harvest.webp"><img src="/media/harvest.webp" alt="胡萝卜已装筐，接下来点拾取" width="1200" height="736" loading="lazy" decoding="async"></a>
-<a class="screenshot" data-preview data-title="到红房子出售第一筐胡萝卜" aria-label="到红房子出售第一筐胡萝卜" href="/media/sale.webp"><img src="/media/sale.webp" alt="到红房子出售第一筐胡萝卜" width="1200" height="736" loading="lazy" decoding="async"></a>
-<a class="screenshot" data-preview data-title="升级设施后在鱼池收竿" aria-label="升级设施后在鱼池收竿" href="/media/fishing.webp"><img src="/media/fishing.webp" alt="升级设施后在鱼池收竿" width="1200" height="736" loading="lazy" decoding="async"></a>
-<p>商店里没有出售按钮时，先看农夫有没有带着菜筐。这个细节也可以变成一条试玩意见——玩家会不会以为点完“收获”就结束了？下一章会用<a href="../../zh/guide/assets/#给菜筐写一条批注">画面批注</a>把问题指给 Agent 看。</p>
+<a class="screenshot" data-preview data-title="胡萝卜已装筐，接下来点拾取" aria-label="胡萝卜已装筐，接下来点拾取" href="/media/harvest.webp?v=3851901f3b"><img src="/media/harvest.webp?v=3851901f3b" alt="胡萝卜已装筐，接下来点拾取" width="1180" height="680" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="到红房子出售第一筐胡萝卜" aria-label="到红房子出售第一筐胡萝卜" href="/media/sale.webp?v=5756ee58a6"><img src="/media/sale.webp?v=5756ee58a6" alt="到红房子出售第一筐胡萝卜" width="1180" height="680" loading="lazy" decoding="async"></a>
+<a class="screenshot" data-preview data-title="升级设施后在鱼池收竿" aria-label="升级设施后在鱼池收竿" href="/media/fishing.webp?v=2751bc9153"><img src="/media/fishing.webp?v=2751bc9153" alt="升级设施后在鱼池收竿" width="1180" height="680" loading="lazy" decoding="async"></a>
+<p>点鸡舍喂食，点背包安排摆件和小径。每季三天。在红房子的阁楼休息六次，到秋季买栗香南瓜。打开资产库的「栗香南瓜图集.png」，试着让 Agent 在游戏副本里新增一个秋季品种。改造前先读「素材与数值.md」。</p><p>键盘用 WASD 移动，E 互动，Esc 暂停。若预览环境不支持自动存档，请在暂停菜单复制存档码，重新打开后粘贴读取。</p>
 <h2 id="安排工作区">安排工作区 <a href="#安排工作区" class="permalink" aria-label="链接到安排工作区">#</a></h2>
 <ol>
 <li>按 <code>Ctrl+Shift+E</code> 打开 <strong>资产库</strong>。右键点页签，选 <strong>移到左栏</strong>，在右栏打开 <code>index.html</code>。拖动两栏间的分隔线，把宽度留给正在看的内容。</li>
@@ -192,7 +201,7 @@
 <div id="用糖果三消试手势"><h3 id="match">糖果三消</h3>
 <p>第一排的蓝色方糖向下滑一格，三颗星星就会相连。第一关在 10 步内拿到 420 分。后两关分别用 12 步收集 9 颗爱心、14 步收集 13 颗星星。无效交换不扣步数，连消也计入目标。</p>
 <p>在 <strong>设备尺寸</strong> 切换横竖屏，检查第一步提示、底行棋子和重新开始按钮。也可以用键盘操作。</p>
-<a class="screenshot" data-preview data-title="第一关的目标和第一次交换" aria-label="第一关的目标和第一次交换" href="/media/match-board.webp"><img src="/media/match-board.webp" alt="第一关的目标和第一次交换" width="1200" height="736" loading="lazy" decoding="async"></a>
+<a class="screenshot narrow" data-preview data-title="第一排的蓝色方糖向下滑动" aria-label="第一排的蓝色方糖向下滑动" href="/media/match-board.webp?v=5607c77b61"><img src="/media/match-board.webp?v=5607c77b61" width="390" height="844" loading="lazy" decoding="async" alt="第一排的蓝色方糖向下滑动"></a><p>看不出下一步时，取消选中，停几秒让棋盘给出提示。无效交换不扣步数。到「素材」里打开小熊反应动作图集，比较胜利、失落和疑惑的表情帧。</p>
 
 </div>
 <h3 id="在手机上复查">在手机上复查 <a href="#在手机上复查" class="permalink" aria-label="链接到在手机上复查">#</a></h3>
@@ -204,13 +213,13 @@
 </ol>
 <h2 id="看看光线如何影响场景">看看光线如何影响场景 <a href="#看看光线如何影响场景" class="permalink" aria-label="链接到看看光线如何影响场景">#</a></h2>
 <h3 id="room">窗畔晨昏</h3>
-<p>需要 WebGL 2。点左下角的 <strong>日光</strong>、<strong>黄昏</strong>、<strong>入夜</strong>，对比窗影和灯光。选择 <strong>实时</strong> 可让光照跟随本地时间。点台灯开关灯光，点猫窝和猫互动。</p>
-<p>从右下角的 <strong>物品栏</strong> 选择书或花瓶，点柜面放置。拖动选中的物件，转动圆环调整角度。点 <strong>纯净画面</strong> 收起工具，按 <strong>Esc</strong> 返回。</p>
-<a class="screenshot" data-preview data-title="黄昏下的橘猫与旋转手柄" aria-label="黄昏下的橘猫与旋转手柄" href="/media/room-cat.webp"><img src="/media/room-cat.webp" alt="黄昏下的橘猫与旋转手柄" width="1200" height="736" loading="lazy" decoding="async"></a>
+<p>打开海边复式工作室，选「夹层」或「海景露台」切换视点。对比晨光、落日与雨夜时的绘图桌，再到「成品」播放「沿窗推进.mp4」，观察窗外海岸和桌上物件的远近变化。</p>
+<p>从「models」打开「唱片机.glb」，再检查「唱片机 · 轻量.glb」的轮廓与材质。要改动整间工作室，打开「源稿 / 潮岬工作室.blend」。在副本里试改一盏灯，保留原稿。</p>
+<div class="scene-pair"><a class="screenshot" data-preview data-title="晨光下的复式全景" aria-label="晨光下的复式全景" href="/media/desk.webp?v=2d257314f7"><img src="/media/desk.webp?v=2d257314f7" width="1920" height="1080" loading="lazy" decoding="async" alt="晨光下的复式全景"></a><a class="screenshot" data-preview data-title="雨夜里的绘图桌" aria-label="雨夜里的绘图桌" href="/media/desk-rain.webp?v=d1c5147df6"><img src="/media/desk-rain.webp?v=d1c5147df6" width="1920" height="1080" loading="lazy" decoding="async" alt="雨夜里的绘图桌"></a></div>
 
 <p>单独查看猫的毛发、几何细节和动作，可继续做<a href="./assets/#检查睡猫的动画和材质">模型预览练习</a>。</p>
     <nav class="continue" aria-label="继续阅读"><a href="../../zh/guide/assets/" rel="next"><span>下一章 →</span>资产与动画</a></nav>
-    <div class="source-note">模板操作已更新到 SparkCrate 0.2.5。部分章节含旧版截图。 <a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">查看更新日志</a></div>
+    <div class="source-note">部分截图来自早期版本。要试新版模板，请在主页新建一份副本。 <a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">查看更新日志</a></div>
   </article></div></main>
   <footer class="bottom">
   <div class="wrap footer-row"><a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg?v=a0ebf466b6b5" alt="" width="32" height="32">SparkCrate</a>

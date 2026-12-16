@@ -6,6 +6,34 @@
   const t = (en, cn) => zh ? cn : en
   document.body.classList.add('enhanced')
 
+
+  const film = $('#film')
+  if (film) {
+    const choices = all('[data-cut]')
+    for (const button of choices) button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return
+      const playing = !film.paused
+      film.pause()
+      film.removeAttribute('poster')
+      film.preload = 'metadata'
+      film.src = '/media/sea-' + button.dataset.cut + '.mp4'
+      film.setAttribute('aria-label', button.textContent)
+      film.replaceChildren()
+      if (button.dataset.cut === 'voice') {
+        const track = document.createElement('track')
+        track.kind = 'subtitles'
+        track.src = '/media/sea-voice-' + t('en', 'zh') + '.vtt'
+        track.srclang = t('en', 'zh')
+        track.label = t('English', '简体中文')
+        track.default = !zh
+        film.append(track)
+      }
+      for (const option of choices) option.setAttribute('aria-pressed', String(option === button))
+      $('.cut-description').textContent = button.dataset.description
+      if (playing) film.play().catch(() => {})
+    })
+  }
+
   const spread = $('.spread')
   if (spread) {
     const link = $('.plate', spread)
@@ -152,13 +180,17 @@
     return {group,panels,activate}
   })
   function updateLanguage(){
-    if(!previewGroups.length) return
+    if (!previewGroups.length) {
+      const project = $('.project-index a[href="' + CSS.escape(location.hash) + '"]')
+      all('[data-lang]').forEach(a => { a.hash = project?.hash || '' })
+      return
+    }
     const section = ['#features','#case','#templates','#faq'].includes(location.hash) ||
        previewGroups.some(g=>g.panels.some(p=>'#'+p.id===location.hash)) ? location.hash : ''
     all('[data-lang]').forEach(a=>a.hash=section)
   }
   function followHash(){
-    if(!previewGroups.length) return
+    if (!previewGroups.length) return updateLanguage()
     const old = {'#feature-image':'#feature-assets','#feature-bot':'#feature-studio','#feature-model':'#feature-assets','#feature-panels':'#feature-assets'}
     const hash = old[location.hash] || location.hash
     previewGroups.forEach(({group,panels,activate})=>{
@@ -207,6 +239,7 @@
       const full = image.classList.toggle('full')
       zoom.setAttribute('aria-pressed',String(full))
       zoom.title = full?fit:prompt
+      zoom.setAttribute('aria-label',zoom.title)
       stage.scrollLeft = full?image.clientWidth*x - stage.clientWidth/2:0
       stage.scrollTop = full?image.clientHeight*y - stage.clientHeight/2:0
     }
@@ -238,9 +271,19 @@
       }
     })
     viewer.addEventListener('close',()=>{
+      const movie = $('video', stage)
+      if (movie) {
+        movie.pause()
+        movie.removeAttribute('src')
+        movie.load()
+        movie.remove()
+      }
+      image.hidden=false
       image.className=''
       image.removeAttribute('src')
       zoom.hidden=true
+      zoom.title=prompt
+      zoom.setAttribute('aria-label',prompt)
       zoom.setAttribute('aria-pressed','false')
       detail.replaceChildren()
       viewer.style.removeProperty('width')
@@ -263,7 +306,16 @@
         detail.append(next)
       }
       viewer.showModal()
-      image.src=a.href
+      if ('film' in data) {
+        image.hidden=true
+        const movie = document.createElement('video')
+        movie.controls = movie.playsInline = true
+        movie.preload = 'none'
+        movie.poster = $('img',a).src
+        movie.src = a.href
+        movie.setAttribute('aria-label',data.title)
+        stage.append(movie)
+      } else image.src=a.href
       viewer.scrollTop=stage.scrollLeft=stage.scrollTop=0
     }))
   }
