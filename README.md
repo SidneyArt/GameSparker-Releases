@@ -14,20 +14,20 @@ Choose a template on Home, then a parent folder. All six include ready-to-edit e
 
 | Template | What to do first |
 | --- | --- |
-| [Sky Post](https://sparkcrate.app/guide/#sky-post) | Edit the character sheet, expression strip and palette in a PSD. Make a postcard or export the original illustration from the quick proof. |
-| [Yuzu Fizz](https://sparkcrate.app/guide/#yuzu-campaign) | Edit the product, fruit, shadows and copy as separate layers. Compare three backdrops in banner, square and poster formats. |
-| [Tide Radio](https://sparkcrate.app/guide/#tide-radio) | Seek on any waveform, mute or solo four stems and compare three mixes. Export a 24-second stereo WAV. |
 | [Pixel Farm](https://sparkcrate.app/guide/#pixel-farm) | Grow crops beside the stream. Actions follow the selected plot. Sell your harvest to buy land, fruit trees, a pond or a hive. |
+| [Sky Post](https://sparkcrate.app/guide/#sky-post) | Switch skies behind the puffin. Edit the name once, then review the character sheet, postcard and expressions on a board. |
+| [Yuzu Fizz](https://sparkcrate.app/guide/#yuzu-campaign) | Replace the product and script headline. Choose a coast, pool or sunlit setting, check three sizes and download the PNGs in one ZIP. |
+| [Tide Radio](https://sparkcrate.app/guide/#tide-radio) | Seek on any waveform, mute or solo four stems and compare three mixes. Export a 24-second stereo WAV. |
 | [Dawn and Dusk by the Window](https://sparkcrate.app/guide/#room) | Arrange books and a vase, switch on the lamp, interact with the cat and compare the room under daylight, dusk and night lighting. |
 | [Candy Match-3](https://sparkcrate.app/guide/#match) | Reach 420 points, collect hearts, then gather stars in three 6 × 6 challenges. Play in portrait or landscape with a mouse, touch or keyboard. |
 
-Both visual projects open the PSD in the `源稿` folder. Quick edit and Layers share a local draft. Save a layered copy before handoff. The root `index.html` is an independent proof sheet, so save its output before closing it.
+Both visual projects open the PSD in the `源稿` folder. Quick edit and Layers share a local draft. Save a layered copy before handoff. To edit the script in Photoshop, install Zhi Mang Xing from the font package in the export dialog first. The root `index.html` is an independent proof sheet, so save its output before closing it.
 
 ## Keep the product and change the background
 
-Open Yuzu Fizz and lock the product and brand type. Hide the sunlight layer and use the supplied pool image, or generate a background with a compatible model. Check each crop and export the banner, square and poster separately. [Layer editing guide](https://sparkcrate.app/guide/assets/#layers)
+Open Yuzu Fizz and lock the product and series name. Switch between Coast and Pool, or send just the backdrop to your model. Choose **Compare layouts** to check the banner, square and poster. Download the PNGs as a ZIP or place all three on a new board. [Layer editing guide](https://sparkcrate.app/guide/assets/#layers)
 
-![Yuzu Fizz with separate product, lettering and background](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/blue-en.webp)
+![A banner, square and poster from one Yuzu Fizz PSD](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/compare-en.webp)
 
 ## Project libraries and AI creation
 
@@ -61,33 +61,15 @@ SparkCrate 是面向个人创作者和小团队的 Windows 数字资产管理与
 
 | 模板 | 可以完成的作品 |
 | --- | --- |
-| [云端邮差](https://sparkcrate.app/zh/guide/#sky-post) | 在 PSD 里换主视觉、三视图和表情稿，调整角色色卡。打开快捷页可导出一张航空明信片。 |
-| [柚光气泡](https://sparkcrate.app/zh/guide/#yuzu-campaign) | 透明商品、鲜柚、树影和文字各自分层。用同一套文案比较日光、泳池和静物三种布景的横幅、方图、海报。 |
-| [潮汐电台](https://sparkcrate.app/zh/guide/#tide-radio) | 在波形上定位，静音或独奏四条分轨。对照原曲、旁白底乐和夜航三个版本，输出 24 秒立体声 WAV。 |
 | [像素农场](https://sparkcrate.app/zh/guide/#pixel-farm) | 在溪边农场播种、照料、收获。工具随地块切换，卖菜赚来的金币可以换新田、果树、鱼池或蜂箱。 |
+| [云端邮差](https://sparkcrate.app/zh/guide/#sky-post) | 在 PSD 里单独切换海岛的日航与夜航。改一次角色名，预览设定页、明信片和表情稿，再放到新白板。 |
+| [柚光气泡](https://sparkcrate.app/zh/guide/#yuzu-campaign) | 换上自己的商品和手写标题，比较晴海、泳池、日光三版布景。预览横幅、方图和海报，打包下载 PNG。 |
+| [潮汐电台](https://sparkcrate.app/zh/guide/#tide-radio) | 在波形上定位，静音或独奏四条分轨。对照原曲、旁白底乐和夜航三个版本，输出 24 秒立体声 WAV。 |
 | [窗畔晨昏](https://sparkcrate.app/zh/guide/#room) | 在三维房间里摆好书叠和花瓶，点亮台灯，与猫互动，再切换实时、日光、黄昏和入夜查看光影。 |
 | [糖果三消](https://sparkcrate.app/zh/guide/#match) | 在 6 × 6 棋盘上连闯三关。先拿到 420 分，再收集爱心和星星。支持横屏、竖屏、触控和键盘。 |
 
-两套视觉模板默认打开 `源稿` 里的 PSD。快捷编辑和图层面板共用一份本机草稿，交付前请另存分层稿。根目录的 `index.html` 用于独立试稿，两边互不覆盖。关闭前请保存作品。
+两套视觉模板默认打开 `源稿` 里的 PSD。快捷编辑和图层面板共用一份本机草稿，交付前请另存分层稿。要在 Photoshop 里改手写字，请先从导出窗口下载并安装 Zhi Mang Xing，以免替换成其他字体。根目录的 `index.html` 用于独立试稿，两边互不覆盖。关闭前请保存作品。
 
 ### 商品不变，只换背景
 
-打开「柚光气泡」，锁定商品和品牌文字。隐藏「日光与树影」，试试模板里的泳池照片，或把背景层单独交给已配置的 AI 模型。检查裁切，依次导出横幅、方图和海报。 [分层稿操作指南](https://sparkcrate.app/zh/guide/assets/#layers)
-
-![柚光气泡的标题、商品与背景可以分别修改](https://raw.githubusercontent.com/SidneyArt/SparkCrate-Releases/gh-pages/media/blue-zh.webp)
-
-### 项目资产库和 AI 创作
-
-1. 打开项目，把图片拖入资产库。每份文件对应一张卡片。按名称、颜色、类型或标签查找。再次启动会回到上次成功打开的项目资产库。
-2. 右键一张图片，点「AI 制作」。也可以点标签栏「＋」打开空白制作页。配置自己的模型后，选择「仅预览」，比较几种方案，再另存为资产或放入白板。启用版本管理的项目还可以保存新版本。
-3. 单选或框选素材，右键选择「复制到项目…」或「移动到项目…」。选目标项目和文件夹。同名文件会自动编号，移动前先核对副本。只传递当前文件，不带标签和版本历史。
-4. 只想参考时，在目标项目的资产库空白处右键，选「从其他项目取用」，选择具体版本。可附到 AI 制作、拷贝独立文件，或作为白板快照。来源和目标仍各自独立。
-5. 通过「快捷入口」旁的「＋」打开「外部工程与交付」，按需添加引擎、动画、剪辑工程或文件夹。交付副本后由原工具导入，成品可拖回资产库。解除关联保留外部文件。
-
-### 安装与更新
-
-在[最新发行版](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest)的 Assets 下下载 Windows x64 安装程序。选择 .exe 文件，页面里的源码压缩包只包含发布说明。安装包保留 GameSparker-Setup 文件名前缀以兼容升级。覆盖安装会刷新桌面和开始菜单中的快捷方式，无需搬迁项目。打开「设置 → 软件更新」检查版本。发现更新时侧栏也会提示。
-
-下载和更新无需登录。当前开放功能不新增会员要求，自选模型和算力按提供方规则使用。
-
-[资产编辑](https://sparkcrate.app/zh/guide/assets/) · [模型与白板](https://sparkcrate.app/zh/guide/models/) · [快捷键和问题排查](https://sparkcrate.app/zh/guide/workspace/) · [图文手册](https://github.com/SidneyArt/SparkCrate-Releases/tree/codex/guide)
+打开「柚光气泡」，锁定商品与系列名，切换晴海和泳池。也可以把底图单独交给自己的模型。预览三个尺寸，打包下载 PNG 或把成图放到新白板。[分层稿操作指南](https://sparkcrate.app/zh/guide/assets/#layers)
