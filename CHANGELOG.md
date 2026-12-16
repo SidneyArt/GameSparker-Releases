@@ -2,6 +2,14 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.9](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.9)
+
+### 白板和 Agent
+
+- 移除输入框里的「放回白板」菜单和加号里的「输出到白板」。选中节点后，Agent 生成的成品会放在来源旁边。没有选中节点时，会使用当前白板。
+- 在同一会话继续修改，结果会接到上一版旁边。发出请求后再切换面板或会话，不会改变这次的去向。
+- 日常问答留在对话里。需要例外时，可以直接说「只存资产库」「不要连线」或指定白板名称。
+
 ## [v0.2.8](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.8)
 
 ### 直接编辑源稿
