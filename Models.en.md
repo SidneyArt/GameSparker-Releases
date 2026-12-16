@@ -70,6 +70,14 @@ Select the image, then **Generate from reference → Generate 3D model**. The ar
 
 If no model is available, use **Configure models**. You can leave the reference on the board and return after setup.
 
+### Revise a line with the Agent
+
+Select the basket on your board. In the Agent pane, ask “Write a one-line pickup hint for this item.” Check the reference in the message box before you send. The hint appears beside the basket with a line connecting the two.
+
+Click empty space on the board to clear the selection. In the same chat, say “Make it shorter.” The next line appears beside the first, so you can compare them. Say “Chat only” to keep a reply in the conversation.
+
+Without a selection, new work goes to the active board. Switch to the library before starting a different task to leave that board alone. Switching tabs after sending a request keeps its original destination.
+
 ## Configure asset generation
 
 In **Asset generation models**, expand the type of asset first, then the service you use. Confirm the API endpoint, key and model ID. If the provider supports listing models, select one from the list. Enable the service, save its configuration and choose a default if needed.
