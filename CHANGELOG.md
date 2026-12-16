@@ -2,6 +2,16 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.7](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.7)
+
+### 从素材直接做出第一份成品
+
+- 「云端邮差」打开分层稿。写一句寄语，同时看日航与夜航两张明信片，选一张存进成品文件夹。
+- 「柚光气泡」换成玻璃瓶静物海报。替换商品或标题，对照朱红和群青两版，一次预览横幅、方图与竖版。
+- 「潮汐电台」直接打开四条分轨，边听边调，保存 12 秒或 24 秒的立体声 WAV。在其他项目里也可以多选 2 到 8 条短音频，右键打开分轨混音。
+- 三个创作模板不再生成网页入口。需要选稿时再把当前方案放在白板上，并排看图、记下理由。请从主页新建模板体验新版，原有工程的文件保留原样。
+- 资产库网格按住 Ctrl 滚动滚轮即可连续调整方形缩略图。跨列时尽量让指针所在素材停在原来的高度。
+
 ## [v0.2.6](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.6)
 
 ### 资源预览与会话设置
