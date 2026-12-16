@@ -2,6 +2,24 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.3](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.3)
+
+### 直接编辑分层稿
+
+- 将 PSD 拖进资产库，一份文件一张卡。按图层名查找，修改文字、分组、位置、蒙版和样式，或把单层拖到白板。
+- 编辑记录保存在本机。另存 PSD、PSB 或 OpenRaster 副本，或导出 PNG、JPG、WebP。原件保持不变。复杂文档另存前请核对兼容提示。
+- 支持读取常用的 PSB、Krita、OpenRaster、GIMP、Aseprite 和 TIFF 文件。图层、单帧、页面与合成预览分别标明。部分特殊图层仍需原软件处理。
+
+### 让 AI 只处理选中的部分
+
+- 选中图层、组或涂抹区域后，可生成变体、提取主体、补全背景或尝试分层生成。默认只发送所选内容，完整可见画面由你选择是否附加。
+- 预览后再决定加层、替换、单独入库或放到白板。切换项目或修改源文件不会让旧结果写错位置。
+
+### 两套可继续编辑的 PSD 模板
+
+- 云端邮差可以替换主视觉和三视图，修改角色文案与色卡。柚光气泡可以锁定商品和品牌文字，只换背景，分别交付横幅、方图和竖版海报。
+- 已有模板项目仍能打开。图层编辑无需安装 Photoshop，当前已开放的功能继续免费。使用自选模型时，费用按提供方规则计算。
+
 ## [v0.2.2](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.2)
 
 ### 启动窗口
