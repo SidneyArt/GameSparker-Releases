@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1184">
 <meta property="og:image:height" content="712">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="../../../assets/mark.svg">
+<link rel="icon" type="image/svg+xml" href="../../../assets/mark.svg?v=a0ebf466b6b5">
 <link rel="preload" href="../../../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../assets/site.css?v=b563d80252">
 <link rel="stylesheet" href="../../../assets/guide.css?v=419aec0f34">
@@ -32,7 +32,7 @@
 <a href="#main" class="skip">跳到正文</a>
 <header class="top">
   <div class="wrap topbar">
-    <a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg" alt="" width="32" height="32">SparkCrate</a>
+    <a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg?v=a0ebf466b6b5" alt="" width="32" height="32">SparkCrate</a>
     <nav id="main-nav" class="navlinks" aria-label="主导航"><a href="/zh/#templates">项目模板</a><a href="/zh/guide/" aria-current="page">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">更新日志</a><a class="mobile-only" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
     <div class="tools"><a class="github" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="language" data-lang href="/guide/models/" lang="en" hreflang="en"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5.2 5-5.2 15 0 20 5.2-5 5.2-15 0-20Z"/></svg><span>English</span></a><button class="theme-control" type="button" aria-label="切换阅读主题"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12A5 5 0 0 0 7 12a5 5 0 0 0 10 0M12 2v2M12 20v2M22 12h-2M4 12H2m17 7-1.5-1.5m-11-11L5 5m14 0-1.5 1.5m-11 11L5 19"/></svg><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.6 8.6 0 0 1 10.6 3.5a8.7 8.7 0 1 0 9.9 9.9Z"/></svg></button>
       <button class="menu-trigger" type="button" aria-label="导航菜单" aria-controls="main-nav" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
@@ -125,6 +125,10 @@
 </ol>
 <p><a class="screenshot" data-preview="" data-title="参考图已连到 3D 模型卡片，卡片底部显示暂无可用模型、重新查询和配置模型" aria-label="放大图片。参考图已连到 3D 模型卡片，卡片底部显示暂无可用模型、重新查询和配置模型" href="../../../media/whiteboard-setup.webp" style="max-width:768px"><img src="../../../media/whiteboard-setup.webp" alt="参考图已连到 3D 模型卡片，卡片底部显示暂无可用模型、重新查询和配置模型" width="768" height="290" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a></p>
 <p>此时 <strong>暂无可用模型</strong> 表示这类服务还不可用。图片和连线可以先保留，点卡片中的 <strong>配置模型</strong> 去设置。若暂时只做美术规划，到这里就可以停下。</p>
+<h3 id="白板上的连续修改">用 Agent 再改一版 <a href="#白板上的连续修改" class="permalink" aria-label="链接到用 Agent 再改一版">#</a></h3>
+<p>选中白板上的菜筐，在 Agent 里写「给捡到菜筐的玩家写一句提示文案」。发送前，输入框里会显示这次用到的素材。提示语会出现在菜筐旁边，连线标明来源。</p>
+<p>点空白处取消选区，在同一会话说「再短一点」。新文案接在上一版旁边，两版都能保留。想让文字只留在对话里，可以说「只在对话里回复」。</p>
+<p>没有选中节点时，新成品会放在当前白板。切回资产库再开始新任务，后台白板不会自动收下结果。已发出的任务会按发送时的去向完成。</p>
 <h2 id="连接资源生成服务">连接资源生成服务 <a href="#连接资源生成服务" class="permalink" aria-label="链接到连接资源生成服务">#</a></h2>
 <p>进入 <strong>设置 → 资源生成模型</strong>。以 3D 为例，先展开 <strong>3D 模型生成</strong>，再展开准备使用的服务商。标题行右边的箭头指向下方时，下面的设置属于这一行。点击同一标题可收起。</p>
 <a class="screenshot" data-preview="" data-title="3D 模型生成已展开，Meshy 一行下方出现 API 地址、密钥、模型 ID、启用服务商和保存配置" aria-label="放大图片。3D 模型生成已展开，Meshy 一行下方出现 API 地址、密钥、模型 ID、启用服务商和保存配置" href="../../../media/generation-settings.webp" style="max-width:675px"><img src="../../../media/generation-settings.webp" width="798" alt="3D 模型生成已展开，Meshy 一行下方出现 API 地址、密钥、模型 ID、启用服务商和保存配置" height="870" loading="lazy" decoding="async"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M9 20H4v-5"></path></svg></span></a><ol>
@@ -240,7 +244,7 @@
     <div class="source-note">模板操作已更新到 SparkCrate 0.2.5。部分章节含旧版截图。 <a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">查看更新日志</a></div>
   </article></div></main>
   <footer class="bottom">
-  <div class="wrap footer-row"><a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg" alt="" width="32" height="32">SparkCrate</a>
+  <div class="wrap footer-row"><a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg?v=a0ebf466b6b5" alt="" width="32" height="32">SparkCrate</a>
     <nav aria-label="页尾导航"><a href="/zh/guide/">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">更新日志</a><a class="github" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="language" data-lang href="/guide/models/" lang="en" hreflang="en"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5.2 5-5.2 15 0 20 5.2-5 5.2-15 0-20Z"/></svg><span>English</span></a></nav>
     <a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/latest"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 版</a>
   </div>
