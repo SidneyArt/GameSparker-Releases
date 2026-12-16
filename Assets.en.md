@@ -11,7 +11,7 @@ Replace a product image in Yuzu Fizz or take the illustration out of a Sky Post 
 1. **Open a design**<br>
    Drop a PSD into your project or create Yuzu Fizz from Home. Search the library by layer name and open the design. Searches use the last version saved to the library. In Layers, use the eye to toggle visibility or right-click to isolate a layer.
 2. **Adapt one layout**<br>
-   Replace the product image and edit the headline. Preview all three sizes to check the banner, square and poster. Compare inks puts the two colors side by side. Save your choice, download the set or send snapshots to a board. Export a PSD for each size and include the Bodoni Moda font and license. In your own PSD, mark a basic text or image layer as replaceable in Properties.
+   Replace the product image and edit the headline. Preview all three sizes to check the banner, square and poster. Choose Compare inks to see both colors side by side. To keep a record, choose Compare on a board and write your decision below the two snapshots. Later edits leave those snapshots unchanged. Export a PSD for each size and include the Bodoni Moda font and license. In your own PSD, mark a basic text or image layer as replaceable in Properties.
 
    ![Yuzu Fizz with separate product, lettering and background](./images/layered-ad-en.webp)
 
@@ -41,6 +41,8 @@ Choose **Add tag** next to Tags. Add a tag such as “shop”, then write a desc
 | A color, shape or format | Combine the color, dimensions, type and format filters |
 | A review note | Filter by annotations, then inspect the details of matching assets |
 | Only a description | Configure [semantic search](./Models.en.md#tagging-and-semantic-search) and switch to AI mode |
+
+In grid view, hold `Ctrl` and turn the wheel to resize the square thumbnails smoothly. Release `Ctrl` to scroll through the library.
 
 To bring in your own files, open the destination folder and choose **Import assets** or press `Ctrl+I`. You can also drag files into the list. Press `F5` to refresh after saving from another application. If a file seems to be missing, clear the active filters and check the selected folder.
 
