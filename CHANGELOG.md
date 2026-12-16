@@ -2,6 +2,13 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.10](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.10)
+
+### 更新 SparkCrate 图标
+
+- 收细标志的三段丝带，保留原来的渐变、字标和尺寸。启动动画、工作区和应用图标使用同一份图形。
+- Windows 安装包、桌面及开始菜单快捷方式使用新图标。已有项目、登录状态和设置保持不变。
+
 ## [v0.2.9](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.9)
 
 ### 白板和 Agent
