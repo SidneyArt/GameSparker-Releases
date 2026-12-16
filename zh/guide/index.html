@@ -26,14 +26,17 @@
 <link rel="stylesheet" href="../../assets/site.css?v=9e9c2789b0">
 <link rel="stylesheet" href="../../assets/guide.css?v=da36302a3c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"第一个工程 · SparkCrate 使用手册","url":"https://sparkcrate.app/zh/guide/","description":"从像素农场开始试玩，或打开绘本、四语海报和短片工程。学习管理素材、修改分层稿、调整时间线和交付成品。","inLanguage":"zh-CN","headline":"第一个工程 · SparkCrate 使用手册"}</script>
-<script defer src="../../assets/site.js?v=f4a643de4e"></script>
+<script defer src="../../assets/site.js?v=b6089317bb"></script>
+<link rel="stylesheet" href="/assets/desk.css?v=79412e939a">
+<link rel="stylesheet" href="/assets/handbook.css?v=2e0b3dbdf9">
+<script defer src="/assets/find-zh.js?v=9cd5dc922e"></script>
 </head>
 <body class="manual">
 <a href="#main" class="skip">跳到正文</a>
 <header class="top">
   <div class="wrap topbar">
     <a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg?v=a0ebf466b6b5" alt="" width="32" height="32">SparkCrate</a>
-    <nav id="main-nav" class="navlinks" aria-label="主导航"><a href="/zh/#templates">项目模板</a><a href="/zh/guide/" aria-current="page">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">更新日志</a><a class="mobile-only" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <nav id="main-nav" class="navlinks" aria-label="主导航"><a href="/zh/#workspace">工作台</a><a href="/zh/#stories">创作案例</a><a href="/zh/#templates">项目模板</a><a href="/zh/guide/" aria-current="page">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">更新日志</a><a class="mobile-only" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
     <div class="tools"><a class="github" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="language" data-lang href="/guide/" lang="en" hreflang="en"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5.2 5-5.2 15 0 20 5.2-5 5.2-15 0-20Z"/></svg><span>English</span></a><button class="theme-control" type="button" aria-label="切换阅读主题"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12A5 5 0 0 0 7 12a5 5 0 0 0 10 0M12 2v2M12 20v2M22 12h-2M4 12H2m17 7-1.5-1.5m-11-11L5 5m14 0-1.5 1.5m-11 11L5 19"/></svg><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.6 8.6 0 0 1 10.6 3.5a8.7 8.7 0 1 0 9.9 9.9Z"/></svg></button>
       <button class="menu-trigger" type="button" aria-label="导航菜单" aria-controls="main-nav" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     </div>
@@ -50,9 +53,9 @@
     <a class="download-text" href="https://github.com/SidneyArt/SparkCrate-Releases/releases/latest"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 3h9.2v8.3H2zm10.8 0H22v8.3h-9.2zM2 12.8h9.2V21H2zm10.8 0H22V21h-9.2z"/></svg>下载 Windows 版<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
   </aside>
   <article>
-    <div class="guide-label">第 1 章 / 共 4 章</div>
-    <details class="mobile-toc"><summary>本章目录</summary><a href="#asset-workflow">从一张图开始</a><a href="#creative-templates">六套项目模板</a><a href="#workflow-tabs">制作与跨项目复制</a><a href="#安装与建项">安装与建项</a><a href="#收获第一筐胡萝卜">收获第一筐胡萝卜</a><a href="#安排工作区">安排工作区</a><a href="#换一块屏幕试玩">换一块屏幕试玩</a><a href="#看看光线如何影响场景">看看光线如何影响场景</a></details>
-    <h1 id="game-sparker-使用手册">SparkCrate 使用手册</h1>
+    <div class="chapter-intro"><div><div class="guide-label">第 1 章 / 共 4 章</div><h1 id="game-sparker-使用手册">SparkCrate 使用手册</h1></div><img width="500" height="282" src="/media/pixel-farm.webp?v=a2360ef5f1" alt=""></div>
+<div class="manual-lookup" role="search" hidden><label><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" data-lookup aria-label="搜索手册" aria-controls="answers" maxlength="60" autocomplete="off" placeholder="搜章节、工具或文件格式"><kbd>/</kbd></label><div class="lookup-results" id="answers" hidden></div></div>
+<details class="mobile-toc"><summary>本章目录</summary><a href="#asset-workflow">从一张图开始</a><a href="#creative-templates">六套项目模板</a><a href="#workflow-tabs">制作与跨项目复制</a><a href="#安装与建项">安装与建项</a><a href="#收获第一筐胡萝卜">收获第一筐胡萝卜</a><a href="#安排工作区">安排工作区</a><a href="#换一块屏幕试玩">换一块屏幕试玩</a><a href="#看看光线如何影响场景">看看光线如何影响场景</a></details>
 <p>SparkCrate 是面向个人和小团队的数字资产管理与 AI 创作工作台。每个项目分别管理素材、白板与会话。可以从一组插画、一张空白白板或一个游戏原型开始。</p>
 <h2 id="asset-workflow">从一张图开始</h2>
 <ol><li>打开项目，把图片拖入资产库。每份文件对应一张卡片。按名称、颜色、类型或标签查找。再次启动会回到上次成功打开的项目资产库。</li><li>右键一张图片，点「AI 制作」。也可以点标签栏「＋」打开空白制作页。配置自己的模型后，选择「仅预览」，比较几种方案，再另存为资产或放入白板。启用版本管理的项目还可以保存新版本。</li><li>单选或框选素材，右键选择「复制到项目…」或「移动到项目…」。选目标项目和文件夹。同名文件会自动编号，移动前先核对副本。只传递当前文件，不带标签和版本历史。</li><li>只想参考时，在目标项目的资产库空白处右键，选「从其他项目取用」，选择具体版本。可附到 AI 制作、拷贝独立文件，或作为白板快照。来源和目标仍各自独立。</li><li>通过「快捷入口」旁的「＋」打开「外部工程与交付」，按需添加引擎、动画、剪辑工程或文件夹。交付副本后由原工具导入，成品可拖回资产库。解除关联保留外部文件。</li></ol>
@@ -99,6 +102,7 @@
 <a href="#match"><img src="/media/cartoon-match.webp?v=6baa4b1be4" width="1672" height="941" loading="lazy" decoding="async" alt=""><span>糖果三消</span></a></nav>
 <p>先玩一局，可以从第一张卡片<a href="#pixel-farm">像素农场</a>开始。想剪视频，请打开<a href="#tide-radio">海风来电</a>里的剪辑工程。用现成素材练习，无需配置模型。</p><details class="home-view"><summary>在主页哪里找模板？</summary><a class="screenshot" data-preview data-title="在主页找到最近项目和六套模板" aria-label="在主页找到最近项目和六套模板" href="/media/start-zh.webp?v=d1da43f9c0"><img src="/media/start-zh.webp?v=d1da43f9c0" width="1440" height="1152" loading="lazy" decoding="async" alt="在主页找到最近项目和六套模板"></a></details>
 <h3 id="sky-post">云端邮差</h3>
+<a class="see-example" href="/zh/#stories">在线翻阅绘本 ↗</a>
 <ol>
 <li>打开「源稿」里的「风铃岛明信片.psd」。在「图层」双击「角色寄语」，写下「今晚，灯塔见」。</li>
 <li>点眼睛隐藏「日航」，再显示「夜航」。两种天空共用同一只海鹦和同一句寄语。点「导出」保存 PNG。</li>
@@ -108,6 +112,7 @@
 <a class="screenshot" data-preview data-title="在白板上并排查看日航和夜航" aria-label="在白板上并排查看日航和夜航" href="/media/board-sky-post-zh.webp"><img src="/media/board-sky-post-zh.webp" alt="在白板上并排查看日航和夜航" width="1856" height="1024" loading="lazy" decoding="async"></a>
 <p>打开「成品」中的《给守灯人的信》PDF，读完阿岚第一次送信的故事。再打开「绘本 / 分层 / 04 · 托一下.psd」，单独移动「火漆信」，试试让它离鲸的鼻尖更近些。另存 PNG，和原稿一起拖到「云端邮差 · 创作线.canvas」比较。</p><div class="scene-pair"><a class="screenshot" data-preview data-title="第四页，鲸把信托了起来" aria-label="第四页，鲸把信托了起来" href="/media/sky-whale.webp?v=73dfd2a935"><img src="/media/sky-whale.webp?v=73dfd2a935" width="1248" height="1000" loading="lazy" decoding="async" alt="第四页，鲸把信托了起来"></a><a class="screenshot" data-preview data-title="阿岚和灯塔的手办效果图" aria-label="阿岚和灯塔的手办效果图" href="/media/sky-miniature.webp?v=8c165bfdad"><img src="/media/sky-miniature.webp?v=8c165bfdad" width="1680" height="1680" loading="lazy" decoding="async" alt="阿岚和灯塔的手办效果图"></a></div><p>「角色」和「成品」里有八种动作、十二张独立表情和配件。在「立体 / 阿岚.glb」里播放「05 Flight」，用同目录的 Blender 源文件调整姿势。</p><p>想做手办？打开「云端邮差 · 创作线.canvas」，第 03 组可以看到从三视图到黏土稿的变化。在「手办 / 风铃岛.glb」里转动模型，检查灯塔、围巾和浪花。用「风铃岛.blend」改造分件，切片前对照装配说明检查 3MF 或 STL 的尺寸和支撑。</p><a class="screenshot narrow" data-preview data-title="阿岚的角色模型" aria-label="阿岚的角色模型" href="/media/sky-model.webp?v=301de67da2"><img src="/media/sky-model.webp?v=301de67da2" width="800" height="800" loading="lazy" decoding="async" alt="阿岚的角色模型"></a>
 <h3 id="yuzu-campaign">柚光气泡</h3>
+<a class="see-example" href="/zh/#case">对比四种画幅 ↗</a>
 <ol>
 <li>打开「源稿 / 柚光气泡.psd」。英文组默认可见。隐藏「English」后打开「简体中文」，顶部小字和手写标题一起切换。日文、韩文也各有一组。一次只打开一组。</li>
 <li>展开「商品 · 冰镇气泡水」，选「商品」再点「替换内容」。若轮廓不同，先隐藏「主罐 · 贴纸白边」。移动「人物 · 饮用动作」时，手持小罐和人物保持接触。</li>
@@ -118,6 +123,7 @@
 <a class="screenshot" data-preview data-title="英文版全景、横幅、方图和海报" aria-label="英文版全景、横幅、方图和海报" href="/media/compare-zh.webp?v=cde63912c2"><img src="/media/compare-zh.webp?v=cde63912c2" width="1540" height="1010" loading="lazy" decoding="async" alt="英文版全景、横幅、方图和海报"></a>
 <p>本机草稿适合继续修改。换机前另存分层 PSD，交付成品可导出 PNG、JPG 或 WebP。</p>
 <h3 id="tide-radio">海风来电</h3>
+<a class="see-example" href="/zh/#editing">查看三种剪法 ↗</a>
 <p>八段海岸原片，能剪出三种气氛。先选一条 24 秒短片，点播放。重点听收音机旋钮转动前后，音乐和海浪的关系。</p><section class="sea-cuts" aria-label="比较三条成片">
 <div class="cut-list"><button type="button" data-cut="sunset" data-description="暖色与 City Pop · 24 秒" aria-pressed="true" aria-controls="film">落日假期</button><button type="button" data-cut="midnight" data-description="电流声和低频节奏 · 24 秒" aria-pressed="false" aria-controls="film">午夜信号</button><button type="button" data-cut="voice" data-description="钢琴、海浪与旁白 · 24 秒" aria-pressed="false" aria-controls="film">海边独白</button></div>
 <video id="film" poster="/media/tide-radio-cover.webp?v=5af72c6a01" width="1280" height="720" preload="none" controls playsinline aria-label="落日假期" src="/media/sea-sunset.mp4"></video>
@@ -213,6 +219,7 @@
 </ol>
 <h2 id="看看光线如何影响场景">看看光线如何影响场景 <a href="#看看光线如何影响场景" class="permalink" aria-label="链接到看看光线如何影响场景">#</a></h2>
 <h3 id="room">窗畔晨昏</h3>
+<a class="see-example" href="/zh/#explore">切换工作室灯光 ↗</a>
 <p>打开海边复式工作室，选「夹层」或「海景露台」切换视点。对比晨光、落日与雨夜时的绘图桌，再到「成品」播放「沿窗推进.mp4」，观察窗外海岸和桌上物件的远近变化。</p>
 <p>从「models」打开「唱片机.glb」，再检查「唱片机 · 轻量.glb」的轮廓与材质。要改动整间工作室，打开「源稿 / 潮岬工作室.blend」。在副本里试改一盏灯，保留原稿。</p>
 <div class="scene-pair"><a class="screenshot" data-preview data-title="晨光下的复式全景" aria-label="晨光下的复式全景" href="/media/desk.webp?v=2d257314f7"><img src="/media/desk.webp?v=2d257314f7" width="1920" height="1080" loading="lazy" decoding="async" alt="晨光下的复式全景"></a><a class="screenshot" data-preview data-title="雨夜里的绘图桌" aria-label="雨夜里的绘图桌" href="/media/desk-rain.webp?v=d1c5147df6"><img src="/media/desk-rain.webp?v=d1c5147df6" width="1920" height="1080" loading="lazy" decoding="async" alt="雨夜里的绘图桌"></a></div>

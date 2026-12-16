@@ -6,7 +6,6 @@
   const t = (en, cn) => zh ? cn : en
   document.body.classList.add('enhanced')
 
-
   const film = $('#film')
   if (film) {
     const choices = all('[data-cut]')
@@ -17,7 +16,7 @@
       film.removeAttribute('poster')
       film.preload = 'metadata'
       film.src = '/media/sea-' + button.dataset.cut + '.mp4'
-      film.setAttribute('aria-label', button.textContent)
+      film.setAttribute('aria-label', button.getAttribute('aria-label') || button.textContent)
       film.replaceChildren()
       if (button.dataset.cut === 'voice') {
         const track = document.createElement('track')
@@ -185,7 +184,7 @@
       all('[data-lang]').forEach(a => { a.hash = project?.hash || '' })
       return
     }
-    const section = ['#features','#case','#templates','#faq'].includes(location.hash) ||
+    const section = ['#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#tools'].includes(location.hash) ||
        previewGroups.some(g=>g.panels.some(p=>'#'+p.id===location.hash)) ? location.hash : ''
     all('[data-lang]').forEach(a=>a.hash=section)
   }
