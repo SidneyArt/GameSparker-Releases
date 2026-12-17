@@ -16,7 +16,7 @@ Select a template on Home and choose a parent folder. Each copy includes source 
 | --- | --- |
 | [Pixel Farm](https://sparkcrate.app/guide/#pixel-farm) | Grow carrots, sell your harvest and take an order. Play through sunset and watch the weather change. |
 | [Sky Post](https://sparkcrate.app/guide/#sky-post) | [Play the story](https://sparkcrate.app/play/sky-post/?lang=en). Collect six postmarks. Unwrap the gift, turn the model and light the tower. Includes layered artwork, a Blender scene and print parts. |
-| [Yuzu Fizz](https://sparkcrate.app/guide/#yuzu-campaign) | Open the English banner. Replace the foreground can in the 商品 layer and toggle one of four language groups. [Compare three more posters and download their layered PSDs](https://sparkcrate.app/#editions). |
+| [Yuzu Fizz](https://sparkcrate.app/guide/#yuzu-campaign) | Open the English banner. Replace the foreground can in the 商品 layer and toggle one of four language groups. [Try four lighting options per layout and download layered PSDs](https://sparkcrate.app/#editions). |
 | [Sea Breeze Calling](https://sparkcrate.app/guide/#tide-radio) | Replace the sunset at 00:15 in the 39-second film. Compare three 24-second edits, a portrait cut and a short spot. Each timeline comes with its film. |
 | [Dawn and Dusk by the Window](https://sparkcrate.app/guide/#room) | Click the table or sofa. Pick a prop from 93 models with dimensions and matching three-view sheets, or rearrange the room in Blender. |
 | [Candy Match-3](https://sparkcrate.app/guide/#match) | Swap sweets to reach the score target, collect hearts and gather stars across three levels. |
@@ -59,7 +59,7 @@ SparkCrate 是面向个人创作者和小团队的数字资产管理与 AI 创�
 | --- | --- |
 | [像素农场](https://sparkcrate.app/zh/guide/#pixel-farm) | 种下胡萝卜，卖出收成，接一份订单。留意雨停、日落与破晓时的农场。 |
 | [云端邮差](https://sparkcrate.app/zh/guide/#sky-post) | [翻开绘本](https://sparkcrate.app/play/sky-post/?lang=zh)，送好六站的信，拆开礼物。试试点亮灯塔、转动手办和读回信。项目含分层插画、三维源稿和打印分件。 |
-| [柚光气泡](https://sparkcrate.app/zh/guide/#yuzu-campaign) | 在默认英文横幅中替换前景「商品」，切换中、英、日、韩文图层组。[比较另三张海报，开关图层，下载 PSD](https://sparkcrate.app/zh/#editions)。 |
+| [柚光气泡](https://sparkcrate.app/zh/guide/#yuzu-campaign) | 在默认英文横幅中替换前景「商品」，切换中、英、日、韩文图层组。[比较同一画幅的四种光线，开关图层，下载 PSD](https://sparkcrate.app/zh/#editions)。 |
 | [海风来电](https://sparkcrate.app/zh/guide/#tide-radio) | 只换 39 秒主片第 15 秒的落日。比较三条 24 秒短片、竖版和 15 秒短版，六份时间线都有对应成片。 |
 | [窗畔晨昏](https://sparkcrate.app/zh/guide/#room) | 点圆几或沙发看近景。按尺寸和三视图从 93 份单体模型里挑道具，或在 Blender 里重新布置房间。 |
 | [糖果三消](https://sparkcrate.app/zh/guide/#match) | 在三关里依次挑战目标分数、收集爱心和星星。 |
