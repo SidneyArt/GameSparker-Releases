@@ -26,9 +26,9 @@
 <link rel="stylesheet" href="../../../assets/site.css?v=d146bbbe52">
 <link rel="stylesheet" href="../../../assets/guide.css?v=9a16161718">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"资产处理与预览 · 使用手册 | SparkCrate","url":"https://sparkcrate.app/zh/guide/assets/","description":"在 SparkCrate 编辑 PSD、选取一层或局部制作 AI 变体，另存分层稿或透明 PNG。继续练习裁切图集、试听音频和检查 3D 动画。","inLanguage":"zh-CN","headline":"资产处理与预览 · 使用手册 | SparkCrate"}</script>
-<script defer src="../../../assets/site.js?v=513e9c7fac"></script>
+<script defer src="../../../assets/site.js?v=e83de55668"></script>
 <link rel="stylesheet" href="/assets/handbook.css?v=99a2194ddd">
-<script defer src="/assets/find-zh.js?v=84e8b40f4f"></script>
+<script defer src="/assets/find-zh.js?v=1e5c2fd793"></script>
 </head>
 <body class="manual">
 <script>try{const v=localStorage.getItem('gs-guide-theme');document.body.classList.toggle('reading-light',v?v==='light':!matchMedia('(prefers-color-scheme:dark)').matches)}catch{document.body.classList.add('reading-light')}</script>
@@ -51,7 +51,7 @@
 <a href="../../../zh/guide/models/"><span>03</span>模型与白板</a>
 <a href="../../../zh/guide/workspace/"><span>04</span>工程管理与更新</a></div></nav>
     <nav class="section-links" aria-label="本章目录"><strong>本章目录</strong><a href="#layers">分层画稿与局部 AI 制作</a><a href="#找到图集">找到图集</a><a href="#给菜筐写一条批注">给菜筐写一条批注</a><a href="#裁出一张透明小图">裁出一张透明小图</a><a href="#把图集变成生长动画">把图集变成生长动画</a><a href="#试听三秒背景音乐">试听三秒背景音乐</a><a href="#检查睡猫的动画和材质">检查睡猫的动画和材质</a></nav>
-    <a class="download-text" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.17/SparkCrate-Setup-0.2.17.exe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 3h9.2v8.3H2zm10.8 0H22v8.3h-9.2zM2 12.8h9.2V21H2zm10.8 0H22V21h-9.2z"/></svg>下载 Windows 版<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    <a class="download-text" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.18/SparkCrate-Setup-0.2.18.exe"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 3h9.2v8.3H2zm10.8 0H22v8.3h-9.2zM2 12.8h9.2V21H2zm10.8 0H22V21h-9.2z"/></svg>下载 Windows 版<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
   </aside>
   <article>
   <div class="read-progress" aria-hidden="true"></div>
@@ -67,6 +67,7 @@
 <a class="screenshot" data-preview data-title="切换语言后单独调整前景商品" aria-label="切换语言后单独调整前景商品" href="/media/layered-ad-zh.webp?v=8d28047058"><img src="/media/layered-ad-zh.webp?v=8d28047058" width="1600" height="980" loading="lazy" decoding="async" alt="切换语言后单独调整前景商品"></a>
 <p><a class="layer-demo" data-preview data-film data-poster="/media/layered-ad-zh.webp?v=8d28047058" data-title="缩放和旋转商品组，再换上晚霞" aria-label="缩放和旋转商品组，再换上晚霞 · 0:12" href="/media/editions/transform-zh.mp4?v=a55a957f7a"><svg aria-hidden="true" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor" stroke-linejoin="round"/></svg>看实操<span>0:12</span></a></p>
 <p><strong>在画布上调整大小和角度。</strong> 选中「商品 · 冰镇气泡水」整组，罐身和白边就能一起动。使用指针工具，拖动角点等比缩放。按住 Alt 从中心缩放。单层可拖边中点拉伸，或按住 Shift 拖角点自由缩放。拖圆柄旋转，按住 Shift 时每 15° 吸附一次。「位置与尺寸」可输入数值、翻转、居中或适应画布。图层组保持比例。按 Esc 取消本次拖动。</p>
+<p><strong>框选或套索取材。</strong> 按 M 拖出矩形，或按 L 沿轮廓勾选，松手闭合。按住 Shift 加选，按住 Alt 减选。Ctrl+J 在原位新建图层，Ctrl+C 复制透明图片，Ctrl+D 取消选区。默认取画面可见内容，要单独抠出一层，先点「单独查看」。</p>
 <ol start="3">
 <li><strong>只取需要的部分</strong><br>在「逆光 · 水花与飞珠」里选「左侧水花」，点「导出图层」，裁到内容边界，得到透明 PNG。想保留白色衬底，把水花和对应的纯白剪影编成一组，再导出组。需要和原图对齐时，选择保留原画布位置。也可以把图层拖进白板或对话，作为独立快照。</li>
 </ol>
@@ -208,7 +209,7 @@
   <div class="wrap">
     <div class="foot-intro"><a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="32" height="32">SparkCrate</a><p>数字资产管理与 AI 创作工作台</p></div>
     <nav aria-label="页尾导航"><a href="/zh/guide/">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">更新日志</a><a class="github" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="language" data-lang href="/guide/assets/" lang="en" hreflang="en"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5.2 5-5.2 15 0 20 5.2-5 5.2-15 0-20Z"/></svg><span>English</span></a></nav>
-    <a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.17/SparkCrate-Setup-0.2.17.exe"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 17 17" fill="currentColor"><path d="M0 0h8v8H0zM9 0h8v8H9zM0 9h8v8H0zM9 9h8v8H9z"/></svg>下载 Windows 版</a>
+    <a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.18/SparkCrate-Setup-0.2.18.exe"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 17 17" fill="currentColor"><path d="M0 0h8v8H0zM9 0h8v8H9zM0 9h8v8H0zM9 9h8v8H9z"/></svg>下载 Windows 版</a>
   </div>
 </footer>
 <dialog id="viewer" aria-labelledby="viewer-title">

@@ -380,7 +380,7 @@
         movie.setAttribute('aria-label',d.title)
         stage.append(movie)
         if (d.poster) movie.play().catch(() => {})
-      }else if(d.proof && (d.atmosphere !== '0' || $('img[hidden]',a))){
+      }else if(d.proof && $('img[hidden]',a)){
         const planes=[...a.querySelectorAll('img:not([hidden])')]
         const sheet=document.createElement('canvas')
         sheet.width=Number(d.width)
