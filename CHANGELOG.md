@@ -2,6 +2,34 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.14](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.14)
+
+### 云端邮差
+
+- 打开《给守灯人的信》，从页角拖动纸张。想多看一会儿，就往回拖再松手。中英文都换上了手写字。
+- 集齐六枚邮戳，拆开守灯人的回礼。转动风铃岛，点亮灯塔，再轻触阿岚读回信。设备无法显示三维画面时，可以翻看手办的正反面照片。
+
+### 窗畔晨昏
+
+- 点圆几或沙发，近看木纹、釉面和织物。按 9 和 0 也可以切换这两个机位。
+- 93 份单体模型各有一张正视、右视和俯视对照图。打开「原画」里的单体索引查尺寸，选取空桌、花瓶、书或咖啡杯。另有 21 份单体设定稿。
+- 在 Blender 源稿里，桌面陈设可以分别移动。也可以让已连接 Blender 的 Agent 按物件名称从整屋模型提取一件或一组陈设。
+
+从主页新建模板项目即可体验。原有项目保留自己的文件。
+
+### Sky Post
+
+- Drag a paper corner to turn a page or let it fall back. The picture book now uses handwriting in both languages.
+- Collect all six postmarks and unwrap the lighthouse keeper’s gift. Turn the model, tap the tower to light it up and touch Lan for a letter. On devices without 3D support, flip between front and back views.
+
+### Dawn and Dusk by the Window
+
+- Select the table or sofa for a closer look at oak, ceramic glaze and fabric. Keys 9 and 0 open these views.
+- Find 93 separate models with matching front, right and top views, a dimension index and 21 design studies. Reuse just the table, vase, book or coffee cup.
+- Move each prop independently in the Blender scene. With Blender connected, ask the Agent to extract named objects from the full studio model.
+
+Create a project from Home to try the updated templates. Existing projects keep their files.
+
 ## [v0.2.13](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.13)
 
 ### 海风来电
