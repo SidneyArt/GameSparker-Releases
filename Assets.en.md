@@ -13,6 +13,8 @@ Replace a product image in Yuzu Fizz or take the illustration out of a Sky Post 
 2. **Replace a product and edit the type**<br>
    Select 商品 under 商品 · 冰镇气泡水 and replace the product. English is visible by default. Edit the tasting note (口感) as text and change the blue headline by replacing its image. All four formats have separate PSDs.
 
+   With the pointer tool, drag a corner to resize a layer or group. Hold Alt to resize from the center. Drag the round handle to rotate. Hold Shift to snap to 15° steps. To stretch a single layer, drag an edge or Shift-drag a corner. Press Esc to cancel a drag. Open **Position and size** to enter exact values, flip a layer or center it.
+
    ![Yuzu Fizz with separate product, lettering and background](./images/layered-ad-en.webp)
 
 3. **Take a detail**<br>
