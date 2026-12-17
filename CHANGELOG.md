@@ -2,6 +2,30 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.13](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.13)
+
+### 海风来电
+
+- 新建《海风来电》直接打开 39 秒的短片。在第 15 秒，收音机的刻度盘切到海上落日。试试换掉这一镜，保留原来的声音和字幕。
+- 12 张分镜对应 12 段用 MiniMax H3 生成的 720p 镜头。同期声、钢琴、弦乐、旁白和手绘图形都能单独取用。
+- 六份剪辑都附成片，包括三条 24 秒横版、一条竖版和一条 15 秒短版。从主页新建项目即可使用，不需要部署模型。已有项目保持原样。
+
+### 剪辑工作台
+
+- 从左侧预览素材，选中时间线片段后在右侧修改。轨道默认显示完整片长。点「专注剪辑」铺满工作区，拖动播放器下沿调整时间线。
+- 片名和字幕可选手写、行书和西文斜体。文字、角度和位置均可继续编辑。代理预览和导出需要 FFmpeg 和 FFprobe。
+
+### Sea Breeze Calling
+
+- Open a 39-second short on an editable timeline. Swap the shot at 00:15, where the radio dial cuts to the sun.
+- Reuse 12 storyboard frames, 12 shots generated with MiniMax H3 at 720p, synchronized audio, music stems, narration and hand-drawn artwork.
+- All six edits come with finished films, including three 24-second cuts, a portrait cut and a 15-second spot. Start a new project from Home to see them. No model setup is required. Existing projects keep their files.
+
+### Video editor
+
+- Preview project media on the left and edit selected clips on the right. The timeline opens with the full edit in view. Choose Focus editor or drag the divider below the player to make room.
+- Set titles in handwritten Chinese or italic Latin type. Text, angle and position remain editable. Proxy previews and exports use FFmpeg and FFprobe.
+
 ## [v0.2.12](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.12)
 
 ### 常用模型，跨 Agent 收藏
