@@ -15,10 +15,10 @@ Select a template on Home and choose a parent folder. Each copy includes source 
 | Template | Try this first |
 | --- | --- |
 | [Pixel Farm](https://sparkcrate.app/guide/#pixel-farm) | Grow carrots, sell your harvest and take an order. Play through sunset and watch the weather change. |
-| [Sky Post](https://sparkcrate.app/guide/#sky-post) | [Play the six-page story](https://sparkcrate.app/play/sky-post/?lang=en). Move the letter in the fourth illustration. Follow the storyboard to the clay study, then rotate the puffin and lighthouse. The Blender scene and print parts are included. |
+| [Sky Post](https://sparkcrate.app/guide/#sky-post) | [Play the story](https://sparkcrate.app/play/sky-post/?lang=en). Collect six postmarks. Unwrap the gift, turn the model and light the tower. Includes layered artwork, a Blender scene and print parts. |
 | [Yuzu Fizz](https://sparkcrate.app/guide/#yuzu-campaign) | Open the English banner. Replace the foreground can in the 商品 layer and toggle one of four language groups. [Compare three more posters and download their layered PSDs](https://sparkcrate.app/#editions). |
-| [Sea Breeze Calling](https://sparkcrate.app/guide/#tide-radio) | Mute the drums in the opening timeline to hear the waves. Compare three 24-second edits, then try the portrait and 15-second cuts. |
-| [Dawn and Dusk by the Window](https://sparkcrate.app/guide/#room) | Walk through the loft, check the desk in morning light and rain, then open the Blender scene or reuse the record player. |
+| [Sea Breeze Calling](https://sparkcrate.app/guide/#tide-radio) | Replace the sunset at 00:15 in the 39-second film. Compare three 24-second edits, a portrait cut and a short spot. Each timeline comes with its film. |
+| [Dawn and Dusk by the Window](https://sparkcrate.app/guide/#room) | Click the table or sofa. Pick a prop from 93 models with dimensions and matching three-view sheets, or rearrange the room in Blender. |
 | [Candy Match-3](https://sparkcrate.app/guide/#match) | Swap sweets to reach the score target, collect hearts and gather stars across three levels. |
 
 Choose **+ → Video editor** in any project to edit footage, images, music and subtitles. Save the timeline alongside the media. Proxy generation and MP4 or WAV export require FFmpeg and ffprobe on the host. MP4 needs an H.264 encoder. Edit existing captions directly or configure whisper.cpp with a local speech model to transcribe audio.
@@ -58,10 +58,10 @@ SparkCrate 是面向个人创作者和小团队的数字资产管理与 AI 创�
 | 模板 | 第一次打开可以试什么 |
 | --- | --- |
 | [像素农场](https://sparkcrate.app/zh/guide/#pixel-farm) | 种下胡萝卜，卖出收成，接一份订单。留意雨停、日落与破晓时的农场。 |
-| [云端邮差](https://sparkcrate.app/zh/guide/#sky-post) | 先[陪阿岚送信](https://sparkcrate.app/play/sky-post/?lang=zh)，再移动绘本第四幅里的信件。沿白板看角色如何从草图变成黏土稿，再转动风铃岛手办。项目附 Blender 源文件和打印分件。 |
+| [云端邮差](https://sparkcrate.app/zh/guide/#sky-post) | [翻开绘本](https://sparkcrate.app/play/sky-post/?lang=zh)，送好六站的信，拆开礼物。试试点亮灯塔、转动手办和读回信。项目含分层插画、三维源稿和打印分件。 |
 | [柚光气泡](https://sparkcrate.app/zh/guide/#yuzu-campaign) | 在默认英文横幅中替换前景「商品」，切换中、英、日、韩文图层组。[比较另三张海报，开关图层，下载 PSD](https://sparkcrate.app/zh/#editions)。 |
-| [海风来电](https://sparkcrate.app/zh/guide/#tide-radio) | 静音鼓组听海浪，比较三个 24 秒的剪辑版本，再打开竖屏版和 15 秒短版。 |
-| [窗畔晨昏](https://sparkcrate.app/zh/guide/#room) | 走进海边工作室，对照工作台的晨光和雨夜。打开 Blender 源稿，或取出带材质的唱片机模型。 |
+| [海风来电](https://sparkcrate.app/zh/guide/#tide-radio) | 只换 39 秒主片第 15 秒的落日。比较三条 24 秒短片、竖版和 15 秒短版，六份时间线都有对应成片。 |
+| [窗畔晨昏](https://sparkcrate.app/zh/guide/#room) | 点圆几或沙发看近景。按尺寸和三视图从 93 份单体模型里挑道具，或在 Blender 里重新布置房间。 |
 | [糖果三消](https://sparkcrate.app/zh/guide/#match) | 在三关里依次挑战目标分数、收集爱心和星星。 |
 
 任意项目都可以从标签栏的「＋ → 剪辑」打开多轨时间线。将视频、图片、音乐和字幕拖进去，剪完后保留剪辑文件和素材的相对位置。生成代理、导出 MP4 或 WAV 需要执行端安装 FFmpeg 和 ffprobe。MP4 需要 H.264 编码器。已有字幕可以直接修改，自动转写另需本地 whisper.cpp 和语音识别模型。
