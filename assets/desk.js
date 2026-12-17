@@ -122,6 +122,34 @@
 
   // Cue positions are taken from the editable sequences. Peaks come from each final mix.
   const cuts = {"sunset":{"frames":[[0,3,"cut-sunset-0"],[3,3,"cut-sunset-1"],[6,1.5,"cut-sunset-2"],[7.5,1.5,"cut-sunset-3"],[9,3,"cut-sunset-4"],[12,3,"cut-sunset-5"],[15,3,"cut-sunset-6"],[18,3,"cut-sunset-7"],[21,3,"cut-sunset-8"]],"wave":[53,53,48,40,36,31,30,21,16,16,71,42,34,39,37,32,27,33,76,45,34,26,19,26,25,15,72,64,47,42,36,31,28,26,16,16,30,40,67,41,39,33,41,72,46,40,37,29,26,66,52,24,67,66,49,41,36,32,32,32,20,19,60,60,36,34,38,34,30,30,62,56,39,30,21,20,27,23,53,78,53,42,38,35,31,31,24,20,19,35,62,48,43,36,30,69,48,40,37,29,21,17,69,38,19,78,53,47,39,35,29,30,21,15,15,71,42,33,40,39,32,28,36,75,45,33,28,25,28,25,18,72,64,48,42,37,33,29,27,18,16,30,41,68,42,39,33,41,72,46,41,38,29,20,65,52,23,61,65,49,43,41,35,31,30,19,18,57,57,35,33,39,35,29,30,69,56,39,30,22,22,30,24,53,79,55,43,38,34,31,30,20,15,18,36,63,49,43,37,31,69,50,41,36,25,17,11,32,12,3]},"midnight":{"frames":[[0,4.5,"cut-midnight-0"],[4.5,3,"cut-midnight-1"],[7.5,1.5,"cut-midnight-2"],[9,4.5,"cut-midnight-3"],[13.5,3,"cut-midnight-4"],[16.5,3,"cut-midnight-5"],[19.5,4.5,"cut-midnight-6"]],"wave":[44,70,65,65,61,59,72,67,64,60,60,58,55,70,53,54,51,54,53,63,69,54,56,51,51,50,65,59,50,53,53,53,60,61,59,52,56,56,58,73,66,68,66,63,65,67,79,64,67,66,66,67,73,71,61,62,62,60,61,77,68,61,60,57,54,65,61,56,51,53,50,53,64,53,46,46,45,47,60,64,60,60,60,60,60,74,64,64,63,63,64,69,73,63,63,60,59,60,73,68,63,65,63,62,63,72,63,59,60,59,60,70,66,57,53,49,46,47,64,53,50,51,55,50,59,64,56,53,52,56,58,72,64,60,59,57,56,63,67,62,63,64,65,66,75,69,66,65,66,65,68,78,68,64,61,60,57,68,63,55,53,56,55,55,67,57,53,51,52,53,64,63,57,57,53,52,51,67,55,55,54,55,58,67,70,62,61,63,62,64,77,72,69,70,69,66,67,73,65,61,61,61,60,64,55,43,32,25,16,4]},"voice":{"frames":[[0,3,"cut-voice-0"],[3,3,"cut-voice-1"],[6,2.25,"cut-voice-2"],[8.25,1.5,"cut-voice-3"],[9.75,2.25,"cut-voice-4"],[12,2.25,"cut-voice-5"],[14.25,2.25,"cut-voice-6"],[16.5,1.5,"cut-voice-7"],[18,3,"cut-voice-8"],[21,3,"cut-voice-9"]],"wave":[21,31,24,24,21,18,38,39,25,40,17,43,38,25,12,13,12,11,16,42,32,32,19,55,57,46,69,57,29,19,19,31,35,37,39,49,19,52,68,63,23,36,20,29,34,18,37,31,25,15,9,10,13,22,30,53,43,67,37,27,39,57,54,43,30,24,19,18,16,32,47,41,31,24,66,45,32,33,28,24,18,20,48,57,47,41,25,25,38,44,18,20,25,10,8,15,15,15,14,12,10,9,8,6,6,19,20,19,65,43,51,46,45,26,14,11,11,11,16,35,31,20,50,35,45,27,31,29,12,43,59,44,15,12,17,17,18,17,15,12,10,8,7,6,22,21,15,21,79,40,56,53,30,49,49,33,32,25,16,12,14,15,14,12,17,19,27,40,22,43,37,44,25,61,30,35,17,22,37,15,29,26,10,10,23,26,28,37,35,29,23,19,15,12,10,8,15,28,24,20,29,25,21,17,12,9,6,4,3,1]}}
+  // A brief switches the real project previews, including their source files.
+  const pairs = {close:['macro','square'], tall:['portrait','poster'], banner:['centre','panorama']}
+  const choices = all('#editions [data-example]')
+  function syncBriefs() {
+    const active = $('#editions [data-composition][aria-pressed=true]').dataset.composition
+    const size = $('#editions [data-format][aria-pressed=true]').dataset.format
+    press(choices, choices.find(b=>pairs[b.dataset.example].join('/')===active+'/'+size))
+  }
+  $('#editions').addEventListener('click',e=>{
+    if (e.target.closest('[data-format],[data-composition],[data-restore]')) syncBriefs()
+  })
+  for (const button of choices) {
+    button.setAttribute('aria-pressed','false')
+    button.onclick=()=>{
+      const [art,format]=pairs[button.dataset.example]
+      $('#editions [data-restore]').click()
+      $('#editions [data-format="'+format+'"]').click()
+      $('[data-composition="'+art+'"]').click()
+      $('.proof-strip').scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})
+    }
+  }
+  $('[data-example="cup"]').onclick=()=>$('[data-object="cup"]').click()
+  $('[data-example="plan"]').onclick=()=>{
+    $('[data-object="sofa"]').click()
+    $('#prop [data-seen="plan"]').click()
+  }
+
+
   const film = $('#film')
   const timeline = $('.tracks')
   const scrubber = $('.tracks input')
@@ -208,6 +236,7 @@
   }
   film.addEventListener('cutchange', ({detail}) => {
     waiting = undefined
+    restoreCut(detail.button)
     layout(detail.button, detail.playing)
   })
   function resetCopy() {
@@ -231,6 +260,42 @@
     clearTimeout(timer)
     timer = setTimeout(resetCopy, 2200)
   }
+  const compareShot = $('[data-recut]')
+  const originalCut = film.src
+  const range = document.createElement('img')
+  range.alt = ''
+  range.className = 'window-shot'
+  const buttonLabel = $('span',compareShot).textContent
+  const previewLabel = t('Window close-up from seconds 6 to 10','第 6 到 10 秒为窗边特写')
+  const mainCut = $('.takes [data-cut="sunset"]')
+  function restoreCut(button) {
+    const show = button===mainCut
+    $('.cut-options').hidden=$('.cut-legend').hidden=!show
+    compareShot.setAttribute('aria-pressed','false')
+    $('span',compareShot).textContent=buttonLabel
+    range.remove()
+  }
+  compareShot.onclick=()=>{
+    const edit = compareShot.getAttribute('aria-pressed')!=='true'
+    film.pause()
+    showPlayer()
+    waiting=5
+    film.src=edit?compareShot.dataset.src:originalCut
+    film.removeAttribute('poster')
+    film.setAttribute('aria-label',edit?previewLabel:mainCut.getAttribute('aria-label'))
+    compareShot.setAttribute('aria-pressed',String(edit))
+    $('span',compareShot).textContent=edit?t('Play original','播放原版'):buttonLabel
+    if (edit) {
+      range.src=compareShot.dataset.shot
+      $('.shotlist').append(range)
+    } else range.remove()
+    renderTime(waiting)
+    film.currentTime=waiting
+    film.play().catch(()=>{film.controls=true})
+    film.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'})
+  }
+
+
   const cover = film.poster
   layout($('.takes [data-cut]'))
   document.addEventListener('visibilitychange', () => {

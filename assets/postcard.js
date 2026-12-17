@@ -11,8 +11,9 @@
   let messageTimer
   function say(s) {
     clearTimeout(messageTimer)
+    note.parentElement.classList.add("active")
     note.textContent = s
-    messageTimer = setTimeout(() => { note.textContent = hint }, 3500)
+    messageTimer = setTimeout(() => { note.textContent = hint; note.parentElement.classList.remove("active") }, 3500)
   }
   const area = get('.print-area')
   const back = get('.panorama')
@@ -118,6 +119,7 @@
       if (requests.get(img)!==token) return
       img.src = src
       apply()
+      return true
     } catch {
       if (requests.get(img)===token) say(text('图片加载失败，请重试。','Image unavailable. Please try again.'))
     } finally {
@@ -134,21 +136,392 @@
     })
   }
   function pose(i) {
-    nextPose = i
     const [src,width,ratio] = prints[i]
     return load(bird.img,src,()=>{
+      nextPose=i
       bird.ratio=ratio
       bird.el.style.setProperty('--ar',String(ratio))
       bird.move(bird.x,bird.y,width)
       motion(bird.img,[{transform:'translateY(5%) scale(.9)'},{transform:'none'}])
     })
   }
-  for (const btn of skies) btn.addEventListener('click',()=>sky(btn))
-  poses.addEventListener('click',()=>pose((nextPose+1)%prints.length))
-  get('[data-reset]').addEventListener('click',()=>{
-    for (const s of objects) s.move(s.initial.x,s.initial.y,s.initial.width,0)
-    sky(skies[0]);pose(0)
+  // Keep the playable result independent of the rest of the site. This same
+  // function and the selected artwork are embedded in the offline download.
+  function playMail(canvas, status, art, chinese, {extra, breeze}) {
+    const ctx = canvas.getContext('2d')
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const language = (a,b) => chinese ? a : b
+    const signal = new AbortController()
+    const on = (node, event, fn) => node.addEventListener(event, fn, { signal:signal.signal })
+    let x, y, goalX, goalY, score, letters, frame, time, last, burst
+    const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
+    const total = extra ? 5 : 3
+    const scale = Math.max(1280 / art[0].naturalWidth, 720 / art[0].naturalHeight)
+    const width = art[0].naturalWidth * scale
+    const height = art[0].naturalHeight * scale
+    const h = Math.min(228,234*art[1].naturalHeight/art[1].naturalWidth)
+    const w = h*art[1].naturalWidth/art[1].naturalHeight
+    const travel = (u,v) => { goalX = clamp(u,w/2+10,1270-w/2); goalY = clamp(v,h/2+12,708-h/2) }
+    canvas.dataset.goal = total
+    canvas.dataset.wind = breeze ? 'on' : 'off'
+    const progress = () => {
+      canvas.dataset.score = score
+      status.textContent = score===total
+        ? language('信都收齐了！点画面或按空格再玩。','All letters collected! Click or press Space to play again.')
+        : language('点信封或按方向键，让海鹦飞过去。','Tap a letter or steer with the arrow keys.') + '  ' + score + ' / ' + total
+    }
+    function reset() {
+      time = 0
+      last = 0
+      score = 0
+      burst = []
+      const route = extra ? [[344,191],[463,501],[685,232],[889,508],[1100,237]] : [[435,217],[715,490],[1060,220]]
+      letters = route.map(([u,v]) => ({u,v,baseX:u,baseY:v}))
+      travel(175,393)
+      x = goalX
+      y = goalY
+      progress()
+      request()
+    }
+    let visible=true
+    const observer = new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting
+      if (visible) request()
+    })
+    observer.observe(canvas)
+    function request() {
+      if (visible && !frame && !document.hidden && !signal.signal.aborted) frame = requestAnimationFrame(draw)
+    }
+    function label(str,u,v,size,font='system-ui') {
+      ctx.fillStyle='#fffaf0'
+      ctx.textAlign='center'
+      ctx.font='bold '+size+'px '+font
+      ctx.fillText(str,u,v)
+    }
+    function draw(now) {
+      frame = 0
+      const dt = last ? Math.min(.04,(now-last)/1000) : 0
+      last = now
+      time += dt
+      const dist = Math.hypot(goalX-x,goalY-y)
+      const k = still || dist < .5 ? 1 : Math.min(1,dt*1240/dist)
+      x += (goalX-x)*k
+      y += (goalY-y)*k
+      ctx.drawImage(art[0],(1280-width)/2,(720-height)/2,width,height)
+      const bob = still ? 0 : Math.sin(time*3.2)*9
+      for (const [i,l] of letters.entries()) {
+        if (l.taken) continue
+        if (breeze && !still) {
+          l.u = l.baseX + Math.sin(time*1.8 + i*1.3)*57
+          l.v = l.baseY + Math.cos(time*2.25 + i*1.8)*65
+        }
+        if (Math.hypot(x-l.u,y-l.v)<99) {
+          l.taken = true
+          ++score
+          progress()
+          if (!still) for (let n=0; n<14; n++) burst.push({x:l.u,y:l.v,a:n*Math.PI/7,born:time})
+          continue
+        }
+        ctx.save()
+        ctx.translate(l.u,l.v+bob*(i===1?-1:1))
+        ctx.rotate(.16*(i===1?1:-1))
+        ctx.fillStyle='#fff8de'
+        ctx.shadowColor='#37240766'
+        ctx.shadowBlur=12
+        ctx.shadowOffsetY=7
+        ctx.beginPath()
+        ctx.roundRect(-65,-44,130,88,8)
+        ctx.fill()
+        ctx.shadowColor='transparent'
+        ctx.strokeStyle='#c88d63'
+        ctx.lineWidth=4
+        ctx.beginPath()
+        ctx.moveTo(-63,-40);ctx.lineTo(0,6);ctx.lineTo(63,-40);ctx.stroke()
+        ctx.fillStyle='#e94e30'
+        ctx.beginPath();ctx.arc(0,6,15,0,2*Math.PI);ctx.fill()
+        ctx.restore()
+      }
+      ctx.save()
+      ctx.translate(x,y+bob)
+      if (!still) ctx.rotate(clamp((goalY-y)*.001,-.25,.25))
+      ctx.drawImage(art[1],-w/2,-h/2,w,h)
+      ctx.restore()
+      burst = burst.filter(dot => time-dot.born < .48)
+      for(const dot of burst) {
+        const r = (time-dot.born)/.48
+        ctx.fillStyle=r<.55?'#ffcf4e':'#fff2bf'
+        ctx.beginPath()
+        ctx.arc(dot.x+168*r*Math.cos(dot.a),dot.y+168*r*Math.sin(dot.a),9*(1-r),0,Math.PI*2)
+        ctx.fill()
+      }
+      ctx.fillStyle='#112336d9'
+      ctx.beginPath()
+      ctx.roundRect(25,24,170,68,34)
+      ctx.fill()
+      label('✉  '+score+' / '+total,110,71,36)
+      if(score===total) {
+        ctx.fillStyle='#112336e8'
+        ctx.beginPath();ctx.roundRect(295,280,690,165,32);ctx.fill()
+        label(language('风铃岛来信，收到！','Mail collected!'),640,352,54)
+        label(language('点击再玩','Play again'),640,409,35)
+      }
+      if ((!still && score < total) || burst.length || dist > .5) request()
+    }
+    on(canvas,'click',e=>{
+      if (score===total) return reset()
+      const rect = canvas.getBoundingClientRect()
+      const u = (e.clientX-rect.left)/rect.width*1280
+      const v = (e.clientY-rect.top)/rect.height*720
+      const hit = letters.find(l=>!l.taken && Math.hypot(l.u-u,l.v-v)<90)
+      travel(hit?.baseX ?? u,hit?.baseY ?? v)
+      request()
+    })
+    on(canvas,'keydown',e=>{
+      const delta = {ArrowUp:[0,-60],ArrowDown:[0,60],ArrowRight:[60,0],ArrowLeft:[-60,0]}[e.key]
+      if (e.key===' '||e.key==='Enter') {
+        e.preventDefault()
+        if (score===total) return reset()
+        const next=letters.find(l=>!l.taken)
+        travel(next.baseX,next.baseY)
+      } else if (delta) {
+        e.preventDefault()
+        travel(goalX+delta[0],goalY+delta[1])
+      } else return
+      request()
+    })
+    on(document,'visibilitychange',request)
+    reset()
+    return ()=>{observer.disconnect();signal.abort();cancelAnimationFrame(frame)}
+  }
+
+
+  // The presets and the hand controls share the very same artwork and exporter.
+  const desk = document.querySelector('#workspace')
+  const part = selector => desk.querySelector(selector)
+  const artist = part('.art-space')
+  const game = part('.playable')
+  const board = part('.playable canvas')
+  const file = part('.filename b')
+  const filename = file.textContent
+  const undo = part('[data-undo]')
+  const follow = [...desk.querySelectorAll('[data-request]')]
+  const brief = part('.brief')
+  const reply = part('.reply p')
+  const [actor, coast, third] = desk.querySelectorAll('.inputs img')
+  const initial = {question:brief.textContent,answer:reply.textContent}
+  const history = []
+  const sunset = [
+    text('只把晴天换成落日','Change just the sky to sunset'),
+    text('再试一版星空','Try a starry night'),
+    text('切回晴天，保留构图','Bring back daylight')
+  ]
+  const directions = [
+    text('让海鹦贴着海面飞','Fly closer to the waves'),
+    text('换个俯冲的动作','Try a dive'),
+    text('飞高一点，迎风展翅','Fly higher with wings spread')
+  ]
+  const customize = part('.customize')
+  const extra = part('[data-extra]')
+  const breeze = part('[data-breeze]')
+  let rules
+  let stopGame
+  function startGame() {
+    stopGame?.()
+    extra.querySelector('span').textContent = rules.extra
+      ? text('改回三封信','Back to three') : text('再加两封信','Add two letters')
+    breeze.querySelector('span').textContent = rules.breeze
+      ? text('让信停下来','Stop the wind') : text('让信随风飘','Add a breeze')
+    stopGame = playMail(board,part('.play-tip'),[back,bird.img],zh,rules)
+  }
+  function newRule(button, key) {
+    const question = button.textContent.trim()
+    rules.recent = [...rules.recent, brief.textContent].slice(-2)
+    rules[key] = !rules[key]
+    startGame()
+    const number = rules.extra ? text('五封','five') : text('三封','three')
+    const drifting = rules.breeze && !reduce.matches
+    const description = drifting
+      ? text('信会随风飘动。','The letters drift with the wind.')
+      : text('信封留在原位。','The envelopes stay in place.')
+    captions(question,text('现在要收齐'+number+'信。'+description,'Collect '+number+' letters. '+description))
+    board.focus({preventScroll:true})
+    game.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})
+  }
+  extra.onclick = () => newRule(extra,'extra')
+  breeze.onclick = () => newRule(breeze,'breeze')
+  breeze.hidden = reduce.matches
+  function record() {
+    history.push({question:brief.textContent,answer:reply.textContent,
+      scene:skies.findIndex(b=>b.dataset.sky===area.dataset.scene),pose:nextPose,
+      layers:objects.map(({x,y,size,angle})=>({x,y,size,angle}))})
+    if (history.length>16) history.shift()
+    undo.hidden=false
+  }
+  function captions(question,answer) {
+    const prior=part('.prior')
+    const recent=history.slice(game.hidden ? -1 : -2).map(entry=>entry.question)
+    if (!game.hidden) recent.push(...rules.recent)
+    prior.hidden=!recent.length
+    prior.replaceChildren(...recent.slice(-2).map(q=>{
+      const li=document.createElement('li')
+      li.textContent=q
+      return li
+    }))
+    brief.textContent=question
+    reply.textContent=answer
+    for(const el of [brief, reply]) motion(el,[{opacity:.28,transform:'translateY(4px)'},{opacity:1,transform:'none'}])
+  }
+  function display() {
+    const skyIndex=skies.findIndex(b=>b.dataset.sky===area.dataset.scene)
+    artist.dataset.swatch=area.dataset.scene
+    actor.src=bird.img.src
+    coast.src=skies[skyIndex].firstElementChild.src
+    follow[0].querySelector('span').textContent=sunset[skyIndex]
+    follow[1].querySelector('span').textContent=directions[nextPose]
+    follow[0].dataset.short=text(['换落日','换星空','换晴天'],['Sunset','Night','Daylight'])[skyIndex]
+    follow[1].dataset.short=text(['贴海飞','俯冲','展翅'],['Glide','Dive','Soar'])[nextPose]
+    follow[2].dataset.short=text('做成游戏','Make a game')
+    undo.hidden=!history.length
+  }
+  display()
+  function showGame(active) {
+    stopGame?.()
+    stopGame=null
+    game.hidden=!active
+    root.hidden=active
+    file.textContent=active?text('风铃岛来信.html','Windbell-Mail.html'):filename
+    part('.followups').hidden=active
+    third.hidden=active
+    customize.hidden=!active
+    if (active) {
+      rules={extra:false,breeze:false,recent:[]}
+      startGame()
+      board.focus({preventScroll:true})
+      game.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})
+    } else {
+      follow[2].focus({preventScroll:true})
+    }
+  }
+  part('[data-html]').onclick=async()=>{
+    const button=part('[data-html]')
+    button.disabled=true
+    const title=file.textContent
+    const chosen=JSON.stringify({extra:rules.extra,breeze:rules.breeze})
+    try {
+      const assets = await Promise.all([back.src,bird.img.src].map(async src=>{
+        const res=await fetch(src)
+        if(!res.ok) throw Error()
+        const blob=await res.blob()
+        return new Promise((resolve,reject)=>{
+          const reader=new FileReader()
+          reader.onload=()=>resolve(reader.result)
+          reader.onerror=reject
+          reader.readAsDataURL(blob)
+        })
+      }))
+      const standalone=`<!doctype html><html lang="${zh?'zh-CN':'en'}"><meta charset="utf-8"><title>Sky Post</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;display:grid;min-height:100dvh;place-content:center;background:#142439;color:white;text-align:center;font:16px/1.5 system-ui}
+canvas{width:min(96vw,146vh,1280px);aspect-ratio:16/9;display:block;cursor:pointer;touch-action:manipulation;border-radius:12px}
+</style><canvas width="1280" height="720" role="application" aria-label="${board.getAttribute('aria-label')}" tabindex="0"></canvas>
+<p role="status"></p><script>
+const images=${JSON.stringify(assets)}.map(src=>{const img=new Image(); img.src=src;return img})
+Promise.all(images.map(i=>i.decode())).then(()=>{const field=document.querySelector('canvas')
+field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,${zh},${chosen})})
+</script></html>`
+      const link=document.createElement('a')
+      link.download=title
+      link.href=URL.createObjectURL(new Blob([standalone],{type:'text/html;charset=utf-8'}))
+      link.click()
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    } catch {
+      part('.play-tip').textContent=text('下载失败，请重试。','Could not save the game. Please try again.')
+    } finally { button.disabled=false }
+  }
+  part('[data-paper]').onclick=()=>{
+    showGame(false)
+    const prev=history.pop()
+    captions(prev.question,prev.answer)
+    display()
+  }
+  board.addEventListener('keydown',e=>{if(e.key==='Escape') part('[data-paper]').click()})
+
+  async function revise(task) {
+    if(desk.hasAttribute('aria-busy')) return
+    desk.setAttribute('aria-busy','true')
+    const actions = [...follow,...skies,poses,undo,get('[data-reset]'),save]
+    for (const el of actions) el.setAttribute('aria-disabled','true')
+    const original=document.activeElement
+    try {
+      await task()
+      display()
+    } finally {
+      for (const el of actions) el.removeAttribute('aria-disabled')
+      desk.removeAttribute('aria-busy')
+      if (original===undo && undo.hidden) follow[0].focus({preventScroll:true})
+    }
+  }
+  for (const button of follow) button.addEventListener('click',()=>revise(async()=>{
+    const question=button.textContent.trim()
+    const request=button.dataset.request
+    record()
+    if (request==='game') {
+      try {
+        await Promise.all([back.decode(),bird.img.decode()])
+        showGame(true)
+        captions(question,text('沿用了你选的海鹦和天空。收齐三封信就过关，还能下载离线玩。','I kept your puffin and sky. Collect all three letters to win, or save the game to play offline.'))
+      } catch {
+        history.pop()
+        say(text('素材尚未准备好，请重试。','Could not load the artwork. Try again.'))
+      }
+    } else if (request==='sky') {
+      const next=(history.at(-1).scene+1)%skies.length
+      if (!await sky(skies[next])) return void history.pop()
+      captions(question,[
+        text('换回了晴空，保留了你调整过的位置和大小。','Daylight is back. Your layout stays in place.'),
+        text('换好了落日背景。海鹦和云还在原来的位置。','The sun is setting. The puffin and cloud stayed exactly where they were.'),
+        text('换成了星空。可以撤销，回到上一版。','It’s night now. Undo to bring the sunset back.')
+      ][next])
+    } else {
+      const next=(nextPose+1)%prints.length
+      if (!await pose(next)) return void history.pop()
+      bird.move(...[[.61,.42,.55],[.61,.678,.434],[.62,.52,.36]][next],0)
+      captions(question,[
+        text('它飞高了。用的还是原来那片天空。','Wings out, flying high. Same sky.'),
+        text('换了滑翔的动作，降低了飞行高度。背景没变。','The puffin is gliding just above the waves. I kept the background.'),
+        text('换成俯冲的动作，给下方多留了一点空间。','The puffin is diving now, with room below for the swoop.')
+      ][next])
+    }
+  }))
+  undo.onclick=()=>revise(async()=>{
+    const saved=history.at(-1)
+    if (!saved) return
+    const ok = saved.scene!==skies.findIndex(b=>b.dataset.sky===area.dataset.scene) ? await sky(skies[saved.scene]) :
+      saved.pose!==nextPose ? await pose(saved.pose) : true
+    if (!ok) return
+    saved.layers.forEach(({x,y,size,angle},i)=>objects[i].move(x,y,size,angle))
+    history.pop()
+    captions(saved.question,saved.answer)
   })
+  for (const btn of skies) btn.onclick=()=>revise(async()=>{
+    if (btn.dataset.sky===area.dataset.scene) return
+    record()
+    if (!await sky(btn)) return void history.pop()
+    captions(text('只换背景','Change the backdrop'),text('已手动选择','You picked ') + btn.getAttribute('aria-label') + text('，其他图层保持原样。','. Other layers are unchanged.'))
+  })
+  poses.onclick=()=>revise(async()=>{
+    record()
+    if (!await pose((nextPose+1)%prints.length)) return void history.pop()
+    captions(text('换一个动作','Change the pose'),text('已换用另一个姿势。可以直接拖动海鹦调整位置。','Pose changed. Drag the puffin to position it.'))
+  })
+  get('[data-reset]').onclick=()=>revise(async()=>{
+    if (!await sky(skies[0]) || !await pose(0)) return
+    for(const s of objects) s.move(s.initial.x,s.initial.y,s.initial.width,0)
+    history.length=0
+    captions(initial.question,initial.answer)
+  })
+
+
   const formats = get('#formats')
   function setOpen(open, focus = false) {
     formats.hidden = !open
