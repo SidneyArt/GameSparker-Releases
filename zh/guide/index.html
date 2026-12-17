@@ -26,10 +26,10 @@
 <link rel="stylesheet" href="../../assets/site.css?v=aa55d07055">
 <link rel="stylesheet" href="../../assets/guide.css?v=da36302a3c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","name":"第一个工程 · SparkCrate 使用手册","url":"https://sparkcrate.app/zh/guide/","description":"从像素农场开始试玩，或打开绘本、四语海报和短片工程。学习管理素材、修改分层稿、调整时间线和交付成品。","inLanguage":"zh-CN","headline":"第一个工程 · SparkCrate 使用手册"}</script>
-<script defer src="../../assets/site.js?v=8860c0b7af"></script>
-<link rel="stylesheet" href="/assets/desk.css?v=38084e3059">
+<script defer src="../../assets/site.js?v=ca85e2421f"></script>
+<link rel="stylesheet" href="/assets/desk.css?v=4fd7865d36">
 <link rel="stylesheet" href="/assets/handbook.css?v=2e0b3dbdf9">
-<script defer src="/assets/find-zh.js?v=d4807bf8da"></script>
+<script defer src="/assets/find-zh.js?v=04a442e39b"></script>
 </head>
 <body class="manual">
 <a href="#main" class="skip">跳到正文</a>
@@ -109,8 +109,10 @@
 <h3 id="sky-post">云端邮差</h3>
 <a class="see-example" href="/play/sky-post/?lang=zh">玩《给守灯人的信》 ↗</a>
 <p>在模板根目录双击 <code>给守灯人的信.html</code>，点「启程送信」。把信拖进黄色邮包，点三朵云借风。找不到下一步时，可以点红色提示。每过一幕就盖一枚邮戳，点左上角的航路图可以回看。</p>
-<p>到灯塔后，读完信，帮孩子们点亮三扇窗。打开回礼，左右拖动手办看围巾和邮包。这里播放的是转台视频。想从上方看灯塔，打开 <code>手办 / 风铃岛.glb</code> 自由转动模型。</p>
-<p>想离线送信，单独带走新建项目里的这份 HTML 即可。图片、声音与转台已包含在游戏里。以后改动素材时，游戏里的画面会保留原样。也可以<a href="/zh/#stories">在线翻阅绘本 ↗</a>。</p>
+<p>拖动右下角，跟着纸页的弧度往前翻。想多停一会儿，就把页角推回去。集齐六枚邮戳、点亮三扇窗，回到南风港，点开系着红缎带的盒子。</p>
+<div class="scene-pair"><a class="screenshot" data-preview data-title="守灯人的回礼还没有拆开" aria-label="守灯人的回礼还没有拆开" href="/media/gift-zh.webp?v=a06081fce7"><img src="/media/gift-zh.webp?v=a06081fce7" width="1220" height="760" loading="lazy" decoding="async" alt="守灯人的回礼还没有拆开"></a><a class="screenshot" data-preview data-title="点亮灯塔，收到阿岚的回信" aria-label="点亮灯塔，收到阿岚的回信" href="/media/island-zh.webp?v=1f3daba0d5"><img src="/media/island-zh.webp?v=1f3daba0d5" width="1220" height="760" loading="lazy" decoding="async" alt="点亮灯塔，收到阿岚的回信"></a></div>
+<p>拖动手办看背面，滚轮或双指缩放。点一下灯塔，看看夜空。再点阿岚，读一封回信。用键盘时，选中模型，方向键旋转，L 开灯，回车读信。设备不支持 WebGL 2 时，点击切换正反面照片。</p>
+<p>把新建项目里的这份 HTML 单独复制出来就能离线玩。手写字、图像、声音和手办都在里面。要检查原尺寸模型，打开 <code>手办 / 风铃岛.glb</code>。</p>
 <p><strong>给守灯人寄一张明信片</strong></p>
 <ol>
 <li>打开「源稿」里的「风铃岛明信片.psd」。在「图层」双击「角色寄语」，写下「今晚，灯塔见」。</li>
@@ -135,14 +137,14 @@
 <p>保留可编辑的版本，请另存 PSD。交付成品可导出 PNG、JPG 或 WebP。</p>
 <h3 id="tide-radio">海风来电</h3>
 <a class="see-example" href="/zh/#editing">查看三种剪法 ↗</a>
-<p>八段海岸原片，能剪出三种气氛。先选一条 24 秒短片，点播放。重点听收音机旋钮转动前后，音乐和海浪的关系。</p><section class="sea-cuts" aria-label="比较三条成片">
+<p>打开 39 秒主片，听一台收音机把童年和海边连在一起。项目里有 12 段独立镜头。下面这三条 24 秒剪辑，用同一批素材讲出不同的故事。</p><section class="sea-cuts" aria-label="比较三条成片">
 <div class="cut-list"><button type="button" data-cut="sunset" data-description="暖色与 City Pop · 24 秒" aria-pressed="true" aria-controls="film">落日假期</button><button type="button" data-cut="midnight" data-description="电流声和低频节奏 · 24 秒" aria-pressed="false" aria-controls="film">午夜信号</button><button type="button" data-cut="voice" data-description="钢琴、海浪与旁白 · 24 秒" aria-pressed="false" aria-controls="film">海边独白</button></div>
-<video id="film" poster="/media/tide-radio-cover.webp?v=5af72c6a01" width="1280" height="720" preload="none" controls playsinline aria-label="落日假期" src="/media/sea-sunset.mp4?v=a7f868d9bb"></video>
+<video id="film" poster="/media/tide-radio-cover.webp?v=5af72c6a01" width="1280" height="720" preload="none" controls playsinline aria-label="落日假期" src="/media/sea-sunset.mp4?v=fe3931f490"></video>
 <p class="cut-description" role="status">暖色与 City Pop · 24 秒</p></section>
 <ol>
-<li>在「剪辑」里打开 <code>落日假期.scut</code>。时间线会出现在剪辑标签页。按空格试听。静音「海风鼓组」听海浪，再恢复鼓声。第 6 秒从窗帘切到旋钮。选中第 9 秒开始的「落日余晖」，在第 10 秒按 S 分割。</li>
-<li>锁定音乐轨，选中第 6 到 10 秒的三个片段。从「原片」选一段海景替换这四秒，或让 Agent 在副本里试剪。预览前后两处切点，确认音乐没有中断。</li>
-<li>另存一份剪辑工程，再导出 MP4。配乐和拟音可以单独导出 WAV。另两份 24 秒工程是《午夜信号》和《海边独白》。加上《落日假期》的竖屏版和 15 秒版，一共五份工程和五条成片。</li>
+<li>在「剪辑」里打开 <code>海风来电.scut</code>，按空格播放。第 15 秒，收音机刻度盘切到落日。拖动播放头在剪辑点两侧预览。</li>
+<li>保留原时间线，另存一份。锁定音乐和字幕轨，选中落日镜头，用「原片」里的海景替换它。试听前后两处切点，确认配乐不断。</li>
+<li>导出 MP4，或把配乐和拟音单独导出 WAV。打开《落日假期》，静音「海风鼓组」听海浪。和《午夜信号》《海边独白》比较。加上竖版和 15 秒短版，项目里共六份剪辑，每份都有成片。</li>
 </ol>
 <a class="screenshot" data-preview data-title="落日假期的镜头、音效和音乐分轨" aria-label="落日假期的镜头、音效和音乐分轨" href="/media/sea-timeline.webp?v=301f99ef7c"><img src="/media/sea-timeline.webp?v=301f99ef7c" width="1440" height="900" loading="lazy" decoding="async" alt="落日假期的镜头、音效和音乐分轨"></a><p>在普通项目里也可以点标签栏的「＋」打开「剪辑」，拖入镜头、图像和声音。移动项目时，把「原片」「分轨」「音效」「旁白」与剪辑工程一起带走。原文件单独存放，剪辑记录保存在 <code>.scut</code> 中。</p>
 <p>本机代理预览和导出需要 FFmpeg 与 FFprobe，配音示例为合成声音。</p>
@@ -231,11 +233,14 @@
 <h2 id="看看光线如何影响场景">看看光线如何影响场景 <a href="#看看光线如何影响场景" class="permalink" aria-label="链接到看看光线如何影响场景">#</a></h2>
 <h3 id="room">窗畔晨昏</h3>
 <a class="see-example" href="/zh/#explore">切换工作室灯光 ↗</a>
-<p>打开 <code>index.html</code>，从沙发旁拖动视角看向大窗。用滚轮向前，或按 WASD 移动。左上角可以切换八个机位。选「夹层」俯瞰画室，再选「绘图桌」，对比左下角的「清晨」「日落」和「雨夜」。迷路时按 1 回到全景。</p>
+<p>打开 <code>index.html</code>，从沙发旁拖动视角看向大窗。用滚轮向前，或按 WASD 移动。左上角可以切换十个机位。选「夹层」俯瞰画室，再选「绘图桌」，对比左下角的「清晨」「日落」和「雨夜」。迷路时按 1 回到全景。</p>
+<p>按 9 看白橡圆几，按 0 看沙发和织物。鼠标也可以直接点。搜「白橡圆几」，就能看到空桌模型、设定稿和三视图。再单独找「焦糖釉咖啡杯」「焦糖釉杯碟」或「浓缩咖啡」，只带走需要的那一件。</p>
+<div class="scene-pair"><a class="screenshot" data-preview data-title="白橡圆几、斑釉花瓶和咖啡" aria-label="白橡圆几、斑釉花瓶和咖啡" href="/media/table-study.webp?v=19a15a5dd2"><img src="/media/table-study.webp?v=19a15a5dd2" width="1280" height="720" loading="lazy" decoding="async" alt="白橡圆几、斑釉花瓶和咖啡"></a><a class="screenshot" data-preview data-title="赤陶沙发和羊毛搭毯" aria-label="赤陶沙发和羊毛搭毯" href="/media/sofa-study.webp?v=05ff5489cc"><img src="/media/sofa-study.webp?v=05ff5489cc" width="1280" height="720" loading="lazy" decoding="async" alt="赤陶沙发和羊毛搭毯"></a></div>
+<p>在 <code>原画 / 单体索引.md</code> 查 93 份独立模型的尺寸、正视、右视和俯视图。其中 21 件还附有单体设定原画。在 Blender 源稿中按名称移动空物体，杯碟和书可以留在原位。</p>
 <p>点收音机播放《海风来电》，再切到「唱片机」看黑胶转动。点机位旁的摄影机播放运镜，再点一次停下。需要一段能剪进短片的素材，可以把 <code>成品 / 沿窗推进.mp4</code> 拖到剪辑时间线，给这段 5 秒的无声镜头配上音乐。</p>
 <p>想自己摆放物件，点右下角「窗边布置」。从物品栏选茶具，点柜台空位，再拖住底部圆环旋转。这里的布置只在本次预览生效。点「回工作室」退出。</p>
 <p>要复用唱片机，在「models」中比较 <code>唱片机.glb</code> 和 <code>唱片机 · 轻量.glb</code> 的线框，选合适的一份复制到其他项目。要改整间工作室，可以用 Blender 打开 <code>源稿 / 潮岬工作室.blend</code>，先另存副本。实时预览、模型和成品各自独立。</p>
-<div class="scene-pair"><a class="screenshot" data-preview data-title="晨光下的复式全景" aria-label="晨光下的复式全景" href="/media/desk.webp?v=946f32fc08"><img src="/media/desk.webp?v=946f32fc08" width="1920" height="1080" loading="lazy" decoding="async" alt="晨光下的复式全景"></a><a class="screenshot" data-preview data-title="雨夜里的绘图桌" aria-label="雨夜里的绘图桌" href="/media/desk-rain.webp?v=8c5ae4121d"><img src="/media/desk-rain.webp?v=8c5ae4121d" width="1920" height="1080" loading="lazy" decoding="async" alt="雨夜里的绘图桌"></a></div>
+<div class="scene-pair"><a class="screenshot" data-preview data-title="晨光下的复式全景" aria-label="晨光下的复式全景" href="/media/desk.webp?v=514b83365e"><img src="/media/desk.webp?v=514b83365e" width="1920" height="1080" loading="lazy" decoding="async" alt="晨光下的复式全景"></a><a class="screenshot" data-preview data-title="雨夜里的绘图桌" aria-label="雨夜里的绘图桌" href="/media/desk-rain.webp?v=0e4faa0c82"><img src="/media/desk-rain.webp?v=0e4faa0c82" width="1920" height="1080" loading="lazy" decoding="async" alt="雨夜里的绘图桌"></a></div>
 
 <p>单独查看猫的毛发、几何细节和动作，可继续做<a href="./assets/#检查睡猫的动画和材质">模型预览练习</a>。</p>
     <nav class="continue" aria-label="继续阅读"><a href="../../zh/guide/assets/" rel="next"><span>下一章 →</span>资产与动画</a></nav>
@@ -244,7 +249,7 @@
   <footer class="bottom">
   <div class="wrap footer-row"><a class="brand" href="/zh/" aria-label="SparkCrate 首页"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="32" height="32">SparkCrate</a>
     <nav aria-label="页尾导航"><a href="/zh/guide/">使用手册</a><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases">更新日志</a><a class="github" href="https://github.com/SidneyArt/SparkCrate-Releases">GitHub <svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="language" data-lang href="/guide/" lang="en" hreflang="en"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2c-5.2 5-5.2 15 0 20 5.2-5 5.2-15 0-20Z"/></svg><span>English</span></a></nav>
-    <a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.12/SparkCrate-Setup-0.2.12.exe"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 版</a>
+    <a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.14/SparkCrate-Setup-0.2.14.exe"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Windows 版</a>
   </div>
 </footer>
 <dialog id="viewer" aria-labelledby="viewer-title">

@@ -137,6 +137,8 @@
         const hint = document.getElementById(tab.id+'-hint')
         if (hint) hint.hidden = !selected
         panels[i].hidden = !selected
+        const frame = panels[i].querySelector("iframe[data-src]")
+        if (selected && frame && !frame.hasAttribute("src")) frame.src = frame.dataset.src
       })
       if (enlarge) enlarge.href = $('[data-preview]',panels[index]).href
     }

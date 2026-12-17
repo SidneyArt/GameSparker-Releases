@@ -25,7 +25,7 @@
 .homepage .more{color:#b1cdff;gap:8px}
 .homepage .more:hover{color:#d6e6ff}
 .library-demo {display:grid;grid-template-rows:34px minmax(0,1fr) 32px;gap:11px;padding:15px 15px 10px}
-.quick-search,.page-actions,.shelf-foot,.presets,.pager,.scrub,.room-options {display:flex;align-items:center}
+.quick-search,.page-actions,.shelf-foot,.presets,.pager,.room-options {display:flex;align-items:center}
 .quick-search{gap:8px;padding:0 9px;color:#a9adb6;background:#16181b;border:1px solid #393c42;border-radius:6px}
 .quick-search:focus-within {border-color:var(--accent)}
 .quick-search input {width:0;min-width:0;flex:1;height:100%;font-size:13px;outline:none;background:none;border:none;color:white;padding:0}
@@ -52,16 +52,6 @@
 .room-image img {width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .room-options{justify-content:center;gap:7px;padding:5px}
 .room-options button {flex:1;padding-inline:3px;white-space:nowrap}
-.turntable video{justify-self:center;aspect-ratio:1;width:auto;height:100%;max-width:100%;object-fit:contain;display:block;cursor:grab;touch-action:pan-y;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.turntable video:active{cursor:grabbing}
-.scrub{gap:12px;padding:1px 17px 1px 9px;color:white;background:var(--tile)}
-.scrub button{width:33px;height:33px;display:grid;place-items:center}
-.scrub [aria-pressed=true] svg{color:#aacdff}
-.scrub input{flex:1;min-width:0;appearance:none;cursor:ew-resize;background:transparent;height:27px}
-.scrub input::-webkit-slider-runnable-track {height:3px;border-radius:4px;background:#ffffff75}
-.scrub input::-webkit-slider-thumb {appearance:none;width:11px;height:11px;margin-top:-4px;border-radius:50%;background:white}
-.scrub input::-moz-range-track {height:3px;background:#ffffff75}
-.scrub output{font-size:11px;min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
 .case-head {display:grid;align-items:end;grid-template-columns:1.32fr 1fr;gap:36px;margin:0 0 36px}
 .case-name {font-size:14px;color:var(--muted);font-weight:520;margin-bottom:11px}
 .case-head p {font-size:16px;line-height:1.75;max-width:29em;justify-self:end;padding-bottom:2px}
@@ -187,8 +177,6 @@
  .pager button{width:34px}
  .room-options button{min-height:38px;font-size:14px}
  .room-image{aspect-ratio:1.6}
- .scrub button{width:40px;height:39px}
- .scrub input{height:38px}
  .takes {grid-template-columns:1fr;gap:6px}
  .takes button{display:flex;align-items:center;flex-direction:row;gap:13px;padding:10px}
  .takes img {display:block;width:78px}
@@ -328,9 +316,6 @@ body:not(.enhanced) .work-list,body:not(.enhanced) .ed-switches {display:none}
 .post-visual figcaption {padding:0 6px}
 .post-visual .story-name svg {width:16px}
 .lightbox-mark {display:grid;place-items:center;position:absolute;inset:12px 12px auto auto;background:#14171ccc;padding:8px;border-radius:6px;color:white}
-.post-visual .turntable {max-width:516px; margin:auto; overflow:hidden; border-radius:8px; box-shadow:inset 0 0 0 1px var(--rim);background:var(--surface)}
-.post-visual .turntable video {display:block; width:100%; aspect-ratio:1; height:auto; mask-image:none; object-fit:cover}
-.post-visual .scrub {height:50px}
 /* The switches control rendered planes extracted from the downloadable PSDs. */
 .ed-switches {display:flex; gap:9px; margin:22px 0 16px}
 .ed-switches button {font-size:14px;display:flex;align-items:center;gap:9px;padding:8px 14px;border:1px solid #454951;background:#272a2f;color:#f0f2f6;border-radius:6px;min-height:39px}
@@ -429,7 +414,6 @@ body:not(.enhanced) .work-list,body:not(.enhanced) .ed-switches {display:none}
  .post-actions .story-play {font-size:14px;padding-inline:13px}
  .post-nav {gap:22px}
  .post-nav a,.homepage .post-notes p {font-size:14px}
- .post-visual .turntable{max-width:390px}
  .ed-switches {gap:5px;margin:18px 0 10px}
  .ed-switches button {font-size:13px;gap:5px;min-height:40px;padding:8px}
  .ed-switches [data-restore] {padding-inline:3px}
@@ -488,3 +472,7 @@ body:not(.enhanced) .work-list,body:not(.enhanced) .ed-switches {display:none}
 @media(max-width:365px){
  .homepage:lang(zh) .pitch p {max-width:none}
 }
+
+.post-visual .island {display:block; margin:auto; background:#203247; width:min(100%,516px); aspect-ratio:1; border:0; border-radius:9px}
+@media(max-width:700px){.post-visual .island {width:min(100%,390px)}}
+@media(max-width:520px){.loft .room-options {display:grid;grid-template-columns:repeat(3,1fr);gap:2px}}
