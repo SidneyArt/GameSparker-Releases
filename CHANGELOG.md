@@ -2,6 +2,23 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.17](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.17)
+
+### 分层画稿
+
+- 选中图层后，拖角点等比缩放，拖边中点拉伸，拖圆柄旋转。按住 Shift 旋转时，每隔 15° 吸附一次。
+- 在「位置与尺寸」里可以翻转、转动 90°、居中或适应画布。图层组可一起移动、等比缩放和旋转。
+- 拖动时预览变化。按 Esc 取消，或在松手后撤销整次调整。
+
+### 柚光气泡
+
+- 全景、横幅、方图和竖版保留原有构图。每份 PSD 新增薄荷海风、橘色晚霞和蓝调时刻三组光线，天空和海面映色可以分别编辑。
+- 打开白板，横向比较同一画幅的四种天色。新建模板项目即可使用这些文件，已有作品保持原样。
+
+### 云端邮差
+
+- 向前翻和往回翻共用同一条纸页折痕。拖到一半可以放回原页，继续刚才的故事。
+
 ## [v0.2.16](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.16)
 
 ### 像素农场
