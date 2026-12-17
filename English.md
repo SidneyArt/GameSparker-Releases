@@ -64,11 +64,11 @@ Follow group 03 on the board from the puffin’s three views to the clay study. 
 
 Each of the four layouts has a PSD. All four draw from 59 PNGs. Hair, hand and the smaller can stay together in the portrait. Each splash has its own solid white backing. Hide the backing independently from the water.
 
-Open **柚光气泡 · 四种画幅.canvas**. Each row shows one layout in four kinds of light. Open the corresponding PSD in **源稿**, search for **变体** and show one group at a time. Try sea breeze (薄荷海风), tangerine sunset (橘色晚霞) or blue hour (蓝调时刻). Each group has an editable sky and reflection. Hide all three to return to the original blue sky.
+Open **柚光气泡 · 四种画幅.canvas**. Compare four compositions in each row. Read down a column to see one composition across sizes. The close-up leads with the can on the left. The portrait moves the lettering below the face. The crest centers the can above the wave. Open the matching PSD in **构图变体**. Each file is independent. The originals in **源稿** still have three optional lighting groups.
 
-[Compare the lighting and download a layered PSD](https://sparkcrate.app/#editions)
+[Compare four compositions and download a layered PSD](https://sparkcrate.app/#editions)
 
-![The original and three lighting variations in each row of the board](./images/variations-en.webp)
+![Four compositions for each size](./images/yuzu-layouts.webp)
 
 ### Sea Breeze Calling
 
