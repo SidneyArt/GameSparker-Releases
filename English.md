@@ -28,7 +28,13 @@ Try the first template, Pixel Farm. Plant carrots, sell your harvest and find th
 
 ### Sky Post
 
-Open **给守灯人的信.html** in the project root or [play in your browser](https://sparkcrate.app/play/sky-post/?lang=en). Pack a letter into the satchel and guide the puffin through Whale Bay. Collect all six postmarks, then drag to see the lighthouse figurine from every angle.
+Open **给守灯人的信.html** or [play in your browser](https://sparkcrate.app/play/sky-post/?lang=en). Pull the lower right corner to turn the paper. Slide it back to stay on the page. Collect six postmarks, light three windows and return to Southwind Pier. Tap the box with the red ribbon.
+
+![A gift tied with a red ribbon](./images/gift-en.webp)
+
+![The light is on and Lan has a reply](./images/island-en.webp)
+
+Drag the miniature to see its back. Zoom with a wheel or two fingers. Tap the tower to see stars and Lan to read a reply. With the model focused, use the arrow keys to turn it, L for the light and Enter for the letter. Without WebGL 2, tap to switch between front and back photos.
 
 1. Open 风铃岛明信片.psd in 源稿. In Layers, double-click 角色寄语 and type “Meet me at the lighthouse tonight.”
 2. Hide 日航 and show 夜航 using the eye icons. The postcard keeps the same puffin and note. Use Export to save a PNG.
@@ -64,9 +70,9 @@ Compare the three additional posters along the bottom of the board. Open a PSD i
 
 ### Sea Breeze Calling
 
-1. Open **剪辑 → 落日假期.scut** and press Space. Mute the drums (海风鼓组), listen for the surf and bring the drums back.
-2. Select the clip that starts at 9 seconds. Press S at 10 seconds to split it. Lock the music tracks and ask the Agent to replace just the 6–10 second section in a copy. Listen for gaps at both cuts.
-3. Compare Sunset Break, Midnight Signal and By the Sea. Each runs for 24 seconds. Sunset Break also has a vertical edit and a 15-second version. Each timeline has a matching MP4 in **成品**.
+1. Open `剪辑 / 海风来电.scut` and press Space. At 00:15, a radio dial cuts to the sunset. Scrub across the cut.
+2. Save a separate timeline. Lock the music and caption tracks. Replace just the sunset with another shot from 原片. Play across both cuts to check that the music continues.
+3. Export an MP4 or save the soundtrack as a WAV. In Sunset Break, mute 海风鼓组 to hear the surf. Compare it with Midnight Signal and By the Sea. With the portrait and 15-second versions, there are six timelines, each with a finished film.
 
 ![Picture, sound effects and separate music tracks](./images/sea-timeline.webp)
 
@@ -135,7 +141,13 @@ Use **Device size** to switch between landscape and portrait. Check the first hi
 
 In the 成品 folder, compare 海景工作台 with 雨夜 · 工作台. Open `models/唱片机.glb` and its lighter counterpart, then switch to wireframe to compare the meshes. To edit the room, open `源稿/潮岬工作室.blend` in Blender and save a copy.
 
-The real-time studio needs WebGL 2. Press 1–8 to visit the loft, terrace and workbench. Try morning light and rain using the bottom-left controls. Click the turntable to hear music, or open 窗边布置 for a closer look at the cabinet.
+The virtual studio requires WebGL 2. Press 1 to return to the wide shot. Press 9 for the oak table or 0 for the sofa and throw. You can also click them in the room. Search the library for 白橡圆几 to find the empty table, its design study and three views. For just the cup, saucer or coffee, search for 焦糖釉咖啡杯, 焦糖釉杯碟 or 浓缩咖啡.
+
+![Oak, glazed stoneware and coffee](./images/table-study.webp)
+
+![Upholstery and wool throw](./images/sofa-study.webp)
+
+Open `原画 / 单体索引.md` to see dimensions and front, right and top views for 93 separate models. There are also 21 individual design studies. Move the named table control in Blender and the cup, saucer and books stay in place.
 
 ![Morning light in the two-level studio](./images/desk.webp)
 
