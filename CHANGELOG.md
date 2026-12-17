@@ -2,6 +2,30 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.19](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.19)
+
+### 从其他客户端接着聊
+
+在 Agent 的会话历史里，点搜索框右边的导入按钮，查看当前项目目录下各个 Agent 可导入的会话数。勾选来源后点击「导入会话」，也可以按 Ctrl+Enter。首次打开会话时读取文字记录。已经导入或归档的会话会自动跳过。
+
+支持 Codex 和能列出、读取历史的 ACP 智能体。首次打开时需要能连接原来的执行主机和 Agent。
+
+### 云端邮差
+
+新建模板保留风铃岛黏土手办和打印分件，移除了单独的骨骼练习模型及配套素材。
+
+修复绘本结尾的 3D 手办随窗口变宽或变窄而变形的问题。调整窗口或切换横竖屏时，角色、灯塔和底座保持原比例，并为下方的旋转与缩放控件留出空间。
+
+### Import external threads
+
+Open Agent history and select the import icon next to search. Pick the agents to include, then click Import threads or press Ctrl+Enter. SparkCrate checks the current project folder and skips conversations already in history or the archive. Open a thread to load its text from the original host. Codex and ACP agents that support listing and loading sessions are supported.
+
+### Sky Post
+
+New projects include the clay island and its printable parts. The separate practice rig and its assets have been removed.
+
+The 3D keepsake at the end of the book now keeps its proportions when you resize the window or rotate your screen. Its base stays clear of the controls in the starting view.
+
 ## [v0.2.18](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.18)
 
 ### 柚光气泡
