@@ -119,7 +119,7 @@
       anchors.forEach((anchor,i) => {
         if(anchor && anchor.getBoundingClientRect().top <= edge) current = i
       })
-      if (!manual && $('#tools').getBoundingClientRect().top <= edge) current = -1
+      if (!manual && $('#tools').getBoundingClientRect().top <= edge && $('#templates').getBoundingClientRect().top > edge) current = -1
       links.forEach((link,i) => {
         if(i===current) link.setAttribute('aria-current','location')
         else link.removeAttribute('aria-current')
@@ -157,7 +157,7 @@
     inside?.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
       tabs[(choice + Number(button.dataset.step) + tabs.length) % tabs.length].click()
     }))
-    if(inside) group.addEventListener('keydown',e => {
+    if(inside && close) group.addEventListener('keydown',e => {
       if(e.key==='Escape' && !inside.hidden) { e.preventDefault(); dismiss() }
     })
     const orientation = () => list.setAttribute('aria-orientation',vertical.matches && !group.hasAttribute("data-inline") ? 'vertical' : 'horizontal')
@@ -184,7 +184,7 @@
       if (enlarge) enlarge.href = $('[data-preview]',panels[index]).href
       const shown=panels[index]
       if (!motion.matches && navigate) shown.animate([{opacity:.25,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:230,easing:'ease-out'})
-      if (inside && navigate) {
+      if (inside && navigate && !group.hasAttribute("data-open")) {
         const box = inside.getBoundingClientRect()
         const headerY = header.offsetHeight
         const remaining = innerHeight - headerY
@@ -227,7 +227,7 @@
       e.preventDefault()
       $('[data-preview]',current()).click()
     })
-    if(!inside) activate(Number(group.dataset.default || 0))
+    if(!inside || group.hasAttribute("data-open")) activate(Number(group.dataset.default || 0))
     else {
       tabs.forEach((tab,i)=>{ tab.tabIndex = i ? -1 : 0 })
       panels.forEach(panel=>{ panel.hidden=true })
@@ -240,7 +240,7 @@
       all('[data-lang]').forEach(a => { a.hash = project?.hash || '' })
       return
     }
-    const section = ['#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#picture','#tools','#editions','#loft'].includes(location.hash) ||
+    const section = ['#demo-farm','#demo-match','#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#picture','#tools','#editions','#loft'].includes(location.hash) ||
        previewGroups.some(g=>g.panels.some(p=>'#'+p.id===location.hash)) ? location.hash : ''
     all('[data-lang]').forEach(a=>a.hash=section)
   }
@@ -400,7 +400,7 @@
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
       e.preventDefault()
       opener=a
-      const group=a.closest('.hits,.samples,.source-pair,.artboards,.scene-pair,#book')
+      const group=a.closest('.cabinet-grid,.hits,.samples,.source-pair,.artboards,.scene-pair,#book')
       collection=group?[...group.querySelectorAll('a[data-preview]')].filter(item=>item.dataset.story || item.getClientRects().length):[]
       nav.hidden=collection.length<2
       show(a)
