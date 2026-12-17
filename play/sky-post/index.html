@@ -1283,8 +1283,10 @@ function exhibit(){
       w=box.clientWidth;h=box.clientHeight;
       if(!w||!h)return;
       camera.aspect=w/h;
-      const clearance=Math.max(1,.82/(1-2*($('spin').offsetHeight+7)/h));
-      camera.fov=Math.atan(.085/.43/Math.min(1,camera.aspect)*clearance)*360/Math.PI;
+      // At rest the base extends 42% below centre. Clear the actual controls, including their bottom inset.
+      const room=Math.max(.4,1-2*(h-$('spin').offsetTop+12)/h);
+      const fitScale=Math.max(1,1/camera.aspect,.85/room);
+      camera.fov=Math.atan(.085/.43*fitScale)*360/Math.PI;
       camera.updateProjectionMatrix();
       renderer.setPixelRatio(Math.min(devicePixelRatio,2,1540/Math.max(w,h)));
       renderer.setSize(w,h,false);
