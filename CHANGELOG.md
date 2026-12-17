@@ -2,6 +2,19 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.18](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.18)
+
+### 柚光气泡
+
+- 原稿之外，全景、横幅、方图和竖版各增加三份可编辑 PSD。「冰罐特写」把主罐放在左侧，「畅饮瞬间」突出人物，「浪尖主场」让主罐居中。每一版都重新安排了标题和前后景。
+- 新建模板项目，在白板上横向比较同尺寸的四版。到「构图变体」打开喜欢的那一版，或从官网单独下载对应的分层稿。已有项目保留原文件。
+
+### 分层画稿
+
+- 在画布上按住可见元素就能拖动。连续拖动时复用未变化的画面，松手后按完整图层重新合成。
+- 按 M 拖出矩形，或按 L 沿轮廓勾选，松手闭合。按住 Shift 加选，按住 Alt 减选。Ctrl+J 将选中内容复制到原位置的新图层，Ctrl+C 复制透明图片，Ctrl+D 取消选区。默认取可见合成，想只取一层时先点「单独查看」。
+- 套索也能用于蒙版、透明图片导出和 AI 局部修改。
+
 ## [v0.2.17](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.17)
 
 ### 分层画稿
