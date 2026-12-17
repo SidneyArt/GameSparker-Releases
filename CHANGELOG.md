@@ -2,6 +2,14 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.16](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.16)
+
+### 像素农场
+
+- 重绘栗香南瓜从种子到装筐的五张透明素材，统一田间作物、商店图标和收获木筐的画风。
+- 秋收图集每格为 128 × 128 像素。更换素材时，可以在图集配置中填写单格尺寸。原来的 24 像素图集仍可使用。
+- 从「像素农场」模板新建项目即可使用新版素材。已有项目保留原来的文件和改动。
+
 ## [v0.2.15](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.15)
 
 ### 大画布和分层文件
