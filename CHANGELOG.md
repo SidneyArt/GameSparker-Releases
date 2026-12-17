@@ -2,6 +2,19 @@
 
 [前往下载](https://github.com/SidneyArt/SparkCrate-Releases/releases/latest) · [返回使用说明](./README.md)
 
+## [v0.2.15](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.15)
+
+### 大画布和分层文件
+
+- 桌面端打开和编辑大幅 PSD、PSB 时，不再按文件大小、像素总量、图层数或分组深度拒绝文件。查看局部时按需读取，保存分层稿时分块合成，并复用未改动的图层数据。
+- 没有内嵌合成图的文件会按图层顺序分批预览。智能命名会分批处理可修改的可见图层，核对完所有名称再交给你确认。
+
+### 素材制作与剪辑
+
+- 白板支持更大的图片、更多切片和更长的序列。制作动画时逐帧处理，按素材尺寸合成。截图批注和跨项目取材也支持更大的原图。
+- 剪辑工程可使用更多轨道、片段和关键帧。桌面端导出 GLB 时保留高分辨率贴图。
+- 具体可处理的规格取决于文件格式、可用内存、编解码器和所选模型。
+
 ## [v0.2.14](https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.14)
 
 ### 云端邮差
