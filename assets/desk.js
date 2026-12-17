@@ -221,12 +221,14 @@
   film.addEventListener('loadedmetadata', () => {
     if (waiting !== undefined) { film.currentTime = waiting; waiting = undefined }
   })
-  film.addEventListener('timeupdate', () => renderTime(film.currentTime))
+  // A source change can report zero before the new clip's metadata arrives.
+  // Until then, the last user seek owns the playhead.
+  film.addEventListener('timeupdate', () => renderTime(waiting ?? film.currentTime))
   if (film.requestVideoFrameCallback) {
     let tick
     function update(_, frame) {
       if (film.paused) return
-      renderTime(frame.mediaTime)
+      if (waiting === undefined && !film.seeking) renderTime(frame.mediaTime)
       tick = film.requestVideoFrameCallback(update)
     }
     film.addEventListener('playing', () => {
