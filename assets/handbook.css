@@ -1,19 +1,18 @@
-.manual .chapter-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:20px;margin-bottom:23px}
+.manual .chapter-intro{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);align-items:center;gap:6%;margin-bottom:38px}
 .manual .chapter-intro h1{margin:0;line-height:1.16;font-weight:585;font-size:clamp(35px,3.3vw,46px);text-wrap:balance}
 .manual:lang(zh) .chapter-intro h1{font-size:clamp(30px,2.95vw,41px);line-height:1.32;letter-spacing:-.02em}
-.chapter-intro img {width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;object-fit:cover}
-.manual-lookup{position:relative;margin:0 0 29px;z-index:2}
-.manual-lookup label{display:flex;align-items:center;background:var(--g-block);border-radius:8px;border:1px solid var(--g-border);gap:12px;color:var(--g-faint);padding:0 14px}
-.manual-lookup label:focus-within{border-color:var(--g-accent)}
-.manual-lookup input{flex:1;min-width:0;outline:none;border:0;background:transparent;line-height:1.3;height:46px;padding:0;font-size:15px;color:var(--g-main)}
-.manual-lookup input::placeholder{color:var(--g-faint);opacity:1}
-.manual-lookup kbd{color:var(--g-text);border:1px solid var(--g-border);background:var(--g-bg);font:13px/1.4 var(--body);padding:3px 9px;border-radius:4px}
-.lookup-results{position:absolute;inset:calc(100% + 6px) 0 auto;max-height:min(45vh,390px);overflow-y:auto;overscroll-behavior:contain;border-radius:9px;padding:10px;background:var(--g-block);color:var(--g-faint);border:1px solid var(--g-border);box-shadow:0 15px 45px #0002;font-size:14px}
-.manual main .lookup-results a{display:flex;text-decoration:none;align-items:baseline;justify-content:space-between;gap:12px;padding:12px;color:var(--g-main);border-radius:6px;font-size:15px}
-.lookup-results small{color:var(--g-faint);flex:none}
-.manual main .lookup-results a:is(:hover,:focus-visible){background:var(--g-focus);outline:none}
+.chapter-intro img {width:95%;height:auto;aspect-ratio:16/9;border:6px solid #fffefa;box-sizing:border-box;border-radius:4px;object-fit:cover;transform:rotate(3deg);box-shadow:0 10px 16px -8px #221d262b,0 0 0 1px #1211130b}
+.manual-lookup{position:relative;margin:0 0 32px;z-index:2}
+.manual-lookup label{display:flex;align-items:center;background:var(--panel);border-radius:12px;border:1px solid var(--line);gap:12px;color:var(--muted);padding:0 14px}
+.manual-lookup label:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--highlight)}
+.manual-lookup input{flex:1;min-width:0;outline:none;border:0;background:transparent;line-height:1.3;height:50px;padding:0;font-size:15px;color:var(--ink)}
+.manual-lookup input::placeholder{color:var(--muted);opacity:1}
+.manual-lookup kbd{color:var(--text);border:1px solid var(--line);background:var(--paper);font:13px/1.4 var(--body);padding:3px 9px;border-radius:4px}
+.lookup-results{position:absolute;inset:calc(100% + 6px) 0 auto;max-height:min(45vh,390px);overflow-y:auto;overscroll-behavior:contain;border-radius:9px;padding:10px;background:var(--panel);color:var(--muted);border:1px solid var(--line);box-shadow:0 15px 45px #0002;font-size:14px}
+.manual main .lookup-results a{display:flex;text-decoration:none;align-items:baseline;justify-content:space-between;gap:12px;padding:12px;color:var(--ink);border-radius:6px;font-size:15px}
+.lookup-results small{color:var(--muted);flex:none}
+.manual main .lookup-results a:is(:hover,:focus-visible){background:var(--hover);outline:none}
 .manual main .see-example{display:inline-flex;align-items:center;margin:0 0 13px;line-height:1.5;text-decoration:none;font-size:15px;min-height:32px}
-.manual .guide-layout{padding-top:44px}
 @media(max-width:880px){
  .manual .guide-layout{padding-top:23px}
  .manual .chapter-intro h1,.manual:lang(zh) .chapter-intro h1{font-size:30px}
@@ -28,5 +27,5 @@
 @media(max-width:485px){
  .manual .chapter-intro {margin-bottom:16px}
  .manual .chapter-intro h1,.manual:lang(zh) .chapter-intro h1 {font-size:clamp(23px,6.5vw,29px)}
- .manual .chapter-intro img{aspect-ratio:1.4}
+ .manual .chapter-intro img{aspect-ratio:1.5;border-width:4px}
 }

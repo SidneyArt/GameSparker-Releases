@@ -9,9 +9,34 @@
     button.setAttribute('aria-pressed', String(active === button)))
   const time = seconds => '00:' + String(Math.floor(seconds)).padStart(2, '0')
 
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  function play(node, frames, duration, delay = 0) {
+    if (reduced.matches || !node.animate) return
+    return node.animate(frames, { duration, delay, easing: 'cubic-bezier(.22,.68,.32,1)', fill: 'backwards' })
+  }
+
+  // Bring the artwork into place without hiding content before the first scroll.
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    const incoming = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        incoming.unobserve(entry.target)
+        entry.target.classList.add('entering')
+        entry.target.addEventListener('animationend', () => entry.target.classList.remove('entering'), {once:true})
+      }
+    }, {rootMargin:'0px 0px -4% 0px'})
+    all('.post-visual, .print-bench, .screening, .lighting, .sample-row').forEach(el => incoming.observe(el))
+  }
+
   // Visitors see a layer-by-layer example, with no inference or uploads.
   const toggles = all('[data-visibility]')
   const reset = $('[data-restore]')
+  const separate = $('[data-lift]')
+  function syncLayers(open) {
+    separate.setAttribute('aria-pressed', String(open))
+    $('.proof-strip').classList.toggle('lifted', open)
+    reset.disabled = !open && toggles.every(b => b.getAttribute('aria-pressed') === 'true')
+  }
   function plane(button, visible) {
     button.setAttribute('aria-pressed', String(visible))
     const key = button.dataset.visibility
@@ -19,12 +44,16 @@
     for (const id of planes) {
       all('[data-plane="' + id + '"]').forEach(img => { img.hidden = !visible })
     }
-    reset.disabled = toggles.every(b => b.getAttribute('aria-pressed') === 'true')
+    syncLayers(separate.getAttribute('aria-pressed') === 'true')
   }
   toggles.forEach(button => button.addEventListener('click', () => {
     plane(button,button.getAttribute('aria-pressed') !== 'true')
   }))
-  reset.addEventListener('click', () => toggles.forEach(b => plane(b,true)))
+  separate.onclick = () => syncLayers(separate.getAttribute('aria-pressed') !== 'true')
+  reset.onclick = () => {
+    toggles.forEach(b => plane(b, true))
+    syncLayers(false)
+  }
 
   // Search the small, local selection by title or supplied keywords.
   const input = $('[data-find]')
@@ -32,15 +61,36 @@
   const presets = all('[data-query]')
   const previous = $('[data-back]')
   const more = $('[data-forward]')
-  let offset = 0
+  const hues = all('[data-hue]')
+  let offset = 0, hue
+  hues.forEach(button => {
+    button.onclick = () => {
+      hue = hue === button ? null : button
+      press(hues, hue)
+      find(0)
+    }
+  })
+  $('[data-clear]').onclick = () => {
+    hue = null
+    press(hues, hue)
+    input.value = ''
+    find(0)
+    input.focus({preventScroll:true})
+  }
   function find(page) {
     const query = input.value.trim().toLowerCase()
     const terms = query.split(/\s+/)
-    const results = items.filter(a => terms.every(term => a.dataset.match.toLowerCase().includes(term)))
+    const results = items.filter(a => (!hue || a.dataset.colors.includes(hue.dataset.hue)) &&
+      terms.every(term => a.dataset.match.toLowerCase().includes(term)))
     const pages = Math.max(1, Math.ceil(results.length / 6))
     offset = (page + pages) % pages
     const shown = results.slice(offset * 6, offset * 6 + 6)
-    items.forEach(a => { a.hidden = !shown.includes(a) })
+    items.forEach(a => {
+      const index = shown.indexOf(a)
+      const entering = a.hidden && index !== -1
+      a.hidden = index < 0
+      if (entering) play(a, [{opacity:.35, transform:'translateY(10px)'}, {opacity:1, transform:'none'}], 245, index * 24)
+    })
     $('.hit-count').textContent = String(results.length)
     $('.no-hits').hidden = Boolean(results.length)
     press(presets, presets.find(btn => btn.dataset.query.toLowerCase() === query))
@@ -60,6 +110,15 @@
 
   const rooms = all('[data-room]')
   const scene = $('.room-image')
+  const lighting = $('.lighting')
+  all('[data-pin]').forEach(pin => {
+    const id = pin.dataset.pin
+    const target = $(id === 'tea' ? '[data-room="tea"]' : '[data-object="' + id + '"]')
+    pin.onclick = () => {
+      if (id === 'tea') target.focus({ preventScroll:true })
+      target.click()
+    }
+  })
   let change = 0
   rooms.forEach(button => {
     button.onclick = () => {
@@ -69,7 +128,16 @@
       shot.onload = () => {
         if (order !== change) return
         const art = $('img', scene)
+        const old = art.cloneNode(false)
         art.src = scene.href = shot.src
+        lighting.dataset.angle = button.dataset.room
+        if (!reduced.matches && old.src !== shot.src && old.animate) {
+          old.setAttribute('aria-hidden','true')
+          old.className = 'crossfade'
+          scene.append(old)
+          const motion = play(old, [{opacity:1},{opacity:0}], 380)
+          motion.oncancel = motion.onfinish = () => old.remove()
+        }
         art.alt = scene.dataset.title = t('Seaside studio · ', '海边工作室 · ') + button.textContent
         press(rooms, button)
         scene.removeAttribute('aria-busy')
@@ -81,14 +149,38 @@
 
   const pages = all('.leaf')
   const book = $('#book')
+  const passage = $('#tab-post-book-hint')
+  passage.setAttribute('aria-live','polite')
   let page = 0
   function openSpread(by = 0) {
+    const last = pages[page]
     page = (page + by + pages.length) % pages.length
     const pad = n => String(n).padStart(2, '0')
     pages.forEach((entry, index) => { entry.hidden = index !== page })
-    $('.position').textContent = pad(page + 1) + ' / 06'
+    passage.textContent = pages[page].dataset.story
+    $('.position').textContent = pad(page + 1) + ' / ' + pad(pages.length)
+    if (!by || reduced.matches || !book.animate) return
+    book.querySelector('.turning')?.remove()
+    const leaf = last.cloneNode(true)
+    leaf.hidden = false
+    leaf.className = 'leaf turning'
+    leaf.inert = true
+    leaf.removeAttribute('href')
+    leaf.removeAttribute('data-preview')
+    leaf.setAttribute('aria-hidden','true')
+    leaf.style.transformOrigin = by > 0 ? 'left center' : 'right center'
+    book.append(leaf)
+    const swing = by > 0 ? 1 : -1
+    const turn = play(leaf, [
+      { transform:'perspective(1400px) rotateY(0)', filter:'brightness(1)' },
+      { transform:'perspective(1400px) rotateY('+swing*50+'deg)', filter:'brightness(.94)', offset:.62 },
+      { transform:'perspective(1400px) rotateY('+swing*95+'deg)', filter:'brightness(.7)' }
+    ], 430)
+    turn.onfinish = turn.oncancel = () => leaf.remove()
+    play(pages[page], [{filter:'brightness(.8)'},{filter:'brightness(1)'}], 475)
   }
   openSpread()
+  book.addEventListener('readpage', event => openSpread(pages.indexOf(event.target) - page))
   all('[data-page]').forEach(b => { b.onclick = () => openSpread(Number(b.dataset.page)) })
   $('.narrative').addEventListener('keydown', e => {
     if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return
@@ -115,7 +207,19 @@
   const note = $('.direction p')
   const copy = $('[data-copy]')
   let timer
-  function layout(button) {
+  const watch = $('[data-watch]')
+  function showPlayer() {
+    watch.hidden = true
+    film.controls = true
+  }
+  watch.onclick = () => {
+    showPlayer()
+    film.focus({preventScroll:true})
+    film.play().catch(() => { film.controls = true })
+  }
+  film.addEventListener('play', showPlayer)
+  film.addEventListener('error', showPlayer)
+  function layout(button, playing = false) {
     const cut = cuts[button.dataset.cut]
     const clips = cut.frames.map(([start,duration,key], index) => {
       const shot = new Image()
@@ -138,16 +242,27 @@
     resetCopy()
     note.textContent = button.dataset.prompt
     film.setAttribute('aria-label', button.getAttribute('aria-label'))
-    if (!film.currentTime) film.poster = button.dataset.cut === 'sunset' ? '/media/tide-radio-cover.webp' : '/media/works/film-' + button.dataset.cut + '.webp'
+    if (!playing) {
+      film.poster = button.dataset.cut === 'sunset' ? cover : '/media/works/film-' + button.dataset.cut + '.webp'
+      $('b', watch).textContent = button.getAttribute('aria-label')
+      watch.setAttribute('aria-label',t('Play ', '播放') + button.getAttribute('aria-label'))
+    }
+    watch.hidden = film.controls = playing
     renderTime(0)
   }
+  const timeHead = $('.time-head')
   function renderTime(sec) {
+    const stamp = time(sec)
+    if (scrubber.getAttribute('aria-valuetext') !== stamp) {
+      timeHead.textContent = stamp
+      scrubber.setAttribute('aria-valuetext', stamp)
+    }
     scrubber.value = sec
     timeline.style.setProperty('--cursor', Math.min(100, sec / 24 * 100)+'%')
-    scrubber.setAttribute('aria-valuetext', time(sec))
   }
-  let activeCut, waiting
+  let waiting
   scrubber.addEventListener('input', () => {
+    showPlayer()
     waiting = Number(scrubber.value)
     if (film.readyState) { film.currentTime = waiting; waiting = undefined }
     else if (film.preload === 'none') { film.preload = 'auto'; film.load() }
@@ -157,12 +272,22 @@
     if (waiting !== undefined) { film.currentTime = waiting; waiting = undefined }
   })
   film.addEventListener('timeupdate', () => renderTime(film.currentTime))
-  all('[data-cut]').forEach(btn => btn.addEventListener('click', () => {
-    if (btn.dataset.cut === activeCut) return
+  if (film.requestVideoFrameCallback) {
+    let tick
+    function update(_, frame) {
+      if (film.paused) return
+      renderTime(frame.mediaTime)
+      tick = film.requestVideoFrameCallback(update)
+    }
+    film.addEventListener('playing', () => {
+      if (tick !== undefined) film.cancelVideoFrameCallback(tick)
+      tick = film.requestVideoFrameCallback(update)
+    })
+  }
+  film.addEventListener('cutchange', ({detail}) => {
     waiting = undefined
-    activeCut = btn.dataset.cut
-    layout(btn)
-  }))
+    layout(detail.button, detail.playing)
+  })
   function resetCopy() {
     clearTimeout(timer)
     $('span',copy).textContent = t('Copy','复制')
@@ -184,7 +309,7 @@
     clearTimeout(timer)
     timer = setTimeout(resetCopy, 2200)
   }
-  activeCut = 'sunset'
+  const cover = film.poster
   layout($('.takes [data-cut]'))
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) film.pause()
@@ -192,9 +317,9 @@
   document.addEventListener('play', e => {
     if (e.target.tagName === 'VIDEO') all('video').forEach(v => { if (v !== e.target) v.pause() })
   }, true)
-  $('#viewer').addEventListener('beforetoggle', e => {
-    if (e.newState === 'open') film.pause()
-  })
+  document.addEventListener('beforetoggle', e => {
+    if (e.target instanceof HTMLDialogElement && e.newState === 'open') film.pause()
+  }, true)
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(list => list.forEach(e => {
       if (!e.isIntersecting) e.target.pause()

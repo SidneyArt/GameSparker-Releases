@@ -29,7 +29,8 @@
       }
       for (const option of choices) option.setAttribute('aria-pressed', String(option === button))
       $('.cut-description').textContent = button.dataset.description
-      if (playing) film.play().catch(() => {})
+      film.dispatchEvent(new CustomEvent('cutchange', { detail:{button, playing} }))
+      if (playing) film.play().catch(() => { film.controls = true })
     })
   }
 
@@ -82,7 +83,7 @@
   document.addEventListener('focusin', e => {
     if (!header.contains(e.target)) toggleNav(false)
   })
-  window.matchMedia('(max-width:790px)').addEventListener('change', () => toggleNav(false))
+  window.matchMedia('(max-width:890px)').addEventListener('change', () => toggleNav(false))
 
   const theme = $('.theme-control')
   if (theme) {
@@ -93,28 +94,44 @@
         image.src = src
         image.closest('a').href = src
       })
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#fafaf8' : '#17181a')
       theme.setAttribute('aria-pressed', String(light))
-      theme.title = light ? t('Read in dark mode', '切换到深色阅读') : t('Read in light mode', '切换到浅色阅读')
+      theme.title = light ? t('Switch to dark mode', '切换到深色模式') : t('Switch to light mode', '切换到浅色模式')
     }
     let pref
     try { pref = localStorage.getItem('gs-guide-theme') } catch {}
-    chooseTheme(pref ? pref === 'light' : matchMedia('(prefers-color-scheme:light)').matches)
+    chooseTheme(pref ? pref === 'light' : !document.body.classList.contains('manual') || matchMedia('(prefers-color-scheme:light)').matches)
     theme.addEventListener('click', () => {
       const light = !document.body.classList.contains('reading-light')
       chooseTheme(light)
       try { localStorage.setItem('gs-guide-theme', light ? 'light' : 'dark') } catch {}
     })
-    const headings = all('article h2')
-    const links = all('.section-links a')
-    const updateMarker = () => {
-      const offset = header.getBoundingClientRect().bottom + 64
-      const selected = headings.filter(h => h.getBoundingClientRect().top <= offset).pop()
-      links.forEach((a, i) => {
-        if (headings[i] === selected) a.setAttribute('aria-current', 'location')
-        else a.removeAttribute('aria-current')
+    const manual = document.body.classList.contains('manual')
+    const links = all(manual ? '.section-links a' : '.navlinks a[href*="#"]')
+    const anchors = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+    const progress = $('.read-progress')
+    let pending = false
+    function updateMarker() {
+      pending = false
+      header.classList.toggle('scrolled', scrollY > 4)
+      const edge = header.offsetHeight + 80
+      let current = -1
+      anchors.forEach((anchor,i) => {
+        if(anchor && anchor.getBoundingClientRect().top <= edge) current = i
       })
+      if (!manual && $('#tools').getBoundingClientRect().top <= edge) current = -1
+      links.forEach((link,i) => {
+        if(i===current) link.setAttribute('aria-current','location')
+        else link.removeAttribute('aria-current')
+      })
+      if (progress) progress.style.scale = Math.min(1, scrollY / Math.max(1,document.documentElement.scrollHeight-innerHeight))+' 1'
     }
-    window.addEventListener('scroll', updateMarker, {passive:true})
+    function request() {
+      if(!pending) requestAnimationFrame(updateMarker)
+      pending = true
+    }
+    window.addEventListener('scroll',request,{passive:true})
+    window.addEventListener('resize',request)
     updateMarker()
   }
 
@@ -124,12 +141,36 @@
     const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)))
     const enlarge = $('[data-enlarge]', group)
     const vertical = matchMedia('(min-width:901px)')
+    const inside = $('.inside',group)
+    const close = $('.shut',group)
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    let choice
+    function dismiss() {
+      inside.hidden = true
+      tabs.forEach(tab => tab.removeAttribute('aria-selected'))
+      tabs[choice ?? 0].focus({preventScroll:true})
+      group.scrollIntoView({block:'nearest'})
+      history.replaceState(null,'','#features')
+      updateLanguage()
+    }
+    close?.addEventListener('click', dismiss)
+    inside?.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+      tabs[(choice + Number(button.dataset.step) + tabs.length) % tabs.length].click()
+    }))
+    if(inside) group.addEventListener('keydown',e => {
+      if(e.key==='Escape' && !inside.hidden) { e.preventDefault(); dismiss() }
+    })
     const orientation = () => list.setAttribute('aria-orientation',vertical.matches && !group.hasAttribute("data-inline") ? 'vertical' : 'horizontal')
     list.setAttribute('role','tablist')
     orientation()
     vertical.addEventListener('change',orientation)
     const current = () => panels.find(panel => !panel.hidden)
-    const activate = index => {
+    const activate = (index, navigate = false) => {
+      choice = index
+      if (inside) {
+        $('.tour-head strong', inside).textContent = $('.study-label', tabs[index]).textContent.trim()
+        inside.hidden=false
+      }
       tabs.forEach((tab,i) => {
         const selected = index === i
         tab.setAttribute('aria-selected',String(selected))
@@ -141,6 +182,15 @@
         if (selected && frame && !frame.hasAttribute("src")) frame.src = frame.dataset.src
       })
       if (enlarge) enlarge.href = $('[data-preview]',panels[index]).href
+      const shown=panels[index]
+      if (!motion.matches && navigate) shown.animate([{opacity:.25,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:230,easing:'ease-out'})
+      if (inside && navigate) {
+        const box = inside.getBoundingClientRect()
+        const headerY = header.offsetHeight
+        const remaining = innerHeight - headerY
+        const top = Math.max(headerY+16, headerY+(remaining-box.height)/2)
+        if (box.bottom > innerHeight || box.top < headerY) window.scrollTo({top:scrollY+box.top-top,behavior:motion.matches?'instant':'smooth'})
+      }
     }
     tabs.forEach((tab,i) => {
       tab.setAttribute('role','tab')
@@ -156,7 +206,7 @@
       tab.addEventListener('click',e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         e.preventDefault()
-        activate(i)
+        activate(i,true)
         history.replaceState(null,'',tab.hash)
         updateLanguage()
       })
@@ -177,7 +227,11 @@
       e.preventDefault()
       $('[data-preview]',current()).click()
     })
-    activate(Number(group.dataset.default || 0))
+    if(!inside) activate(Number(group.dataset.default || 0))
+    else {
+      tabs.forEach((tab,i)=>{ tab.tabIndex = i ? -1 : 0 })
+      panels.forEach(panel=>{ panel.hidden=true })
+    }
     return {group,panels,activate}
   })
   function updateLanguage(){
@@ -186,7 +240,7 @@
       all('[data-lang]').forEach(a => { a.hash = project?.hash || '' })
       return
     }
-    const section = ['#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#tools','#editions','#loft'].includes(location.hash) ||
+    const section = ['#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#picture','#tools','#editions','#loft'].includes(location.hash) ||
        previewGroups.some(g=>g.panels.some(p=>'#'+p.id===location.hash)) ? location.hash : ''
     all('[data-lang]').forEach(a=>a.hash=section)
   }
@@ -200,7 +254,8 @@
       const fold=group.closest("details")
       if (fold) fold.open=true
       activate(index)
-      group.scrollIntoView({block:'start',behavior:'instant'})
+      const target = $('.inside',group) || group
+      target.scrollIntoView({block:'start',behavior:'instant'})
     })
     updateLanguage()
   }
@@ -224,136 +279,184 @@
       extra.hidden = !extra.hidden
       expand.setAttribute('aria-expanded',String(!extra.hidden))
       expand.firstChild.nodeValue=extra.hidden?t('All templates','查看全部模板'):t('Show fewer','收起模板')
-      if(!extra.hidden && extra.getBoundingClientRect().top>innerHeight*.78){
-        extra.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+      const first = extra.querySelector('.sample')
+      if (!extra.hidden && first.getBoundingClientRect().top > innerHeight * .78) {
+        first.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
       }
     })
   }
 
   const viewer = $('#viewer')
-  if(viewer && typeof viewer.showModal === 'function'){
-    const image = $('.viewer-stage img',viewer)
+  if (viewer && typeof viewer.showModal==='function') {
+    const stage = $('.viewer-stage',viewer)
+    const image = $('img',stage)
+    const nav = $('.viewer-nav',viewer)
     const detail = $('.viewer-detail',viewer)
     const zoom = $('[data-zoom]',viewer)
-    const stage = image.parentElement
-    const prompt = t('View at actual size','原图尺寸'), fit = t('Fit image','适应窗口')
-    const zoomAt = (x=.5,y=.5) => {
-      if(zoom.hidden) return
-      const full = image.classList.toggle('full')
-      zoom.setAttribute('aria-pressed',String(full))
-      zoom.title = full?fit:prompt
-      zoom.setAttribute('aria-label',zoom.title)
-      stage.scrollLeft = full?image.clientWidth*x - stage.clientWidth/2:0
-      stage.scrollTop = full?image.clientHeight*y - stage.clientHeight/2:0
-    }
-    const measure = () => {
-      if(!image.naturalWidth || image.classList.contains('full'))return
-      zoom.hidden = image.clientWidth >= image.naturalWidth
-      image.classList.toggle('can-zoom',!zoom.hidden)
-    }
-    image.addEventListener('load',measure)
-    window.addEventListener('resize',()=>{ if(viewer.open)measure() })
-    zoom.addEventListener('click',()=>zoomAt())
-    image.addEventListener('click',e=>{
-      const r=image.getBoundingClientRect()
-      zoomAt((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
-    })
-    $('[data-close]',viewer).addEventListener('click',()=>viewer.close())
-    viewer.addEventListener('click',e=>{
-      if(e.target===viewer||e.target===stage)viewer.close()
-    })
-    viewer.addEventListener('keydown',e=>{
-      if(e.altKey||e.metaKey||e.ctrlKey)return
-      if(e.key==='+'||e.key==='='||e.key==='-'){
-        e.preventDefault()
-        if((e.key==='-')===image.classList.contains('full')) zoomAt()
-      }else if(image.classList.contains('full') && /^Arrow/.test(e.key)){
-        e.preventDefault()
-        const offset = ({ArrowDown:[0,90],ArrowUp:[0,-90],ArrowLeft:[-90,0],ArrowRight:[90,0]})[e.key]
-        stage.scrollBy(...offset)
-      }
-    })
-    viewer.addEventListener('close',()=>{
-      const movie = $('video', stage)
-      if (movie) {
+    const fit = t('Fit image','适应窗口')
+    const actual = t('Actual size','原图尺寸')
+    let opener, collection = [], index = 0, revision = 0
+
+    function clear() {
+      revision++
+      const movie = $('video',stage)
+      if(movie) {
         movie.pause()
         movie.removeAttribute('src')
         movie.load()
         movie.remove()
       }
-      image.previewKey=null
       image.hidden=false
       image.className=''
       image.removeAttribute('src')
       zoom.hidden=true
-      zoom.title=prompt
-      zoom.setAttribute('aria-label',prompt)
+      zoom.title=actual
+      zoom.setAttribute('aria-label',actual)
       zoom.setAttribute('aria-pressed','false')
+      $('span',zoom).textContent='1:1'
+      stage.classList.remove('open-grid')
       detail.replaceChildren()
-      stage.classList.remove("open-grid")
-      viewer.style.removeProperty('width')
-    })
-    all('a[data-preview]').forEach(a=>a.addEventListener('click',async e=>{
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-      e.preventDefault()
-      const data=a.dataset
-      $('#viewer-title').textContent=data.title
-      image.alt=data.alt||$('img',a)?.alt||data.title
-      zoom.hidden=true
-      zoom.title=prompt
-      viewer.classList.toggle('example-popup',Boolean(data.detail))
-      if(data.detail){
-        detail.textContent=data.detail
-        const next=document.createElement('a')
-        next.className='more'
-        next.textContent=t('Open the guide →','查看操作步骤 →')
-        next.href=data.url
-        detail.append(next)
+      viewer.scrollTop=stage.scrollLeft=stage.scrollTop=0
+    }
+    function zoomAt() {
+      if(zoom.hidden) return
+      const full=image.classList.toggle('full')
+      zoom.setAttribute('aria-pressed',String(full))
+      zoom.title=full?fit:actual
+      zoom.setAttribute('aria-label',zoom.title)
+      $('span',zoom).textContent=full?t('Fit','适应'):'1:1'
+      stage.scrollLeft=full?(image.clientWidth-stage.clientWidth)/2:0
+      stage.scrollTop=full?(image.clientHeight-stage.clientHeight)/2:0
+    }
+    function measure() {
+      if(!image.naturalWidth || image.classList.contains('full'))return
+      zoom.hidden = image.clientWidth >= image.naturalWidth
+    }
+    function link(label,url,extra='') {
+      const a = document.createElement('a')
+      a.href=url
+      a.textContent=label
+      a.className=('more '+extra).trim()
+      detail.append(a)
+      return a
+    }
+    async function show(a) {
+      clear()
+      index=collection.indexOf(a)
+      const token=revision
+      const d=a.dataset
+      $('#viewer-title').textContent=d.title
+      image.alt=d.alt||$('img',a)?.alt||d.title
+      viewer.classList.toggle('example-popup',Boolean(d.detail))
+      if (d.story) {
+        const text=document.createElement('p')
+        text.textContent=d.story
+        detail.append(text)
       }
-      if (data.play) {
-        const play=document.createElement('a')
-        play.className='more play-now'
-        play.href=data.play
+      if(d.detail){
+        const p=document.createElement('p')
+        p.textContent=d.detail
+        detail.append(p)
+        link(t('View guide →','查看操作步骤 →'),d.url)
+      }
+      if(d.play){
+        const play=link(t(d.play.includes('/sky-post/')?'Play in browser ↗':'Play in Chinese ↗','打开试玩 ↗'),d.play,'play-now')
         play.target='_blank'
         play.rel='noopener'
-        play.textContent=t(data.play.includes('/sky-post/')?'Play in browser ↗':'Play in Chinese ↗','打开试玩 ↗')
-        detail.append(play)
       }
-      if ('sample' in data) {
-        const save=document.createElement('a')
-        save.className='more save-sample'
-        save.textContent=t('Save a copy ↓','保存副本 ↓')
-        save.href=a.href
-        save.download=data.title+'.webp'
-        detail.append(save)
+      if('sample' in d) link(t('Save a copy ↓','保存副本 ↓'),a.href,'save-sample').download=d.title+'.webp'
+      if(d.proof){
+        const psd=$('a[download]',a.parentElement)
+        link(t('Download layered PSD ↓','下载分层 PSD ↓'),psd.href,'save-sample').download=psd.download
       }
-      viewer.showModal()
-      if ('film' in data) {
+      if(!viewer.open)viewer.showModal()
+      if('film' in d){
         image.hidden=true
-        const movie = document.createElement('video')
-        movie.controls = movie.playsInline = true
-        movie.preload = 'none'
-        movie.poster = $('img',a)?.src || $('.room-image img')?.src || ''
-        movie.src = a.href
-        movie.setAttribute('aria-label',data.title)
+        const movie=document.createElement('video')
+        movie.controls=movie.playsInline=true
+        movie.preload='none'
+        movie.poster=$('img',a)?.src || $('.room-image img')?.src || ''
+        movie.src=a.href
+        movie.setAttribute('aria-label',d.title)
         stage.append(movie)
-      } else if (data.proof && $('img[hidden]',a)) {
-        // Rebuild the enlarged proof with exactly the planes the visitor chose.
-        const planes = [...a.querySelectorAll('img:not([hidden])')]
-        const large = document.createElement('canvas')
-        large.width=720
-        large.height=960
-        const pen=large.getContext('2d')
-        const key=Symbol()
-        image.previewKey=key
+      }else if(d.proof && $('img[hidden]',a)){
+        const planes=[...a.querySelectorAll('img:not([hidden])')]
+        const sheet=document.createElement('canvas')
+        sheet.width=720
+        sheet.height=960
+        const pen=sheet.getContext('2d')
         stage.classList.add('open-grid')
         await Promise.all(planes.map(layer=>layer.decode().catch(()=>{})))
-        if (!viewer.open || image.previewKey!==key) return
-        for(const layer of planes) if(layer.naturalWidth) pen.drawImage(layer,0,0,720,960)
-        image.src=large.toDataURL('image/png')
-      } else image.src=a.href
-      viewer.scrollTop=stage.scrollLeft=stage.scrollTop=0
+        if(!viewer.open||token!==revision)return
+        for(const layer of planes) if(layer.naturalWidth)pen.drawImage(layer,0,0,720,960)
+        image.src=sheet.toDataURL('image/png')
+      }else image.src=a.href
+    }
+    function step(by) {
+      if(collection.length>1)show(collection[(index+by+collection.length)%collection.length])
+    }
+    all('a[data-preview]').forEach(a=>a.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+      e.preventDefault()
+      opener=a
+      const group=a.closest('.hits,.proof-strip,.samples,.source-pair,.artboards,.scene-pair,#book')
+      collection=group?[...group.querySelectorAll('a[data-preview]')].filter(item=>item.dataset.story || item.getClientRects().length):[]
+      nav.hidden=collection.length<2
+      show(a)
     }))
+    image.addEventListener('load',measure)
+    new ResizeObserver(measure).observe(image)
+    zoom.addEventListener('click',zoomAt)
+    $('[data-prev]',nav).addEventListener('click',()=>step(-1))
+    $('[data-next]',nav).addEventListener('click',()=>step(1))
+    $('[data-close]',viewer).addEventListener('click',()=>viewer.close())
+    viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
+    viewer.addEventListener('close',()=>{
+      const page=collection[index]
+      if (page?.dataset.story && page !== opener) {
+        page.dispatchEvent(new Event('readpage', {bubbles:true}))
+        opener=page
+      }
+      clear()
+      collection=[]
+      opener?.focus({preventScroll:true})
+    })
+    viewer.addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='VIDEO')return
+      const full=image.classList.contains('full')
+      if(!full&&['ArrowLeft','ArrowRight'].includes(e.key)&&!nav.hidden) {
+        e.preventDefault()
+        step(e.key==='ArrowRight'?1:-1)
+      }else if(['+','=','-'].includes(e.key)){
+        e.preventDefault()
+        if((e.key==='-')===full)zoomAt()
+      }else if(full&&/^Arrow/.test(e.key)){
+        e.preventDefault()
+        const offset=({ArrowDown:[0,90],ArrowUp:[0,-90],ArrowLeft:[-90,0],ArrowRight:[90,0]})[e.key]
+        stage.scrollBy(...offset)
+      }
+    })
+    let swipe, touch
+    image.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary || e.button!==0 || e.pointerType==='touch'||!image.classList.contains('full'))return
+      swipe={x:e.clientX,y:e.clientY,left:stage.scrollLeft,top:stage.scrollTop}
+      image.setPointerCapture(e.pointerId)
+      image.classList.add('panning')
+    })
+    image.addEventListener('pointermove',e=>{
+      if(!swipe||!image.hasPointerCapture(e.pointerId))return
+      stage.scrollTo(swipe.left+swipe.x-e.clientX,swipe.top+swipe.y-e.clientY)
+    })
+    image.addEventListener('lostpointercapture',()=>{swipe=null;image.classList.remove('panning')})
+    image.addEventListener('touchstart',e=>{
+      touch=!image.classList.contains('full') && e.touches.length===1 ? e.touches[0]:null
+    },{passive:true})
+    image.addEventListener('touchend',e=>{
+      if(!touch)return
+      const finger=e.changedTouches[0], dx=finger.clientX-touch.clientX, dy=finger.clientY-touch.clientY
+      if(Math.abs(dx)>Math.max(45,1.65*Math.abs(dy)))step(dx<0?1:-1)
+      touch=null
+    },{passive:true})
   }
 
   all('img[src$=".gif"]').forEach(img => {
