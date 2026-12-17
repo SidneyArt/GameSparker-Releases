@@ -366,7 +366,7 @@
       }
       if('sample' in d) link(t('Save a copy ↓','保存副本 ↓'),a.href,'save-sample').download=d.title+'.webp'
       if(d.proof){
-        const psd=$('a[download]',a.parentElement)
+        const psd=$('[data-psd="'+d.proof+'"]')
         link(t('Download layered PSD ↓','下载分层 PSD ↓'),psd.href,'save-sample').download=psd.download
       }
       if(!viewer.open)viewer.showModal()
@@ -375,20 +375,21 @@
         const movie=document.createElement('video')
         movie.controls=movie.playsInline=true
         movie.preload='none'
-        movie.poster=$('img',a)?.src || $('.room-image img')?.src || ''
+        movie.poster=d.poster || $('img',a)?.src || $('.room-image img')?.src || ''
         movie.src=a.href
         movie.setAttribute('aria-label',d.title)
         stage.append(movie)
-      }else if(d.proof && $('img[hidden]',a)){
+        if (d.poster) movie.play().catch(() => {})
+      }else if(d.proof && (d.atmosphere !== '0' || $('img[hidden]',a))){
         const planes=[...a.querySelectorAll('img:not([hidden])')]
         const sheet=document.createElement('canvas')
-        sheet.width=720
-        sheet.height=960
+        sheet.width=Number(d.width)
+        sheet.height=Number(d.height)
         const pen=sheet.getContext('2d')
         stage.classList.add('open-grid')
         await Promise.all(planes.map(layer=>layer.decode().catch(()=>{})))
         if(!viewer.open||token!==revision)return
-        for(const layer of planes) if(layer.naturalWidth)pen.drawImage(layer,0,0,720,960)
+        for(const layer of planes) if(layer.naturalWidth)pen.drawImage(layer,0,0,sheet.width,sheet.height)
         image.src=sheet.toDataURL('image/png')
       }else image.src=a.href
     }
@@ -399,7 +400,7 @@
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
       e.preventDefault()
       opener=a
-      const group=a.closest('.hits,.proof-strip,.samples,.source-pair,.artboards,.scene-pair,#book')
+      const group=a.closest('.hits,.samples,.source-pair,.artboards,.scene-pair,#book')
       collection=group?[...group.querySelectorAll('a[data-preview]')].filter(item=>item.dataset.story || item.getClientRects().length):[]
       nav.hidden=collection.length<2
       show(a)
