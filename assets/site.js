@@ -119,7 +119,7 @@
       anchors.forEach((anchor,i) => {
         if(anchor && anchor.getBoundingClientRect().top <= edge) current = i
       })
-      if (!manual && $('#tools').getBoundingClientRect().top <= edge && $('#templates').getBoundingClientRect().top > edge) current = -1
+
       links.forEach((link,i) => {
         if(i===current) link.setAttribute('aria-current','location')
         else link.removeAttribute('aria-current')
@@ -150,7 +150,7 @@
       tabs.forEach(tab => tab.removeAttribute('aria-selected'))
       tabs[choice ?? 0].focus({preventScroll:true})
       group.scrollIntoView({block:'nearest'})
-      history.replaceState(null,'','#features')
+      history.replaceState(null,'','#tools')
       updateLanguage()
     }
     close?.addEventListener('click', dismiss)
@@ -240,13 +240,13 @@
       all('[data-lang]').forEach(a => { a.hash = project?.hash || '' })
       return
     }
-    const section = ['#demo-farm','#demo-match','#explore','#features','#campaign','#workspace','#case','#templates','#faq','#editing','#stories','#picture','#tools','#editions','#loft'].includes(location.hash) ||
+    const section = ['#demo-farm','#demo-match','#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#picture','#tools','#editions','#loft'].includes(location.hash) ||
        previewGroups.some(g=>g.panels.some(p=>'#'+p.id===location.hash)) ? location.hash : ''
     all('[data-lang]').forEach(a=>a.hash=section)
   }
   function followHash(){
     if (!previewGroups.length) return updateLanguage()
-    const old = {'#feature-image':'#feature-assets','#feature-bot':'#feature-studio','#feature-model':'#feature-assets','#feature-panels':'#feature-assets'}
+    const old = {'#feature-image':'#feature-assets','#feature-bot':'#feature-studio','#feature-model':'#feature-mesh','#feature-panels':'#feature-assets'}
     const hash = old[location.hash] || location.hash
     previewGroups.forEach(({group,panels,activate})=>{
       const index = panels.findIndex(p=>'#'+p.id===hash)
@@ -299,6 +299,7 @@
 
     function clear() {
       revision++
+      stage.querySelector('.template-frame')?.remove()
       const movie = $('video',stage)
       if(movie) {
         movie.pause()
@@ -357,23 +358,24 @@
         const p=document.createElement('p')
         p.textContent=d.detail
         detail.append(p)
-        link(t('View guide →','查看操作步骤 →'),d.url)
       }
       if(d.play){
-        const play=link(t(d.play.includes('/sky-post/')?'Play in browser ↗':'Play in Chinese ↗','打开试玩 ↗'),d.play,'play-now')
-        play.target='_blank'
-        play.rel='noopener'
-      }
-      if (d.sourceProject) {
-        const project = $('[data-project="'+d.sourceProject+'"]')
-        const jump = link(t('Try ','试试') + project.getAttribute('aria-label') + ' →','#workspace','play-now')
-        jump.onclick = event => {
-          event.preventDefault()
-          viewer.close()
-          project.click()
-          project.focus({preventScroll:true})
-          $('#workspace').scrollIntoView({block:'start'})
+        const play = document.createElement('button')
+        play.type='button'
+        play.className='play-now'
+        play.textContent=t('Play here','在这里试玩')
+        play.onclick=()=>{
+          const demo=document.createElement('iframe')
+          demo.className='template-frame'
+          demo.title=d.title
+          demo.src=d.play
+          demo.allow='fullscreen'
+          zoom.hidden=image.hidden=true
+          stage.append(demo)
+          detail.replaceChildren()
+          demo.focus()
         }
+        detail.append(play)
       }
       if('sample' in d) link(t('Save a copy ↓','保存副本 ↓'),a.href,'save-sample').download=d.title+'.webp'
       if(d.proof){
@@ -411,7 +413,7 @@
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
       e.preventDefault()
       opener=a
-      const group=a.closest('.cabinet-grid,.hits,.samples,.source-pair,.artboards,.scene-pair,#book')
+      const group=a.closest('.cabinet-grid,.graph,.samples,.source-pair,.artboards,.scene-pair,#book')
       collection=group?[...group.querySelectorAll('a[data-preview]')].filter(item=>item.dataset.story || item.getClientRects().length):[]
       nav.hidden=collection.length<2
       show(a)

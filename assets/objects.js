@@ -8,6 +8,7 @@
   const loading = dialog.querySelector('[role=status]')
   const reset = dialog.querySelector('.return')
   const download = dialog.querySelector('[download]')
+  const defaultCaption = picture.alt
   const modes = [...dialog.querySelectorAll('[data-seen]')]
   const zh = document.documentElement.lang === 'zh-CN'
   const t = (cn, en) => zh ? cn : en
@@ -174,6 +175,8 @@
     release()
     source = button
     fallback = ''
+    picture.alt = button.dataset.illustration || defaultCaption
+    modes[1].textContent = button.dataset.illustration ? t('效果图','Render') : t('三视图','Three views')
     request = new AbortController()
     const {signal} = request
     dialog.querySelector('strong').textContent = button.querySelector('span').textContent
@@ -201,7 +204,7 @@
       canvas.style.visibility = ''
     } catch {
       if (signal.aborted) return
-      fallback = t('暂时无法显示 3D，已切换到三视图','3D unavailable. Showing three views.')
+      fallback = t('暂时无法显示 3D，已切换到图片','3D unavailable. Showing an image.')
       modes[0].disabled = true
       mode(true)
     }

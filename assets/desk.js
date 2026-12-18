@@ -28,59 +28,6 @@
     all('.post-visual, .print-bench, .screening, .lighting, .sample-row').forEach(el => incoming.observe(el))
   }
 
-  // Search the small, local selection by title or supplied keywords.
-  const input = $('[data-find]')
-  const items = all('[data-match]')
-  const presets = all('[data-query]')
-  const previous = $('[data-back]')
-  const more = $('[data-forward]')
-  const hues = all('[data-hue]')
-  let offset = 0, hue
-  hues.forEach(button => {
-    button.onclick = () => {
-      hue = hue === button ? null : button
-      press(hues, hue)
-      find(0)
-    }
-  })
-  $('[data-clear]').onclick = () => {
-    hue = null
-    press(hues, hue)
-    input.value = ''
-    find(0)
-    input.focus({preventScroll:true})
-  }
-  function find(page) {
-    const query = input.value.trim().toLowerCase()
-    const terms = query.split(/\s+/)
-    const results = items.filter(a => (!hue || a.dataset.colors.includes(hue.dataset.hue)) &&
-      terms.every(term => a.dataset.match.toLowerCase().includes(term)))
-    const pages = Math.max(1, Math.ceil(results.length / 6))
-    offset = (page + pages) % pages
-    const shown = results.slice(offset * 6, offset * 6 + 6)
-    items.forEach(a => {
-      const index = shown.indexOf(a)
-      const entering = a.hidden && index !== -1
-      a.hidden = index < 0
-      if (entering) play(a, [{opacity:.35, transform:'translateY(10px)'}, {opacity:1, transform:'none'}], 245, index * 24)
-    })
-    $('.hit-count').textContent = String(results.length)
-    $('.no-hits').hidden = Boolean(results.length)
-    press(presets, presets.find(btn => btn.dataset.query.toLowerCase() === query))
-    $('[data-tally]').textContent = results.length ? (offset + 1) + ' / ' + pages : ''
-    more.disabled = previous.disabled = pages < 2
-  }
-  input.addEventListener('input', () => find(0))
-  previous.onclick = () => find(offset - 1)
-  more.onclick = () => find(offset + 1)
-  presets.forEach(btn => {
-    btn.onclick = () => {
-      input.value = input.value.trim().toLowerCase() === btn.dataset.query.toLowerCase() ? '' : btn.dataset.query
-      find(0)
-    }
-  })
-  find(0)
-
   const rooms = all('[data-room]')
   const scene = $('.room-image')
   const lighting = $('.lighting')

@@ -321,9 +321,6 @@
     if (!on) desk.scrollIntoView({block:'nearest'})
   }
   expand.onclick = toggleSize
-  find('.open-board').onclick = () => {
-    if (desk.classList.contains('expanded')) toggleSize()
-  }
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
     if (!picker.hidden) {
@@ -372,14 +369,14 @@
     if (project==='tide-radio') return [t('读取时间线','Read timeline'),filename,'.tracks', key==='replace'?t('选中第 6 至 10 秒，保留音轨。','Selecting 00:06–00:10. I’ll keep the audio.'):t('查看项目里的其他剪辑版本。','Finding alternate cuts in the project.')]
     if (key==='sky') return [t('定位背景层','Find background'),find('[data-sky][aria-pressed=true]').getAttribute('aria-label'),'.skies',t('我只换背景，保留刚才的构图。','I’ll keep your layout and change just the sky.')]
     if (key==='pose') return [t('定位角色层','Find character'),t('海鹦阿岚','Puffin'),'.sprite.soar',t('我来调整海鹦的姿势和位置。','Adjusting the puffin’s pose and position.')]
-    return [read,filename,key==='game'?'.print-area':'.playable',key==='game'?t('取出角色和背景，用在新游戏里。','Reusing the character and background for the game.'):t('查看收信规则。','Checking the game rules.')]
+    return [read,filename,'.sprite.soar',t('只调整海鹦所在图层的大小。','Resizing only the puffin layer.')]
   }
   function commandPreview(command) {
     cancelRead()
     if (desk.hasAttribute('aria-busy')) return
     const panel=command.closest('[data-thread]')
     if (panel.hidden) return
-    const key=command.dataset.example || command.dataset.request || (command.hasAttribute('data-extra')?'extra':'breeze')
+    const key=command.dataset.example || command.dataset.request
     const before={size:artboard(),layout:composition(),light:lighting(),cut:names['tide-radio']}
     const apply=()=>command.dispatchEvent(new CustomEvent('demo-apply',{detail:before}))
     if (reduced.matches) return apply()
@@ -402,15 +399,15 @@
     beginStream(panel)
     const time=performance.now()
     function tick(now) {
-      sayLine(statement,(now-time)/740)
-      if (speaking && now-time<740) speaking.frame=requestAnimationFrame(tick)
+      sayLine(statement,(now-time)/255)
+      if (speaking && now-time<255) speaking.frame=requestAnimationFrame(tick)
     }
     speaking.frame=requestAnimationFrame(tick)
     const timeout=setTimeout(()=>{
       cancelRead()
       if (panel.hidden || !command.isConnected || desk.hasAttribute('aria-busy')) return
       apply()
-    },1050)
+    },340)
     reading={timeout,panel,question,previous,trace,old,point,command}
   }
   for (const b of all('.followups button:not([data-undo])')) {
@@ -485,7 +482,6 @@
   const art = find('[data-pane="sky-post"]')
   const thread = find('[data-thread="sky-post"]')
   const cabinet = find('[data-cabinet="sky-post"]')
-  const relay = document.querySelector('.relay')
   const stream = document.createElement('span')
   stream.className = 'agent-stream'
   stream.setAttribute('aria-hidden','true')
@@ -564,7 +560,7 @@
     const title = find('strong',trace)
     const summary = title.textContent
     const rows = [...find('ol',trace).children]
-    const duration = Math.min(2300,Math.max(1400,reply.length*t(56,26)))
+    const duration = Math.min(680, Math.max(360, reply.length*t(15,7)))
     const start = performance.now()
     let current = -1
     function showStep(index) {
@@ -587,16 +583,6 @@
     }
     tick(start)
   }
-  desk.addEventListener('campaign-open',({detail:{fixed,name,layout}})=>{
-    if (project!=='yuzu-campaign') return
-    const panel=find('[data-thread="yuzu-campaign"]')
-    find('.brief',panel).textContent=t('打开组图里的'+name+'。','Open the '+name.toLowerCase()+' from this set.')
-    find('.reply p',panel).textContent=fixed
-      ? t('这张已锁定。可以查看图层，试排不会改到定稿。','This one is locked. Inspect the layers or try a layout without changing the approved art.')
-      : t('可以单独换构图。选好后点“采用此构图”，另外三张会保留。','Pick a composition and choose “Use layout” to change just this size.')
-    turn(panel,[[t('打开分层稿','Open PSD'),name],[t('当前构图','Layout'),layout]])
-  })
-
   desk.addEventListener('postcard-edit',({detail}) => {
     cancelRead()
     if (speaking?.reply.closest('[data-thread]') === thread) stopStream()
@@ -605,14 +591,12 @@
     const steps = {
       sky:[[t('打开源稿','Open file'),names['sky-post']],[t('背景层','Background'),detail.fromSky,detail.sky]],
       pose:[[t('定位角色','Find layer'),detail.actor],[t('动作','Pose'),detail.fromPose,detail.pose]],
-      game:[[t('复用素材','Reuse assets'),detail.actor+' + '+detail.sky],[t('生成游戏','Build game'),detail.file]],
-      extra:[[t('读取规则','Read rules'),detail.file],[t('收信目标','Letters'),detail.count===5?'3':'5',String(detail.count)]],
-      breeze:[[t('读取规则','Read rules'),detail.file],[t('信封位置','Motion'),detail.wind?t('固定','Fixed'):t('随风','Drift'),detail.wind?t('随风','Drift'):t('固定','Fixed')]]
+      scale:[[t('定位角色层','Find character'),detail.actor],[t('图层宽度','Layer width'),detail.fromSize,detail.size]]
     }
     turn(thread, steps[task] || [])
   })
   function setPlayer() {
-    const available = project === 'sky-post' && find('.playable').hidden
+    const available = project === 'sky-post'
     play.hidden = !available
     take.hidden = !playing
     const active = playing && !paused
@@ -641,9 +625,7 @@
     stopStream()
     clearStage()
     log(thread,complete ? lines : [])
-    if (complete) {
-      desk.dispatchEvent(new Event('assembly'))
-    } else {
+    if (!complete) {
       find('.brief',thread).textContent=resumeText.prompt
       find('.reply p',thread).textContent=resumeText.answer
     }
@@ -666,9 +648,7 @@
   }
   // Capture before a button reads its current state. A real edit or project
   // switch must never be followed by a delayed step from the example.
-  for (const node of [desk,relay]) {
-    for (const type of ['pointerdown','keydown','click']) node.addEventListener(type,interrupt,true)
-  }
+  for (const type of ['pointerdown','keydown','click']) desk.addEventListener(type,interrupt,true)
   desk.addEventListener('focusin',e=>{
     if (playing && !e.target.closest('.demo-controls,.work-trace')) interrupt(e)
   })
@@ -725,18 +705,18 @@
     }
     if (speech) sayLine(speech.message,(elapsed-speech.start)/speech.duration)
     const seconds = Math.floor(elapsed/1000)
-    if (elapsed<10050 && timer.dataset.seconds !== String(seconds)) {
+    if (elapsed<4380 && timer.dataset.seconds !== String(seconds)) {
       timer.dataset.seconds = seconds
       timer.textContent = seconds + t(' 秒','s')
     }
     if (desk.dataset.stage === 'place') {
-      const u = Math.min(1,(elapsed-6150)/1250)
+      const u = Math.min(1,(elapsed-2480)/680)
       position((1-u)**3)
     }
     frame = requestAnimationFrame(run)
   }
   function start() {
-    if (project!=='sky-post' || !find('.playable').hidden || desk.hasAttribute('aria-busy')) return
+    if (project!=='sky-post' || desk.hasAttribute('aria-busy')) return
     showPicker(false)
     const prompt = find('.brief',thread)
     const answer = find('.reply p',thread)
@@ -770,7 +750,9 @@
       trace.hidden=false
       tool(trace,name,output).setAttribute('data-working','')
     }
-    function say(start,message,duration) { speech={start,message,duration} }
+    function say(start,message) {
+      speech={start,message,duration: Math.min(540, Math.max(300,message.length*t(17,8)))}
+    }
     const mark = index => {
       selected[index].setAttribute('data-chosen','')
       input[index].removeAttribute('data-pending')
@@ -783,36 +765,36 @@
     stage('library')
     speech=null
     script=[
-      [0, time=>say(time,t('我先在项目里找海鹦、灯塔和云朵。','I’ll look for the puffin, lighthouse and cloud.'),1650)],
+      [0, time=>say(time,t('我先在项目里找海鹦、灯塔和云朵。','I’ll look for the puffin, lighthouse and cloud.'))],
       [0, ()=>work(t('查找素材','Find assets'),find('.project-choose span').textContent)],
-      [950, ()=>{search.value=keys[0];filter()}],
-      [1430, ()=>{search.value=keys.slice(0,2).join(t('、',', '));filter()}],
-      [1900, ()=>{search.value=combined;filter()}],
-      [2240, ()=>{work(t('读取素材预览','Open assets'),t('3 份原图','3 originals'));mark(0)}],
-      [2630, ()=>mark(1)],
-      [3030, ()=>mark(2)],
-      [3400, time=>say(time,t('我把灯塔放在左下，给海鹦留出飞行的空间。','I’ll leave room above the lighthouse for the puffin.'),2000)],
-      [4010, ()=>{
+      [240, ()=>{search.value=keys[0];filter()}],
+      [480, ()=>{search.value=keys.slice(0,2).join(t('、',', '));filter()}],
+      [695, ()=>{search.value=combined;filter()}],
+      [850, ()=>{work(t('读取素材预览','Open assets'),t('3 份原图','3 originals'));mark(0)}],
+      [1010, ()=>mark(1)],
+      [1170, ()=>mark(2)],
+      [1390, time=>say(time,t('我把灯塔放在左下，给海鹦留出飞行的空间。','I’ll leave room above the lighthouse for the puffin.'))],
+      [1660, ()=>{
         search.value=''
         filter()
         stage('coast')
         view('sky-post')
         work(t('建立分层稿','Build layers'),names['sky-post'])
       }],
-      [4750, ()=>stage('cloud')],
-      [5350, ()=>{stage('bird');position(1)}],
-      [6150, ()=>{stage('place');work(t('调整图层','Position layer'),t('海鹦阿岚','Puffin'))}],
-      [7810, time=>{
+      [1940, ()=>stage('cloud')],
+      [2210, ()=>{stage('bird');position(1)}],
+      [2480, ()=>{stage('place');work(t('调整图层','Position layer'),t('海鹦阿岚','Puffin'))}],
+      [3360, time=>{
         done()
         stage('finish')
-        say(time,t('加上题字和邮戳。角色、背景和云朵都能单独改。','The title and postmark go on separate layers.'),2000)
+        say(time,t('加上题字和邮戳。角色、背景和云朵都能单独改。','The title and postmark go on separate layers.'))
       }],
-      [10050,time=>{
+      [4380,time=>{
         stage('ready')
         log(thread,lines)
-        say(time,final,2050)
+        say(time,final)
       }],
-      [12400,()=>{answer.textContent=final;release(true)}]
+      [5220,()=>{answer.textContent=final;release(true)}]
     ]
     schedule()
   }
