@@ -42,20 +42,41 @@
     centre: ['scene', 'water', 'person', 'type', 'product', 'fruit']
   }
   const url = (file, hash) => '/media/editions/' + file + '?v=' + hash
-  function arrange(proof, choice) {
+  // Keep the previous proof intact until all six planes of the new one
+  // can be displayed together, even when the visitor changes their mind.
+  let loading = null
+  async function arrange(proof, choice) {
+    if (loading?.proof === proof && loading.choice === choice) return
+    loading = null
     const name = choice.dataset.composition
     if ((proof.dataset.layout || 'base') === name) return
     const format = proof.dataset.proof
     const prefix = name === 'base' ? '' : name + '-'
     const key = prefix + format
     const entry = catalog[key]
+    const job = loading = { proof, choice }
     const planes = stack[name].map((layer, index) => {
-      const img = proof.querySelector('[data-plane="' + layer + '"]')
+      const img = new Image(Number(proof.dataset.width), Number(proof.dataset.height))
+      img.dataset.plane = layer
+      img.alt = ''
       const suffix = name === 'base' && layer === 'scene' ? '-0' : ''
       img.src = url(key + '-' + layer + suffix + '.webp', entry[layer])
       img.style.setProperty('--z', index - 2.5)
       return img
     })
+    try {
+      await Promise.all(planes.map(img => img.decode()))
+    } catch {
+      if (loading !== job) return
+      loading = null
+      select(choices, choices.find(b => b.dataset.composition === (proof.dataset.layout || 'base')))
+      sync()
+      syncReturn()
+      find('[data-resolution]').textContent = t('加载失败，请重新选取构图', 'Could not load. Select a layout to retry.')
+      return
+    }
+    if (loading !== job) return
+    loading = null
     proof.replaceChildren(...planes)
     proof.dataset.layout = name
     proof.href = url(key + '.webp', entry.webp)
@@ -65,6 +86,8 @@
     file.href = url(key + '.psd', entry.psd)
     file.download = 'Yuzu-Sparkling-' + prefix + proof.dataset.width + 'x' + proof.dataset.height + '.psd'
     file.querySelector('span').textContent = entry.mb + ' MB'
+    sync()
+    syncReturn()
   }
   let active = boards[0]
   const prefersStill = matchMedia('(prefers-reduced-motion: reduce)')
@@ -115,7 +138,6 @@
     sync()
   })
   find('[data-fullproof]').addEventListener('click', () => active.querySelector('[data-proof]').click())
-  sync()
 
   // The campaign and the editor address the same 16 source documents.
   // Each placement keeps its own layout and approval, including on undo.
@@ -133,6 +155,7 @@
   const returnTools = find('.return-set')
   const accept = find('[data-apply-proof]')
   const changes = []
+  sync()
   const assetKey = (format,layout) => (layout==='base'?'':layout+'-') + format
   const proofFor = id => outputs.find(item=>item.dataset.output===id)
   const locked = item => pressed(item.querySelector('[data-protect]'))
@@ -151,7 +174,7 @@
     const item = proofFor(active.dataset.artboard)
     const layout = choices.find(pressed).dataset.composition
     const same = layout===item.dataset.layout
-    accept.disabled = locked(item) || same
+    accept.disabled = !!loading || locked(item) || same
     accept.textContent = locked(item) ? t('此图已锁定','Locked')
       : same ? t('已在组图中','In set') : t('采用此构图','Use layout')
     accept.title = t('只采用构图。图层开关用于预览。','Applies the composition. Layer visibility is preview only.')
