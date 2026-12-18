@@ -23,6 +23,7 @@
     choose(clips, item)
     if (selected === item) return
     selected = item
+    library.dispatchEvent(new CustomEvent('select-shot',{detail:item}))
     video.pause()
     video.controls = false
     video.removeAttribute('src')
@@ -34,7 +35,10 @@
   }
   function watch() {
     if (!selected) return
-    if (!video.hasAttribute('src')) video.src = selected.dataset.src
+    if (video.getAttribute('src')!==selected.dataset.src) {
+      video.src = selected.dataset.src
+      video.muted = true
+    }
     video.controls = true
     if (document.activeElement===play) video.focus({preventScroll:true})
     play.hidden = true

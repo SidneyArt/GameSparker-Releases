@@ -801,5 +801,14 @@
 
   choose(project)
   openLink()
-  if (!reduced.matches && (!location.hash || location.hash === "#workspace")) start()
+  let invited = (!location.hash || location.hash === '#workspace') && !reduced.matches
+  for (const event of ['pointerdown','keydown','focusin']) {
+    desk.addEventListener(event,()=>{invited=false},{capture:true,once:true})
+  }
+  const invitation = new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) return
+    invitation.disconnect()
+    if (invited && !reduced.matches && project==='sky-post' && !playing) start()
+  },{threshold:.22})
+  invitation.observe(desk)
 })()

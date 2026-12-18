@@ -240,7 +240,7 @@
       all('[data-lang]').forEach(a => { a.hash = project?.hash || '' })
       return
     }
-    const section = ['#demo-farm','#demo-match','#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#picture','#tools','#editions','#loft'].includes(location.hash) ||
+    const section = ['#demo-farm','#demo-match','#library','#previews','#layers','#models','#versions','#explore','#features','#workspace','#case','#templates','#faq','#editing','#stories','#picture','#tools','#editions','#loft'].includes(location.hash) ||
        previewGroups.some(g=>g.panels.some(p=>'#'+p.id===location.hash)) ? location.hash : ''
     all('[data-lang]').forEach(a=>a.hash=section)
   }
