@@ -27,13 +27,13 @@
 <link rel="stylesheet" href="/assets/site.css?v=d146bbbe52">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SparkCrate","description":"Organize your creative assets in SparkCrate. Work with an AI agent on your own files, from layered art and playable games to precise video edits and 3D props.","applicationCategory":"DesignApplication","operatingSystem":"Windows x64","inLanguage":"en","url":"https://sparkcrate.app/","screenshot":"https://sparkcrate.app/media/tour/gallery-en.webp","image":"https://sparkcrate.app/assets/mark.svg?v=a0ebf466b6b5","downloadUrl":"https://github.com/SidneyArt/SparkCrate-Releases/releases/latest"}</script>
 <script src="/assets/site.js?v=b5aab24178" defer></script>
-<link rel="stylesheet" href="/assets/desk.css?v=2a8a0fcd41">
-<script defer src="/assets/desk.js?v=a24c891c65"></script>
+<link rel="stylesheet" href="/assets/desk.css?v=6bb3d24213">
+<script defer src="/assets/desk.js?v=fb6d0caebe"></script>
 <script defer src="/assets/book.js?v=9c0b4c0dd4"></script>
 <script defer src="/assets/editions.js?v=11adeab250"></script>
-<script defer src="/assets/postcard.js?v=68fd372959"></script>
+<script defer src="/assets/postcard.js?v=063cd2803f"></script>
 <script defer src="/assets/objects.js?v=2de6d8304b"></script>
-<script defer src="/assets/bench.js?v=adc690de0e"></script>
+<script defer src="/assets/bench.js?v=dc92961771"></script>
 </head>
 <body class="homepage">
 <script>try{const v=localStorage.getItem('gs-guide-theme');document.body.classList.toggle('reading-light',v?v==='light':true)}catch{document.body.classList.add('reading-light')}</script>
@@ -91,6 +91,7 @@
       <button type="button" data-files aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z M3 17l5-6 4 4 4-7 5 9 M8 7h.01"/></svg>Assets</button>
       <button type="button" data-current class="filename" aria-pressed="true" data-kind="sky"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v5h5 M8 12h8 M8 16h6"/></svg><b>Windbell.psd</b></button>
       <button type="button" data-extra-doc aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9.5 4 6.5 3.4 3 4v15c3.5-.6 6.5 0 9 2 2.5-2 5.5-2.6 9-2V4c-3.5-.6-6.5 0-9 2Zm0 0v15"/></svg><span>Storybook</span></button>
+      <a href="#features" class="open-board" title="View these layers on the board" aria-label="View these layers on the board"><svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="8" height="7" rx="1.5"/><rect x="14" y="14" width="8" height="7" rx="1.5"/><path d="M6 10v4a3.5 3.5 0 0 0 3.5 3.5H14M14 6h5v4"/></svg><span>Board</span></a>
       <a data-preview data-client="pixel-farm" class="client-shot" href="/media/tour/desktop-pixel-farm-en.webp?v=61c41aa004" data-title="Pixel Farm · Desktop screenshot" title="View desktop screenshot" aria-label="View desktop screenshot" hidden><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg><span>Desktop view</span></a>
       <a data-preview data-client="sky-post" class="client-shot" href="/media/tour/desktop-sky-post-en.webp?v=b45977fc20" data-title="Sky Post · Desktop screenshot" title="View desktop screenshot" aria-label="View desktop screenshot"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg><span>Desktop view</span></a>
       <a data-preview data-client="yuzu-campaign" class="client-shot" href="/media/tour/desktop-yuzu-campaign-en.webp?v=0469f27adf" data-title="Yuzu Sparkling · Desktop screenshot" title="View desktop screenshot" aria-label="View desktop screenshot" hidden><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg><span>Desktop view</span></a>
@@ -580,6 +581,7 @@
 <div data-pane="pixel-farm" class="sandbox" hidden>
       <iframe title="Pixel Farm" sandbox="allow-scripts"></iframe>
       <div class="game-note"><span role="status">Opening game…</span>
+      <div class="weather-compare" hidden role="group" aria-label="Compare scene lighting"><button type="button" data-weather-view="before" aria-pressed="false"></button><button type="button" data-weather-view="after" aria-pressed="true"></button></div>
       <a href="/play/pixel-farm/?lang=en" target="_blank" rel="noopener">Play in new tab <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div>
 <div data-pane="cartoon-match" class="sandbox" hidden>
       <iframe title="Candy Match-3" sandbox="allow-scripts"></iframe>
@@ -587,70 +589,97 @@
       <a href="/play/cartoon-match/?lang=en" target="_blank" rel="noopener">Play in new tab <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div></div>
     </div>
   </div>
-  <div class="credits">
-        <span>On desktop, work with</span>
+  <div class="credits" role="group" aria-label="Supported agents, models and creative tools">
     <div class="marquee"><div class="scroll-row"><div><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div><div aria-hidden="true"><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div></div></div>
   </div>
 </section>
 <section class="relay wrap" id="features" aria-labelledby="relay-title">
   <div class="relay-heading">
     <div class="trail"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3V5z"/></svg>Sky Post<i>/</i><span>Options.canvas</span></div>
-    <h2 id="relay-title">Pick a direction on the board.</h2>
-    <p>Keep your composition and pick a new sky. Use it in the film and the game without exporting and uploading it again.</p>
+    <h2 id="relay-title">One brief. Three compositions.</h2>
+    <p>Pick a pose and let the agent lay out three options. Slide to compare, then connect your favorite to the layered file.</p>
   </div>
   <div class="choice-board" data-active-sky="day">
-    <div class="origin-stack">
-      <div class="stock" aria-hidden="true">
-        <img data-link-layer="sky" src="/media/studio/day.webp?v=20f27c7400" alt="">
-        <img data-link-layer="bird" src="/media/studio/soar.webp?v=28f36b03e7" alt="">
-      </div>
-      <div class="brief-card">
-        <b><img width="16" height="16" src="/assets/mark.svg?v=a0ebf466b6" alt="">SparkCrate Agent</b>
-        <p>Change the sky. Keep the puffin and cloud in place.</p>
-      </div>
+    <div class="flow-toolbar">
+      <strong><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 14h7v7h-7zM6 10v4a4 4 0 0 0 4 4h4"/></svg>Creative board</strong>
+      <span>Drag cards to arrange. Choose an image or connect its dot.</span>
+      <button type="button" data-board-undo disabled title="Undo last change"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 1 1 0 12h-3"/></svg>Undo</button>
+      <button type="button" data-tidy title="Tidy up the board"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Tidy</button>
     </div>
-    <svg class="wires" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 150C55 150 45 50 100 50" data-line="day"/>
-  <path d="M0 150C55 150 45 150 100 150" data-line="sun"/>
-  <path d="M0 150C55 150 45 250 100 250" data-line="night"/>
-</svg>
-    <div class="sky-options" role="group" aria-label="Choose a background">
-      <button type="button" data-palette="day" aria-pressed="true">
-        <canvas aria-hidden="true" width="416" height="234"></canvas>
-        <span>Daylight<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg></span>
-      </button>
-      <button type="button" data-palette="sun" aria-pressed="false">
-        <canvas aria-hidden="true" width="416" height="234"></canvas>
-        <span>Sunset<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg></span>
-      </button>
-      <button type="button" data-palette="night" aria-pressed="false">
-        <canvas aria-hidden="true" width="416" height="234"></canvas>
-        <span>Night<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg></span>
-      </button>
-    </div>
-    <svg class="wires" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 50C55 50 45 150 100 150" data-line="day"/>
-  <path d="M0 150C55 150 45 150 100 150" data-line="sun"/>
-  <path d="M0 250C55 250 45 150 100 150" data-line="night"/>
-</svg>
-    <figure class="paper-result">
-      <div class="file-caption"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Windbell.psd</span><small>7 layers</small></div>
-      <a href="#workspace" data-return-art aria-label="Edit this version in the workspace">
+    <div class="flow-stage">
+      <svg data-wires aria-hidden="true"></svg>
+      <div class="flow-card casting" data-node="actor" style="--x:3.8;--y:7">
+        <div class="file-caption"><span class="card-grip" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h.2M15 5h.2M9 12h.2M15 12h.2M9 19h.2M15 19h.2"/></svg></span>Puffin<small data-pose-name>Soar</small></div>
+        <img data-cast src="/media/studio/soar.webp?v=28f36b03e7" loading="lazy" alt="Current character" draggable="false">
+        <div role="group" aria-label="Choose a pose"><button type="button" data-board-actor="0" aria-pressed="true" aria-label="Soar" title="Soar"><img loading="lazy" draggable="false" src="/media/studio/soar.webp?v=28f36b03e7" alt=""></button>
+              <button type="button" data-board-actor="1" aria-pressed="false" aria-label="Glide" title="Glide"><img loading="lazy" draggable="false" src="/media/studio/glide.webp?v=7969088f31" alt=""></button>
+              <button type="button" data-board-actor="2" aria-pressed="false" aria-label="Dive" title="Dive"><img loading="lazy" draggable="false" src="/media/studio/dive.webp?v=26c8bffd98" alt=""></button></div>
+        <span class="port port-down"></span>
+      </div>
+      <div class="flow-card direction-card" data-node="request" style="--x:3.8;--y:57">
+        <span class="port port-up"></span>
+        <div class="file-caption"><span class="card-grip" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h.2M15 5h.2M9 12h.2M15 12h.2M9 19h.2M15 19h.2"/></svg></span><img width="16" height="16" src="/assets/mark.svg?v=a0ebf466b6" alt=""> Agent <small>Preset</small></div>
+        <label><span>Project note</span><textarea rows="2" maxlength="150" spellcheck="false" aria-label="Project note saved on the board">Keep the lighthouse and waves in the postcard series.</textarea></label>
+        <button type="button" data-layout-test aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 3 2.4 6.6L18 12l-6.6 2.4L9 21l-2.4-6.6L0 12l6.6-2.4ZM19 2v6m-3-3h6"/></svg><span>Try three layouts</span></button>
+        <span class="port port-out"></span>
+      </div>
+      <div class="sky-options" role="group" aria-label="Choose a composition">
+        <div class="flow-card option-card" data-node="proof-day" style="--x:34;--y:4">
+          <button type="button" data-palette="day" aria-pressed="true">
+            <canvas aria-hidden="true" width="512" height="288"></canvas>
+            <span data-sky-name>Daylight<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+          </button>
+          <span class="port port-in"></span>
+          <span class="port port-out" aria-hidden="true" title="Drag to the PSD to use this option"></span>
+        </div>
+        <div class="flow-card option-card" data-node="proof-sun" style="--x:34;--y:35.4">
+          <button type="button" data-palette="sun" aria-pressed="false">
+            <canvas aria-hidden="true" width="512" height="288"></canvas>
+            <span data-sky-name>Sunset<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+          </button>
+          <span class="port port-in"></span>
+          <span class="port port-out" aria-hidden="true" title="Drag to the PSD to use this option"></span>
+        </div>
+        <div class="flow-card option-card" data-node="proof-night" style="--x:34;--y:66.8">
+          <button type="button" data-palette="night" aria-pressed="false">
+            <canvas aria-hidden="true" width="512" height="288"></canvas>
+            <span data-sky-name>Night<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+          </button>
+          <span class="port port-in"></span>
+          <span class="port port-out" aria-hidden="true" title="Drag to the PSD to use this option"></span>
+        </div>
+      </div>
+          <figure class="paper-result flow-card" data-node="chosen" style="--x:60;--y:15">
+      <div class="file-caption"><span class="card-grip" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h.2M15 5h.2M9 12h.2M15 12h.2M9 19h.2M15 19h.2"/></svg></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Windbell.psd</span><small>7 layers</small></div>
+      <span class="port port-in"></span>
+      <div class="version-proof"><a href="#workspace" data-return-art aria-label="Edit this version in the workspace">
         <canvas width="1040" height="675" data-linked-proof></canvas>
       </a>
+      <div class="wipe" hidden>
+        <canvas width="1040" height="675" aria-hidden="true"></canvas><i></i>
+        <span>Previous</span><span>Current</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare the two versions">
+      </div></div>
       <figcaption>
+        <button type="button" data-compare aria-pressed="false" title="Compare with previous"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6m6 0h6M3 19h6m6 0h6M12 2v20M7 9l-4 3 4 3m10-6 4 3-4 3"/></svg>Compare</button>
         <button type="button" data-edit-proof>Edit this version<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
         <button type="button" data-get-proof><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v5h16v-5"/></svg>PSD</button>
       </figcaption>
       <span role="status" data-proof-status></span>
     </figure>
+    </div>
+    <div class="flow-foot"><span role="status" data-board-status>Choose a pose or try three layouts.</span>
+      <a href="#reel-title">Film ↘</a><a href="#mail-game-title">Game ↘</a></div>
   </div>
   <section class="project-part cutting" aria-labelledby="reel-title">
     <div class="project-text">
       <div class="trail"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3V5z"/></svg>Sky Post<i>/</i><span>Character film.scut</span></div>
       <h2 id="reel-title">Cut a film with your artwork.</h2>
-      <p>The sketch, your artwork and the 3D turntable share one timeline. Swap the first two shots and try a different soundtrack.</p>
+      <p>Cut from morning to night with the three options on your board. Keep the original art, the turntable and the score on separate tracks.</p>
+      <div class="sequence-choice">
+        <button type="button" data-sequence aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 5v14M16 5v14"/></svg><span>Cut all three into the first 6s</span></button>
       <button type="button" data-swap-cut aria-pressed="false" class="edit-order"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg><span>Open with my artwork</span></button>
+      </div>
       <div class="scores" role="group" aria-label="Choose a soundtrack">
         <button type="button" data-score-src="/media/studio/piano.mp3?v=da42a5ccca" data-peaks="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJ6tqJZ8eW9obmpmZGRfWlhMU52jmomDfnV1bGliWE5PTUhHXo6tt6qsqPLgzrm3rauonpeRmIiAcnR1dHhybF9iYF9YWldRT1RTUVBTT0pEQkZHRElIQD+en5qTg4JtZFtXU1RSSENFSEeGfXN4mZWIiKzTrqimnp6WjZOOiI18cnh1ZmtpYl9gZKbJwrmRkIt9iYJ+fXZ2bWhekp2JkYeDi4SChn53eHJvc3Fnho2cmJyNno6Hg4yGgXhzb2+vpaSgj5CGe3lwd3F2aWNfYWFbWF1RTUtQSkZDPjk4NDguOWJkVE5NRTw3NjAtKSQeGBQO" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0m11-2a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg>Music Box<span>Piano</span></button>
         <button type="button" data-score-src="/media/studio/pop.mp3?v=1b92021cda" data-peaks="c5OOubO+rJeXo5qLjo2KfXSVhWZdU1hZVVPd48WjiomSgo+YlYeDgX5zamJdeory28PKpaCFiX9vZVpdVW5zcGhlVEM63t3azqy4qpybko6RfHZ/dHmRgWBZUk9PSVB3iHx8z9G3mpSVmoiHiXdxZdnayLeovpKwnLCPgXp5b2hubtvQsZlvcldV7ODPraiurpigiYiMd4GDfXmne2tdYFFQSFLlz8+xjYKMcZCaioWEeXlqYWd2gY3i2qiYkrd9hHpxW1lOVGVkaWNgRzsw3NLTz8GzoqWTlZuSgHqIfniogHJsZV5iWlN7iYN6xMG1lYOjoZSFgnJrX6vAnZiBgn5saXtgU09JNzY0KmtgSz0pHRUP" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0a3 3 0 1 1 6 0m11-2a3 3 0 1 1-6 0a3 3 0 1 1 6 0"/></svg>Summer Dusk<span>City Pop</span></button>
@@ -660,6 +689,7 @@
       <div class="reel-screen">
         <img data-sketch src="/media/studio/sketch.webp?v=40a2ff713d" loading="lazy" alt="Puffin character study">
         <canvas width="1280" height="720" data-art-cut role="img" aria-label="Illustration shot"></canvas>
+        <canvas data-montage width="1280" height="720" aria-hidden="true"></canvas>
         <canvas data-study width="560" height="720" aria-hidden="true"></canvas>
         <video data-figure preload="none" muted playsinline src="/play/sky-post/art-084688970c66.mp4?v=084688970c" poster="/media/sky-miniature.webp?v=8c165bfdad" aria-label="Windbell Island figurine turntable"></video>
         <button type="button" data-movie-start aria-label="Play the character film"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
@@ -674,6 +704,7 @@
         <div class="frames">
           <img data-take="0" src="/media/studio/sketch.webp?v=40a2ff713d" alt="" loading="lazy">
           <canvas data-take="1" width="320" height="180" aria-hidden="true"></canvas>
+          <canvas data-take="3" width="320" height="180" aria-hidden="true"></canvas><canvas data-take="4" width="320" height="180" aria-hidden="true"></canvas><canvas data-take="5" width="320" height="180" aria-hidden="true"></canvas>
           <span data-take="2"></span>
         </div>
         <div class="score-bed"><canvas width="1104" height="52" data-wave></canvas></div>
@@ -687,7 +718,11 @@
     <div class="project-text">
       <div class="trail"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3V5z"/></svg>Sky Post<i>/</i><span>Windbell Mail.html</span></div>
       <h2 id="mail-game-title">Now let the puffin fly.</h2>
-      <p>The agent uses the character and sky from your design to build a game. Tap an envelope to collect it. Want a breeze? Ask in the same conversation.</p>
+      <p>Your character and sky are now game assets. Drag the letters to plan a route, test it and ask the agent to add a breeze.</p>
+      <div class="route-choice">
+        <button type="button" data-edit-route aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></svg><span>Edit the route</span></button>
+        <button type="button" data-reset-route hidden>Reset</button>
+      </div>
       <div class="game-actions">
         <button type="button" data-play-editor>Change the rules with AI<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
         <button type="button" data-get-game><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v5h16v-5"/></svg>HTML</button>

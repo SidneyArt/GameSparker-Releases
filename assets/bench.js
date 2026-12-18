@@ -64,15 +64,26 @@
       rain: { night:.05, warm:0, cloud:.82, rain:1, snow:0 },
       clear: { night:0, warm:0, cloud:0, rain:0, snow:0 }
     }
-    let override, resume
+    let override, resume, comparison
+    let readSky
     if (farm) {
       const original = climate
       climate = ms => ({ ...original(ms), ...override })
+      readSky = () => {
+        const {night,warm,cloud,rain,snow} = climate(clock)
+        const tag = Object.keys(weather).find(key=>weather[key] === override)
+        const name = tag || (snow>.3?'snow':rain>.3?'rain':cloud>.28?'cloud':
+          warm>.3 && timeOfDay(clock)>12?'dusk':night>.5?'night':'clear')
+        return {name, state:{night,warm,cloud,rain,snow}, plots:plots.length, planted:plots.filter(p=>p.crop).length}
+      }
     }
     function setup(event) {
       if (event.source !== parent || event.data !== 'open-demo') return
       removeEventListener('message', setup)
       const port = event.ports[0]
+      const look = () => farm ? readSky() : {level,score,target:orders[level].target}
+      const report = (action,before) => port.postMessage({action,before,after:look()})
+      for (const type of ['pointerdown','keydown']) addEventListener(type,()=>port.postMessage({action:'interact'}),true)
       port.onmessage = async ({data}) => {
         if (data === 'hide') {
           const sound = document.getElementById('sound')
@@ -83,22 +94,114 @@
           }
         } else if (data === 'show') {
           if (farm && resume) startPlay()
+        } else if (farm && (data==='before' || data==='after') && comparison) {
+          override = comparison[data]
+          report(data)
         } else if (farm && Object.hasOwn(weather, data)) {
-          override = weather[data]
+          const before=look()
+          override=weather[data]
+          comparison={before:before.state,after:override}
           startPlay()
-          port.postMessage(data)
-        } else if (!farm && ['move','order','restart'].includes(data) && !busy) {
+          report(data,before)
+        } else if (!farm && ['move','order','restart'].includes(data)) {
+          if (busy) return report('busy')
+          const before=look()
           level = data === 'order' ? 1 : 0
           reset()
           if (data === 'move') await attemptSwap(1, 1 + size)
-          port.postMessage(data)
+          report(data,before)
         }
       }
-      port.postMessage('ready')
+      report('ready')
     }
     addEventListener('message', setup)
   }
   const sessions = new Map()
+  const weatherNames = {
+    dusk:t('黄昏','Dusk'), clear:t('晴天','Clear'), rain:t('小雨','Rain'),
+    snow:t('雪天','Snow'), cloud:t('多云','Cloudy'), night:t('夜晚','Night')
+  }
+  function gameSession(id,box,session,note) {
+    const {port}=session
+    const panel=find('[data-thread="'+id+'"]')
+    const farm=id==='pixel-farm'
+    const skyName=state=>weatherNames[state.name]
+    const levelName=state=>t('第 '+(state.level+1)+' 关','Level '+(state.level+1))
+    const goal=state=>state.level===0?t(state.target+' 分',state.target+' points'):
+      state.target+t(state.level===1?' 颗爱心':' 颗星星',state.level===1?' hearts':' stars')
+    const compare=find('.weather-compare',box)
+    if (farm) {
+      for (const button of compare.children) button.onclick=()=>port.postMessage(button.dataset.weatherView)
+    }
+    function select(which) {
+      for (const button of compare.children) pressed(button,button.dataset.weatherView===which)
+    }
+    port.onmessage = ({data:{action,before,after}}) => {
+      if (action==='interact') {
+        if (!box.hidden) cancelRead()
+        return
+      }
+      if (action==='busy') {
+        note.textContent=t('消除中，请稍后再试','Wait for the board to settle and try again')
+        return
+      }
+      session.state=after
+      if (action==='ready') {
+        session.ready=true
+        note.textContent=t('点画面试玩，或试试一条指令','Play or try a prompt')
+        if (session.pending) port.postMessage(session.pending)
+        else if (reading?.panel!==panel) log(panel,[
+          [t('打开预览','Open preview'),names[id]],
+          farm?[t('读取天气','Read weather'),skyName(after)]:[levelName(after),goal(after)]
+        ])
+        if (box.hidden) port.postMessage('hide')
+        return
+      }
+      if (action==='before' || action==='after') {
+        select(action)
+        return
+      }
+      const question=find('[data-example="'+action+'"]',panel)
+      if (!question) return
+      find('.brief',panel).textContent=question.textContent.trim()
+      let steps, answer
+      if (farm) {
+        const was=skyName(before),now=skyName(after)
+        steps=[
+          [t('读取农田','Inspect plots'),t(before.plots+' 个地块',before.plots+' plots')],
+          [t('切换天气','Set weather'),was,now],
+          [t('核对作物','Check crops'),t(after.planted?'保留 '+after.planted+' 块作物':'没有种植',after.planted?after.planted+' planted':'Empty fields')]
+        ]
+        compare.hidden=was===now
+        compare.children[0].textContent=t('之前','Before')+' · '+was
+        compare.children[1].textContent=t('现在','After')+' · '+now
+        select('after')
+        note.hidden=!compare.hidden
+        const status={
+          dusk:t('已切到黄昏光线','Dusk lighting'),
+          clear:t('已恢复晴天','Clear skies'),
+          rain:t('已加上小雨','Rain on')
+        }[action]
+        note.textContent=status
+        answer=was===now?t('已经是'+now+'了，农场可以继续玩。','The weather is already set to '+now.toLowerCase()+'.'):
+          status+t('。可以在画面下方切回原来的天气。','. Use the controls below the game to compare the two looks.')
+      } else {
+        steps=[
+          [t('载入关卡','Load level'),levelName(before),levelName(after)],
+          [t('过关目标','Goal'),goal(before),goal(after)]
+        ]
+        if (action==='move') {
+          steps.push([t('蓝糖下移一格','Move blue down'),t('0 分','0 pts'),t(after.score+' 分',after.score+' pts')])
+        }
+        answer=action==='move'?t('第一排的三颗星消掉了，试试下一步。','Three stars cleared. Your turn.'):
+          action==='order'?t('新目标是收集 9 颗爱心。','Collect nine hearts to win.'):t('已重置第一关。','Level one reset.')
+        note.textContent=answer
+      }
+      find('.reply p',panel).textContent=answer
+      turn(panel,steps)
+    }
+  }
+
   async function loadGame(id) {
     const box = find('[data-pane="' + id + '"]')
     const frame = find('iframe', box)
@@ -107,30 +210,7 @@
     const port = channel.port1
     const session = { port }
     sessions.set(id, session)
-    const messages = {
-      ready:t('点画面试玩，或试试一条指令','Play or try a prompt'),
-      dusk:t('已切到黄昏光线','Dusk lighting'),
-      clear:t('已恢复晴天','Clear skies'),
-      rain:t('已加上小雨','Rain on'),
-      move:t('三颗星消除了，试试下一步','Three stars cleared. Your turn.'),
-      order:t('新目标 · 收集 9 颗爱心','New goal · 9 hearts'),
-      restart:t('已回到第一关','Level one')
-    }
-    port.onmessage = ({data}) => {
-      note.textContent = messages[data]
-      if (data !== 'ready' && messages[data]) {
-        const panel = find('[data-thread="'+id+'"]')
-        const button = find('[data-example="'+data+'"]',panel)
-        find('.brief',panel).textContent = button.textContent.trim()
-        find('.reply p',panel).textContent = messages[data]
-        turn(panel,[[t('打开游戏试玩','Open game'),names[id]],[id==='pixel-farm' ? t('切换天气','Change weather') : t('试玩关卡','Play level'),button.textContent.trim()]])
-      }
-      if (data === 'ready') {
-        if (session.pending) port.postMessage(session.pending)
-        if (box.hidden) port.postMessage('hide')
-        session.ready = true
-      }
-    }
+    gameSession(id,box,session,note)
     try {
       const response = await fetch('/play/' + id + '/')
       if (!response.ok) throw Error('Game unavailable')
@@ -152,6 +232,7 @@
         const session = sessions.get(el.dataset.pane)
         if (session?.ready) session.port.postMessage(active ? 'show' : 'hide')
         else if (active && !session) loadGame(key)
+        else if (!active && session) delete session.pending
       }
       el.hidden = !active
     }
@@ -161,6 +242,7 @@
     if (key === 'library') filter()
   }
   function choose(id, target = id) {
+    cancelRead()
     const fromPicker = picker.contains(document.activeElement)
     showPicker(false)
     if (fromPicker) choice.focus({preventScroll:true})
@@ -178,6 +260,16 @@
     for (const link of all('[data-client]')) link.hidden = link.dataset.client !== project
     for (const el of all('[data-thread],[data-cabinet]')) el.hidden = (el.dataset.thread || el.dataset.cabinet) !== project
     view(target)
+    const panel=find('[data-thread="'+id+'"]')
+    if (!panel.dataset.inspected && !['pixel-farm','cartoon-match','sky-post'].includes(id)) {
+      panel.dataset.inspected='true'
+      const details={
+        'yuzu-campaign':[t('画幅','Format'),artboard()],
+        'tide-radio':[t('剪辑时长','Duration'),'00:24'],
+        'realistic-interior':[t('单件模型','Objects'),String(all('[data-object]').length)]
+      }
+      log(panel,[[t('打开预览','Open preview'),filename.textContent],details[id]])
+    }
     setPlayer()
   }
   // Preserve public links from the handbook and the selected project on language switches.
@@ -229,6 +321,9 @@
     if (!on) desk.scrollIntoView({block:'nearest'})
   }
   expand.onclick = toggleSize
+  find('.open-board').onclick = () => {
+    if (desk.classList.contains('expanded')) toggleSize()
+  }
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || document.querySelector('dialog[open]')) return
     if (!picker.hidden) {
@@ -247,6 +342,98 @@
       view(project)
     }
   }, true)
+  // Read the visible document first. A manual change, a different project or
+  // another prompt cancels this phase before it can touch the document.
+  let reading
+  function cancelRead() {
+    if (!reading) return
+    const {timeout,panel,question,previous,trace,old,point,command}=reading
+    reading=null
+    clearTimeout(timeout)
+    point?.removeAttribute('data-inspecting')
+    command.removeAttribute('data-pending-command')
+    find('.brief',panel).textContent=question
+    stopStream()
+    trace.replaceWith(old)
+    panel.removeAttribute('data-reading')
+    find('.exchange',panel).scrollTop=previous
+  }
+  const activeName=selector=>find(selector+'[aria-pressed=true]')?.textContent.trim()
+  const artboard=()=>activeName('#editions [data-format]')
+  const composition=()=>activeName('#editions [data-composition]')
+  const lighting=()=>activeName('[data-room]')
+  function firstStep(key) {
+    const filename=names[project]
+    const read=t('读取文件','Read file')
+    if (project==='pixel-farm') return [t('读取场景','Read scene'),filename,'.sandbox:not([hidden])',t('先看农场当前的光线和作物。','Checking the light and crops on this farm.')]
+    if (project==='cartoon-match') return [t('读取棋盘','Read board'),filename,'.sandbox:not([hidden])',t('先检查当前关卡的目标。','Checking the current level and goal.')]
+    if (project==='yuzu-campaign') return [t('读取图层','Read layers'),artboard()+' · '+composition(),'.proof-surface',t('沿用人物、商品和题字，重新安排位置。','I’ll reframe the existing portrait, product and lettering.')]
+    if (project==='realistic-interior') return [t('检查场景','Inspect scene'),filename,key==='night'?'.room-image':'[data-object="'+(key==='cup'?'cup':'sofa')+'"]',key==='night'?t('我来载入工作室的雨夜画面。','I’ll preview the studio on a rainy night.'):t('从场景里找出对应的单件。','Looking up the individual object.')]
+    if (project==='tide-radio') return [t('读取时间线','Read timeline'),filename,'.tracks', key==='replace'?t('选中第 6 至 10 秒，保留音轨。','Selecting 00:06–00:10. I’ll keep the audio.'):t('查看项目里的其他剪辑版本。','Finding alternate cuts in the project.')]
+    if (key==='sky') return [t('定位背景层','Find background'),find('[data-sky][aria-pressed=true]').getAttribute('aria-label'),'.skies',t('我只换背景，保留刚才的构图。','I’ll keep your layout and change just the sky.')]
+    if (key==='pose') return [t('定位角色层','Find character'),t('海鹦阿岚','Puffin'),'.sprite.soar',t('我来调整海鹦的姿势和位置。','Adjusting the puffin’s pose and position.')]
+    return [read,filename,key==='game'?'.print-area':'.playable',key==='game'?t('取出角色和背景，用在新游戏里。','Reusing the character and background for the game.'):t('查看收信规则。','Checking the game rules.')]
+  }
+  function commandPreview(command) {
+    cancelRead()
+    if (desk.hasAttribute('aria-busy')) return
+    const panel=command.closest('[data-thread]')
+    if (panel.hidden) return
+    const key=command.dataset.example || command.dataset.request || (command.hasAttribute('data-extra')?'extra':'breeze')
+    const before={size:artboard(),layout:composition(),light:lighting(),cut:names['tide-radio']}
+    const apply=()=>command.dispatchEvent(new CustomEvent('demo-apply',{detail:before}))
+    if (reduced.matches) return apply()
+    const [name,value,selector,statement]=firstStep(key)
+    const point=find(selector)
+    const prompt=find('.brief',panel)
+    const question=prompt.textContent
+    const previous=find('.exchange',panel).scrollTop
+    const old=find('.work-trace',panel)
+    const trace=old.cloneNode(true)
+    old.replaceWith(trace)
+    panel.setAttribute('data-reading','')
+    prompt.textContent=command.textContent.trim()
+    log(panel,[[name,value]])
+    trace.setAttribute('data-acting','')
+    find('strong',trace).textContent=t('正在读取','Inspecting')
+    find('li',trace).setAttribute('data-working','')
+    point?.setAttribute('data-inspecting','')
+    command.setAttribute('data-pending-command','')
+    beginStream(panel)
+    const time=performance.now()
+    function tick(now) {
+      sayLine(statement,(now-time)/740)
+      if (speaking && now-time<740) speaking.frame=requestAnimationFrame(tick)
+    }
+    speaking.frame=requestAnimationFrame(tick)
+    const timeout=setTimeout(()=>{
+      cancelRead()
+      if (panel.hidden || !command.isConnected || desk.hasAttribute('aria-busy')) return
+      apply()
+    },1050)
+    reading={timeout,panel,question,previous,trace,old,point,command}
+  }
+  for (const b of all('.followups button:not([data-undo])')) {
+    b.addEventListener('click',()=>commandPreview(b))
+  }
+  // Record the actual editor settings after their normal handlers have run.
+  function results(key,before) {
+    if (['close','tall','banner'].includes(key)) return [
+      [t('画幅','Format'),before.size,artboard()],
+      [t('构图','Layout'),before.layout,composition()],
+      [t('分层源稿','Layered file'),names['yuzu-campaign']]]
+    if (key==='night') return [[t('读取场景','Read scene'),names['realistic-interior']],[t('场景光线','Lighting'),before.light,lighting()]]
+    if (key==='cup' || key==='plan') return [[t('定位单件','Locate object'),key==='cup'?t('咖啡杯','Cup'):t('沙发','Sofa')],
+      key==='cup'?[t('打开模型','Open model'),'GLB']:[t('视图','Views'),t('正面 · 右侧 · 俯视','Front · Right · Top')]]
+    if (key==='replace') return [
+      [t('选中画面','Select range'),'00:06 – 00:10'],
+      [t('替换镜头','Replace shot'),t('原镜头','Original'),t('窗边特写','Close-up')],
+      [t('保留音轨','Keep audio'),'00:00 – 00:24']]
+    return [[t('切换剪辑','Switch cut'),before.cut.replace(/\.scut$/,''),filename.textContent.replace(/\.scut$/,'')],
+      [t('配乐','Sound'),key==='voice'?t('钢琴与独白','Piano & voice'):t('低频电流声','Radio hum')]]
+  }
+
+
   const answer = {
     close:t('已换成方图，放大冰罐。试试关闭商品层，检查背后的人物。','A square close-up of the can. Hide the product to see the portrait behind it.'),
     tall:t('已换成竖版，人物占比更大，标题留在上方。','Portrait format, with a larger figure below the headline.'),
@@ -259,22 +446,9 @@
     voice:t('换成独白版，镜头停留更久，给旁白留出空间。','Longer shots make space for the voiceover.')
   }
   for (const button of all('[data-example]')) {
-    button.addEventListener('click', () => {
+    button.addEventListener('demo-apply', ({detail}) => {
       const key = button.dataset.example
       const thread = button.closest('[data-thread]')
-      if (answer[key]) {
-        find('.brief', thread).textContent = button.textContent.trim()
-        find('.reply p', thread).textContent = answer[key]
-        const action = {
-          close:t('调整构图','Frame product'), tall:t('调整构图','Reframe'), banner:t('调整构图','Reframe'),
-          cup:t('打开模型','Open model'), plan:t('查看三视图','View plans'), night:t('切换光线','Change lighting'),
-          replace:t('替换镜头','Replace clip'), midnight:t('切换剪辑','Switch cut'), voice:t('切换剪辑','Switch cut')
-        }
-        turn(thread,[
-          [t('读取素材预览','Open preview'),find('.project-choose span').textContent],
-          [action[key],key==='replace'?'00:06 – 00:10':button.dataset.short]
-        ])
-      }
       if (key === 'night') find('[data-room="rain"]').click()
       if (key === 'replace') {
         find('[data-cut="sunset"]').click()
@@ -292,6 +466,11 @@
         const session = sessions.get(project)
         if (session.ready) session.port.postMessage(key)
         else session.pending = key
+      }
+      if (answer[key]) {
+        find('.brief', thread).textContent = button.textContent.trim()
+        find('.reply p', thread).textContent = answer[key]
+        turn(thread,results(key,detail))
       }
     })
   }
@@ -314,12 +493,17 @@
   let elapsed = 0, frame = 0, at = 0, next = 0, lines = [], speaking
   const timer = find('small', find('.work-trace',thread))
 
-  function tool(trace, name, output) {
+  function tool(trace, name, output, nextValue) {
     const item = document.createElement('li')
     const label = document.createElement('span')
     const result = document.createElement('small')
     label.textContent = name
-    result.textContent = output
+    if (nextValue != null && output!==nextValue) {
+      const value=document.createElement('b')
+      value.textContent=nextValue
+      result.append(output+' → ',value)
+      item.setAttribute('data-change','')
+    } else result.textContent = output
     item.append(label,result)
     find('ol',trace).append(item)
     return item
@@ -330,11 +514,12 @@
     trace.hidden = false
     trace.removeAttribute('data-busy')
     const details = find('details',trace)
-    details.open = false
+    details.open = true
+    find('.exchange',panel).scrollTop=0
     find('ol',trace).replaceChildren()
-    for (const [what, file] of steps) tool(trace, what, file)
+    for (const step of steps) tool(trace,...step)
     find('strong',trace).textContent = t('工作记录 · '+steps.length+' 步','Work log · '+steps.length+' steps')
-    find('summary small',trace).textContent = t('展开','Show')
+    find('summary small',trace).textContent = t('收起','Hide')
   }
   for (const trace of all('.work-trace')) {
     const details = find('details', trace)
@@ -403,15 +588,16 @@
     tick(start)
   }
   desk.addEventListener('postcard-edit',({detail}) => {
+    cancelRead()
     if (speaking?.reply.closest('[data-thread]') === thread) stopStream()
     setPlayer()
     const task = detail.task
     const steps = {
-      sky:[[t('查找素材','Find assets'),detail.sky],[t('替换背景','Replace background'),names['sky-post']]],
-      pose:[[t('读取素材预览','Open asset'),detail.actor],[t('调整图层','Transform layer'),names['sky-post']]],
-      game:[[t('读取素材预览','Open assets'),detail.actor+' + '+detail.sky],[t('制作 HTML 游戏','Build HTML game'),detail.file]],
-      extra:[[t('修改收信目标','Edit goal'),detail.file]],
-      breeze:[[t('调整信封动画','Edit motion'),detail.file]]
+      sky:[[t('打开源稿','Open file'),names['sky-post']],[t('背景层','Background'),detail.fromSky,detail.sky]],
+      pose:[[t('定位角色','Find layer'),detail.actor],[t('动作','Pose'),detail.fromPose,detail.pose]],
+      game:[[t('复用素材','Reuse assets'),detail.actor+' + '+detail.sky],[t('生成游戏','Build game'),detail.file]],
+      extra:[[t('读取规则','Read rules'),detail.file],[t('收信目标','Letters'),detail.count===5?'3':'5',String(detail.count)]],
+      breeze:[[t('读取规则','Read rules'),detail.file],[t('信封位置','Motion'),detail.wind?t('固定','Fixed'):t('随风','Drift'),detail.wind?t('随风','Drift'):t('固定','Fixed')]]
     }
     turn(thread, steps[task] || [])
   })
@@ -454,6 +640,7 @@
     setPlayer()
   }
   function interrupt(e) {
+    if (reading && e.isTrusted) cancelRead()
     // Touch scrolling over the project and synthetic actions from the same
     // command must leave its transcript running.
     if (!playing && !e.isTrusted) return
@@ -475,7 +662,7 @@
   desk.addEventListener('focusin',e=>{
     if (playing && !e.target.closest('.demo-controls,.work-trace')) interrupt(e)
   })
-  window.addEventListener('hashchange',()=>{release(false);stopStream();setPlayer()})
+  window.addEventListener('hashchange',()=>{cancelRead();release(false);stopStream();setPlayer()})
   take.onclick = () => {
     if (arranging) {
       art.dispatchEvent(new Event('keep-puffin'))
@@ -502,6 +689,7 @@
   document.addEventListener('visibilitychange',schedule)
   reduced.addEventListener('change',()=>{
     if (reduced.matches) {
+      cancelRead()
       if (playing) { release(false);view(project) }
       stopStream()
     }

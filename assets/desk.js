@@ -135,20 +135,19 @@
   })
   for (const button of choices) {
     button.setAttribute('aria-pressed','false')
-    button.onclick=()=>{
+    button.addEventListener('demo-apply',()=>{
       const [art,format]=pairs[button.dataset.example]
       $('#editions [data-restore]').click()
       $('#editions [data-format="'+format+'"]').click()
       $('[data-composition="'+art+'"]').click()
       syncBriefs()
-    }
+    })
   }
-  $('[data-example="cup"]').onclick=()=>$('[data-object="cup"]').click()
-  $('[data-example="plan"]').onclick=()=>{
+  $('[data-example="cup"]').addEventListener('demo-apply',()=>$('[data-object="cup"]').click())
+  $('[data-example="plan"]').addEventListener('demo-apply',()=>{
     $('[data-object="sofa"]').click()
     $('#prop [data-seen="plan"]').click()
-  }
-
+  })
 
   const film = $('#film')
   const timeline = $('.tracks')

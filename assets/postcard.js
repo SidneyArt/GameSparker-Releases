@@ -162,7 +162,7 @@
   }
   // Keep the playable result independent of the rest of the site. This same
   // function and the selected artwork are embedded in the offline download.
-  function playMail(canvas, status, art, chinese, {extra, breeze}) {
+  function playMail(canvas, status, art, chinese, {extra, breeze, route:customRoute}, onPlace) {
     const ctx = canvas.getContext('2d')
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const language = (a,b) => chinese ? a : b
@@ -171,6 +171,7 @@
     let x, y, goalX, goalY, score, letters, frame, time, last, burst
     const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
     const total = extra ? 5 : 3
+    if(onPlace) breeze=false
     const scale = Math.max(1280 / art[0].naturalWidth, 720 / art[0].naturalHeight)
     const width = art[0].naturalWidth * scale
     const height = art[0].naturalHeight * scale
@@ -180,6 +181,10 @@
     canvas.dataset.goal = total
     canvas.dataset.wind = breeze ? 'on' : 'off'
     const progress = () => {
+      if (onPlace) {
+        status.textContent=language('拖动信封，或用回车选信、方向键移动。','Drag a letter or use Enter to select one and arrows to move it.')
+        return
+      }
       canvas.dataset.score = score
       status.textContent = score===total
         ? language('信都收齐了！点画面或按空格再玩。','All letters collected! Click or press Space to play again.')
@@ -191,7 +196,9 @@
       score = 0
       burst = []
       const route = extra ? [[344,191],[463,501],[685,232],[889,508],[1100,237]] : [[435,217],[715,490],[1060,220]]
-      letters = route.map(([u,v]) => ({u,v,baseX:u,baseY:v}))
+      const positions=customRoute?.length===total ? customRoute : route
+      canvas.dataset.route=JSON.stringify(positions)
+      letters = positions.map(([u,v]) => ({u,v,baseX:u,baseY:v}))
       travel(175,393)
       x = goalX
       y = goalY
@@ -223,14 +230,23 @@
       x += (goalX-x)*k
       y += (goalY-y)*k
       ctx.drawImage(art[0],(1280-width)/2,(720-height)/2,width,height)
-      const bob = still ? 0 : Math.sin(time*3.2)*9
+      if(onPlace){
+        ctx.save()
+        ctx.beginPath();ctx.moveTo(x,y)
+        for(const l of letters)ctx.lineTo(l.u,l.v)
+        ctx.setLineDash([14,14]);ctx.strokeStyle='#fffaf1';ctx.shadowColor='#18374a';ctx.shadowBlur=7;ctx.lineWidth=5;ctx.stroke()
+        const l=letters[focusLetter]
+        ctx.beginPath();ctx.arc(l.u,l.v,88,0,Math.PI*2);ctx.setLineDash([]);ctx.stroke()
+        ctx.restore()
+      }
+      const bob = still || onPlace ? 0 : Math.sin(time*3.2)*9
       for (const [i,l] of letters.entries()) {
         if (l.taken) continue
         if (breeze && !still) {
           l.u = l.baseX + Math.sin(time*1.8 + i*1.3)*57
           l.v = l.baseY + Math.cos(time*2.25 + i*1.8)*65
         }
-        if (Math.hypot(x-l.u,y-l.v)<99) {
+        if (!onPlace && Math.hypot(x-l.u,y-l.v)<99) {
           l.taken = true
           ++score
           progress()
@@ -280,8 +296,48 @@
         label(language('风铃岛来信，收到！','Mail collected!'),640,352,54)
         label(language('点击再玩','Play again'),640,409,35)
       }
-      if ((!still && score < total) || burst.length || dist > .5) request()
+      if ((!still && !onPlace && score < total) || burst.length || dist > .5) request()
     }
+    // Editing the route only sets the initial positions. The exported game
+    // reads the same coordinates without including an editing surface.
+    let drag, focusLetter=0
+    if(onPlace){
+      const point=e=>{
+        const r=canvas.getBoundingClientRect()
+        return [(e.clientX-r.left)/r.width*1280,(e.clientY-r.top)/r.height*720]
+      }
+      const set=(u,v)=>{
+        u=clamp(Math.round(u),150,1130)
+        v=clamp(Math.round(v),148,590)
+        if(Math.hypot(u-175,v-393)<182 || letters.some((l,i)=>i!==focusLetter&&Math.hypot(l.u-u,l.v-v)<165))return
+        Object.assign(letters[focusLetter],{u,v,baseX:u,baseY:v})
+        onPlace(letters.map(l=>[l.u,l.v]))
+        canvas.dataset.route=JSON.stringify(letters.map(l=>[l.u,l.v]))
+        request()
+      }
+      on(canvas,'pointerdown',e=>{
+        if(e.button!==0)return
+        const [u,v]=point(e)
+        const i=letters.findIndex(l=>Math.hypot(l.u-u,l.v-v)<88)
+        if(i<0)return
+        drag=e.pointerId
+        focusLetter=i
+        canvas.setPointerCapture(drag)
+        request()
+      })
+      on(canvas,'pointermove',e=>{if(drag===e.pointerId)set(...point(e))})
+      on(canvas,'lostpointercapture',()=>{ drag=undefined })
+      on(canvas,'keydown',e=>{
+        const l=letters[focusLetter]
+        const delta={ArrowUp:[0,-16],ArrowDown:[0,16],ArrowLeft:[-16,0],ArrowRight:[16,0]}[e.key]
+        if(delta)set(l.u+delta[0],l.v+delta[1])
+        else if(e.key==='Enter'||e.key===' ') {
+          focusLetter=(focusLetter+1)%letters.length
+          request()
+        } else return
+        e.preventDefault()
+      })
+    }else{
     on(canvas,'click',e=>{
       if (score===total) return reset()
       const rect = canvas.getBoundingClientRect()
@@ -304,6 +360,7 @@
       } else return
       request()
     })
+    }
     on(document,'visibilitychange',request)
     reset()
     return ()=>{observer.disconnect();signal.abort();cancelAnimationFrame(frame)}
@@ -345,7 +402,7 @@
       ? text('改回三封信','Back to three') : text('再加两封信','Add two letters')
     breeze.querySelector('span').textContent = rules.breeze
       ? text('让信停下来','Stop the wind') : text('让信随风飘','Add a breeze')
-    stopGame = playMail(board,part('.play-tip'),[back,bird.img],zh,rules)
+    stopGame = playMail(board,part('.play-tip'),[back,bird.img],zh,activeRules())
     syncRelay()
   }
   function newRule(button, key) {
@@ -362,13 +419,16 @@
     board.focus({preventScroll:true})
     game.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})
   }
-  extra.onclick = () => newRule(extra,'extra')
-  breeze.onclick = () => newRule(breeze,'breeze')
+  extra.addEventListener('demo-apply',()=>newRule(extra,'extra'))
+  breeze.addEventListener('demo-apply',()=>newRule(breeze,'breeze'))
   breeze.hidden = reduce.matches
-  function record() {
-    history.push({question:brief.textContent,answer:reply.textContent,
+  function snapshotEdit() {
+    return {study,question:brief.textContent,answer:reply.textContent,
       scene:skies.findIndex(b=>b.dataset.sky===area.dataset.scene),pose:nextPose,
-      layers:objects.map(({x,y,size,angle})=>({x,y,size,angle}))})
+      layers:objects.map(({x,y,size,angle})=>({x,y,size,angle}))}
+  }
+  function record(step=snapshotEdit()) {
+    history.push(step)
     if (history.length>16) history.shift()
     undo.hidden=false
   }
@@ -386,7 +446,11 @@
     reply.textContent=answer
     const selected = skies.find(btn=>btn.dataset.sky===area.dataset.scene)
     desk.dispatchEvent(new CustomEvent('postcard-edit',{detail:{
-      task, actor:text('海鹦阿岚','Puffin'), sky:selected.getAttribute('aria-label'), file:file.textContent
+      task, actor:text('海鹦阿岚','Puffin'), sky:selected.getAttribute('aria-label'), file:file.textContent,
+      fromSky:skies[history.at(-1)?.scene]?.getAttribute('aria-label'),
+      fromPose:text(['展翅','滑翔','俯冲'],['Soar','Glide','Dive'])[history.at(-1)?.pose],
+      pose:text(['展翅','滑翔','俯冲'],['Soar','Glide','Dive'])[nextPose],
+      count:rules?.extra ? 5 : 3, wind:rules?.breeze
     }}))
     for(const el of [brief, reply]) motion(el,[{opacity:.28,transform:'translateY(4px)'},{opacity:1,transform:'none'}])
   }
@@ -421,9 +485,9 @@
       follow[2].focus({preventScroll:true})
     }
   }
-  part('[data-html]').onclick=()=>saveGame(part('[data-html]'),rules,part('.play-tip'))
+  part('[data-html]').onclick=()=>saveGame(part('[data-html]'),activeRules(),part('.play-tip'))
   async function standaloneMail(settings) {
-    const chosen=JSON.stringify({extra:settings.extra,breeze:settings.breeze})
+    const chosen=JSON.stringify({extra:settings.extra,breeze:settings.breeze,route:settings.route})
     const assets = await Promise.all([back.src,bird.img.src].map(async src=>{
       const res=await fetch(src)
       if(!res.ok) throw Error()
@@ -478,7 +542,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
       if (original===undo && undo.hidden) follow[0].focus({preventScroll:true})
     }
   }
-  for (const button of follow) button.addEventListener('click',()=>revise(async()=>{
+  for (const button of follow) button.addEventListener('demo-apply',()=>revise(async()=>{
     const question=button.textContent.trim()
     const request=button.dataset.request
     record()
@@ -516,6 +580,11 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     const ok = saved.scene!==skies.findIndex(b=>b.dataset.sky===area.dataset.scene) ? await sky(skies[saved.scene]) :
       saved.pose!==nextPose ? await pose(saved.pose) : true
     if (!ok) return
+    study=saved.study
+    markStudy()
+    const index=historyOnBoard.findIndex(h=>h.entry===saved)
+    if(index>=0)historyOnBoard.splice(index,1)
+    revert.disabled=!historyOnBoard.length
     saved.layers.forEach(({x,y,size,angle},i)=>objects[i].move(x,y,size,angle))
     history.pop()
     captions(saved.question,saved.answer)
@@ -534,6 +603,10 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   get('[data-reset]').onclick=()=>revise(async()=>{
     if (!await sky(skies[0]) || !await pose(0)) return
     for(const s of objects) s.move(s.initial.x,s.initial.y,s.initial.width,0)
+    study=null
+    markStudy()
+    historyOnBoard.length=0
+    revert.disabled=true
     history.length=0
     captions(initial.question,initial.answer)
   })
@@ -543,11 +616,35 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   const paper = relay.querySelector('[data-linked-proof]')
   const mini = relay.querySelector('[data-linked-game]')
   const message = relay.querySelector('[data-linked-status]')
-  const stock = relay.querySelector('.stock')
   const palettes = [...relay.querySelectorAll('[data-palette]')]
   const downloadGame = relay.querySelector('[data-get-game]')
   const downloadPaper = relay.querySelector('[data-get-proof]')
-  const activeRules = () => game.hidden ? {extra:false,breeze:false} : rules
+  const deliveryRoutes=new Map()
+  const activeRules=()=>{
+    const {extra,breeze}=game.hidden ? {extra:false,breeze:false} : rules
+    return {extra,breeze,route:deliveryRoutes.get(extra)}
+  }
+  let arrangingMail=false
+  const routeButton=pickRoute('[data-edit-route]')
+  const resetRoute=pickRoute('[data-reset-route]')
+  function pickRoute(s){return relay.querySelector(s)}
+  function setRouteMode(edit){
+    arrangingMail=edit
+    mini.toggleAttribute('data-arranging',edit)
+    routeButton.setAttribute('aria-pressed',String(edit))
+    routeButton.querySelector('span').textContent=edit?text('完成，开始试飞','Play my route'):text('编排送信路线','Edit the route')
+    resetRoute.hidden=!edit
+    lastGame=undefined
+    updateOutputs()
+  }
+  routeButton.onclick=()=>{
+    setRouteMode(!arrangingMail)
+    mini.focus({preventScroll:true})
+  }
+  resetRoute.onclick=()=>{
+    deliveryRoutes.delete(activeRules().extra)
+    setRouteMode(true)
+  }
   let stopPreview, lastGame, lastPrint, visible = false
   // A first canvas render must not use fallback metrics for the postcard type.
   const typeReady = document.fonts.load('600 21px Space').catch(()=>[])
@@ -558,6 +655,272 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   const pick = selector=>relay.querySelector(selector)
   const boardView = pick('.choice-board')
   const variantSkies = new Map()
+  // Use the same layer state as the editor. Cards choose source files;
+  // the PSD, the film and the game are always rendered from the live choice.
+  const stage=pick('.flow-stage'), cast=pick('[data-cast]')
+  const messageBoard=pick('[data-board-status]')
+  const castButtons=[...stage.querySelectorAll('[data-board-actor]')]
+  const noteField=pick('.direction-card textarea')
+  const studyButton=pick('[data-layout-test]'), revert=pick('[data-board-undo]')
+  const compare=pick('[data-compare]'), wipe=pick('.wipe'), divider=wipe.querySelector('input')
+  const priorCanvas=wipe.querySelector('canvas')
+  const nodes=new Map([...stage.querySelectorAll('[data-node]')].map(n=>[n.dataset.node,n]))
+  const choices=palettes.map(b=>b.dataset.palette)
+  const captionsBySky=palettes.map(b=>b.textContent.trim())
+  const frameNames=text(['远景','低飞','特写'],['Wide','Low flight','Close-up'])
+  const poseNames=castButtons.map(b=>b.title)
+  const stateKey=()=>JSON.stringify([nextPose, ...objects.map(o=>[o.x,o.y,o.width,o.angle])])
+  let study=null, rendered=false, pinned=false, working=false
+  const layersNow=()=>objects.map(({x,y,size,width,angle})=>({x,y,size,width,angle}))
+  const historyOnBoard=[]
+  function rememberBoard(item){
+    if(historyOnBoard.length>=20)historyOnBoard.shift()
+    historyOnBoard.push(item)
+    revert.disabled=false
+  }
+  function rememberVisual(){
+    return {sky:area.dataset.scene,pose:nextPose,layers:layersNow(),study}
+  }
+  function showDiff(on) {
+    wipe.hidden=!on
+    compare.setAttribute('aria-pressed',String(on))
+    divider.value=50
+    divider.oninput()
+  }
+  divider.oninput=()=>wipe.style.setProperty('--split',divider.value+'%')
+  compare.onclick=()=>{
+    if (!pinned) {
+      const alt=area.dataset.scene==='sun'?'night':'sun'
+      const img=variantSkies.get(alt)
+      if (!img?.naturalWidth) return
+      const ctx=priorCanvas.getContext('2d')
+      ctx.drawImage(compose(img,withLayout(alt,objects)).canvas,0,0,priorCanvas.width,priorCanvas.height)
+      wipe.querySelector('span').textContent=captionsBySky[choices.indexOf(alt)]
+    }
+    showDiff(wipe.hidden)
+  }
+  function keepProof() {
+    if(!rendered){rendered=true;return}
+    priorCanvas.getContext('2d').drawImage(paper,0,0)
+    wipe.querySelector('span').textContent=text('上一版','Previous')
+    pinned=true
+  }
+  function withLayout(id,items,plan=study) {
+    if (!plan) return items
+    const placement=plan.frames[id]
+    return items.map((item,i)=>({...item,...placement[i]}))
+  }
+  // Bound rotated layers exactly as the workbench does, including tall poses.
+  function arrangements() {
+    const original=layersNow()
+    const frames={}
+    const ratio=bird.ratio
+    const width=Math.min(.71,ratio*.46)
+    for(const [id,cx,cy,cs,bx,by,bs,angle] of [
+      ['day',.26,.18,.19,.72,.31,width*.44,-.10],
+      ['sun',.77,.20,.24,.47,.68,width*.65,.04],
+      ['night',.20,.22,.17,.60,.50,width,-.06]
+    ]){
+      objects[0].move(cx,cy,cs,0)
+      bird.move(bx,by,bs,angle)
+      frames[id]=layersNow()
+    }
+    moveLayers(original)
+    return {original,frames}
+  }
+  function moveLayers(values){
+    values.forEach(({x,y,size,angle},i)=>objects[i].move(x,y,size,angle))
+  }
+  function markStudy(){
+    if(study) study={...study,applied:stateKey()}
+    studyButton.setAttribute('aria-pressed',String(!!study))
+    studyButton.querySelector('span').textContent=study?text('回到原构图','Original layout'):text('试三种构图','Try three layouts')
+    palettes.forEach((b,i)=>{
+      b.querySelector('span').firstChild.textContent=captionsBySky[i]+(study?' · '+frameNames[i]:'')
+    })
+  }
+  function refreshBoard(){
+    if (study && study.applied!==stateKey() && !destination && !working) {
+      study=null
+      markStudy()
+    }
+    if(cast.src!==bird.img.src)cast.src=bird.img.src
+    pick('[data-pose-name]').textContent=poseNames[nextPose]
+    castButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===nextPose)))
+    drawWires()
+  }
+  async function applyChoice(change,rollback=false){
+    if (working || requests.size || desk.hasAttribute('aria-busy')) return
+    working=true
+    const previous=rememberVisual()
+    const entry=game.hidden && !rollback ? snapshotEdit():null
+    const target=change.sky || previous.sky
+    try {
+      if (target!==previous.sky && !await sky(skies[choices.indexOf(target)])) throw Error()
+      if (change.pose!=null && nextPose!==change.pose && !await pose(change.pose)) throw Error()
+      if (change.action==='study') {
+        const previousLayout=study?.original
+        study=study?null:arrangements()
+        moveLayers(study?.frames[target] || previousLayout)
+      } else if (change.layers) {
+        study=change.study
+        moveLayers(change.layers)
+      } else if (change.pose!=null) {
+        if (study) study=arrangements()
+        if (study) moveLayers(study.frames[target])
+      } else if (study) moveLayers(study.frames[target])
+      markStudy()
+      await Promise.all([back.decode(),bird.img.decode()])
+      if (!rollback) {
+        if(entry)record(entry)
+        rememberBoard({...previous,entry})
+      }else if(change.entry && change.entry===history.at(-1)){
+        history.pop()
+      }
+      display()
+      if (!game.hidden) startGame()
+      const label=palettes.find(b=>b.dataset.palette===target).textContent.trim()
+      const before=Math.round(previous.layers[1].width*100), after=Math.round(bird.width*100)
+      const size=before===after?'':text('主体宽度 ','Subject width ')+before+'% → '+after+'% · '
+      messageBoard.textContent=label+' · '+size+text('已同步到源稿、短片和游戏。','Updated the PSD, film and game.')
+      if (!reduce.matches) {
+        motion(paper,[{opacity:.55},{opacity:1}])
+        if(change.action==='study'){
+          palettes.forEach((b,i)=>b.animate([{opacity:.4,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:310,delay:i*110,fill:'backwards'}))
+        }
+      }
+      return true
+    } catch {
+      messageBoard.textContent=text('素材未能载入，请重试。','Could not load the source. Try again.')
+      return false
+    } finally { working=false }
+  }
+  for(const [i,b] of castButtons.entries()) b.onclick=()=>{
+    if (i!==nextPose) applyChoice({pose:i})
+  }
+  for(const b of palettes) b.onclick=()=>{
+    if(b.dataset.palette!==area.dataset.scene) applyChoice({sky:b.dataset.palette})
+  }
+  studyButton.onclick=()=>applyChoice({action:'study'})
+
+  // A wire is a choice, not a decoration. Dropping on the proof makes
+  // exactly the same edit as tapping the corresponding option.
+  const svg=pick('[data-wires]')
+  const lines=[]
+  function wire(from,to,kind){
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+    svg.append(path)
+    lines.push({from,to,path,kind})
+    return path
+  }
+  const endpoint=(id,side)=>nodes.get(id).querySelector('.port-'+side)
+  wire(endpoint('actor','down'),endpoint('request','up'),'down')
+  for(const key of choices){
+    wire(endpoint('request','out'),endpoint('proof-'+key,'in'),'fan')
+    wire(endpoint('proof-'+key,'out'),endpoint('chosen','in'),key)
+  }
+  const ghost=wire(null,null,'trace')
+  let gesture
+  function curve(x,y,u,v,down){
+    const dx=down?0:Math.max(30,Math.abs(u-x)*.5)
+    const dy=down?Math.max(10,Math.abs(v-y)*.5):0
+    return 'M'+x+','+y+' C'+(x+dx)+','+(y+dy)+' '+(u-dx)+','+(v-dy)+' '+u+','+v
+  }
+  function drawWires(){
+    const r=stage.getBoundingClientRect()
+    if(!r.width || getComputedStyle(svg).display==='none')return
+    const anchor=el=>{
+      const a=el.getBoundingClientRect()
+      return [a.left+a.width*.5-r.left,a.top+a.height*.5-r.top]
+    }
+    for(const {from,to,path,kind} of lines){
+      if(!from)continue
+      path.setAttribute('d',curve(...anchor(from),...anchor(to),kind==='down'))
+      path.classList.toggle('routed',kind===area.dataset.scene)
+    }
+    if(gesture?.link)ghost.setAttribute('d',curve(...anchor(gesture.link),gesture.x-r.left,gesture.y-r.top))
+    else ghost.removeAttribute('d')
+  }
+  const resizeBoard=new ResizeObserver(drawWires)
+  resizeBoard.observe(stage)
+  for(const n of nodes.values())resizeBoard.observe(n)
+  const positions=()=>Object.fromEntries([...nodes].map(([name,n])=>[name,[parseFloat(n.style.getPropertyValue('--x')),parseFloat(n.style.getPropertyValue('--y'))]]))
+  const initialLayout=positions()
+  function place(n,x,y){
+    n.style.setProperty('--x',x)
+    n.style.setProperty('--y',y)
+  }
+  function resetLayout(layout){
+    for(const [name,[x,y]] of Object.entries(layout)) place(nodes.get(name),x,y)
+    drawWires()
+  }
+  pick('[data-tidy]').onclick=()=>{
+    const layout=positions()
+    if(JSON.stringify(layout)===JSON.stringify(initialLayout))return
+    rememberBoard({layout})
+    resetLayout(initialLayout)
+  }
+  revert.onclick=async()=>{
+    if(working)return
+    const state=historyOnBoard.pop()
+    if(!state)return
+    if(state.layout)resetLayout(state.layout)
+    else if(!await applyChoice(state,true))historyOnBoard.push(state)
+    revert.disabled=!historyOnBoard.length
+  }
+  let suppress=false
+  stage.addEventListener('click',e=>{
+    if(suppress && e.detail){e.preventDefault();e.stopImmediatePropagation()}
+    suppress=false
+  },true)
+  stage.addEventListener('pointerdown',e=>{
+    suppress=false
+    if(gesture||e.button!==0||e.target.closest('input,textarea,a,button:not([data-palette])')||getComputedStyle(svg).display==='none')return
+    const n=e.target.closest('[data-node]')
+    if(!n || (!n.matches('.option-card') && !e.target.closest('.file-caption')))return
+    const link=e.target.closest('.option-card .port-out')
+    const r=n.getBoundingClientRect()
+    gesture={n,link,id:e.pointerId,layout:positions(),x:e.clientX,y:e.clientY,dx:e.clientX-r.left,dy:e.clientY-r.top,baseX:e.clientX,baseY:e.clientY}
+    if(link)e.preventDefault()
+  })
+  stage.addEventListener('pointermove',e=>{
+    const g=gesture
+    if(!g||e.pointerId!==g.id)return
+    if(!g.dragging && Math.hypot(e.clientX-g.baseX,e.clientY-g.baseY)<4)return
+    if(!g.dragging){
+      g.dragging=true
+      stage.setPointerCapture(e.pointerId)
+      g.n.classList.add('moving')
+    }
+    g.x=e.clientX
+    g.y=e.clientY
+    const r=stage.getBoundingClientRect()
+    if(g.link) {
+      const dest=nodes.get('chosen').getBoundingClientRect()
+      g.accept=g.x>=dest.left-14&&g.x<=dest.right&&g.y>=dest.top&&g.y<=dest.bottom
+      stage.dataset.linking=g.accept?'ready':'drag'
+    }else{
+      place(g.n,100*clip(g.x-r.left-g.dx,6,r.width-g.n.offsetWidth-6)/r.width,100*clip(g.y-r.top-g.dy,6,r.height-g.n.offsetHeight-6)/r.height)
+    }
+    drawWires()
+  })
+  function stopMove(e){
+    const g=gesture
+    if(!g||g.id!==e.pointerId)return
+    gesture=null
+    if(!g.dragging)return
+    suppress=true
+    g.n.classList.remove('moving')
+    delete stage.dataset.linking
+    if(e.type!=='pointerup') resetLayout(g.layout)
+    else if(g.link) {
+      if(g.accept)g.n.querySelector('button').click()
+    } else rememberBoard({layout:g.layout})
+    drawWires()
+  }
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(event,stopMove)
+
+
   function putArt(ctx, skyImage, items) {
     const scale = Math.max(1600/skyImage.naturalWidth,900/skyImage.naturalHeight)
     const w=skyImage.naturalWidth*scale,h=skyImage.naturalHeight*scale
@@ -577,7 +940,11 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     const canvas = button.querySelector('canvas'),ctx = canvas.getContext('2d')
     ctx.imageSmoothingQuality='high'
     ctx.setTransform(canvas.width/1600,0,0,canvas.height/900,0,0)
-    putArt(ctx,image,objects)
+    putArt(ctx,image,withLayout(button.dataset.palette,objects))
+    const index=choices.indexOf(button.dataset.palette)
+    const preview=montageFrames[index]
+    preview.getContext('2d').drawImage(canvas,0,0,preview.width,preview.height)
+    if(+reel.dataset.takeNumber===index+3)drawMontage(index)
   }
   // Character study on the left, turntable on the right. Their native sizes
   // add up to the 1280 × 720 canvas. The two clips remain independent.
@@ -641,8 +1008,15 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   let musicIndex=0, artFirst=false, playingFilm=false, filmFrame=0
   const stillSources=['Sources/Sketch.webp','Artwork.png','Sources/Turntable.mp4']
   const sounds=['Sources/Music Box.mp3','Sources/Summer Dusk.mp3']
-  const shotTitles=text(['角色草图','你的插画','手办转台'],['Sketch','Your artwork','Turntable'])
-  const cuts = () => (artFirst?[1,0,2]:[0,1,2]).map((shot,i)=>({
+  const shotTitles=text(['角色草图','你的插画','手办转台'],['Sketch','Your artwork','Turntable']).concat(captionsBySky)
+  let montage=false
+  const sequence=pick('[data-sequence]')
+  const montageCanvas=pick('[data-montage]')
+  const montageFrames=[3,4,5].map(n=>pick('[data-take="'+n+'"]'))
+  const cuts = () => montage ? [
+    ...choices.map((sky,i)=>({shot:i+3,start:i*2,duration:2,source:'Options/'+sky+'.png'})),
+    {shot:2,start:6,duration:6,source:stillSources[2]}
+  ] : (artFirst?[1,0,2]:[0,1,2]).map((shot,i)=>({
     shot, start:3*i, duration:i===2?6:3, source:stillSources[shot]
   }))
   const clock=seconds=>'00:'+String(Math.floor(seconds)).padStart(2,'0')
@@ -654,6 +1028,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     pick('[data-clock]').textContent=clock(seconds)
     if (+reel.dataset.takeNumber!==clip.shot || !pick('[data-shot-title]').textContent) {
       reel.dataset.takeNumber=clip.shot
+      if(clip.shot>=3) drawMontage(clip.shot-3)
       pick('[data-shot-title]').textContent=shotTitles[clip.shot]
     }
     if (clip.shot!==2) {
@@ -709,6 +1084,22 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     quiet.setAttribute('aria-pressed',String(soundtrack.muted))
     quiet.setAttribute('aria-label',soundtrack.muted ? text('打开声音','Unmute') : text('静音','Mute'))
   }
+  function drawMontage(i){
+    const id=choices[i], img=variantSkies.get(id)
+    if(!img?.naturalWidth)return
+    const ctx=montageCanvas.getContext('2d')
+    ctx.setTransform(.8,0,0,.8,0,0)
+    putArt(ctx,img,withLayout(id,objects))
+  }
+  sequence.onclick=()=>{
+    montage=!montage
+    sequence.setAttribute('aria-pressed',String(montage))
+    sequence.querySelector('span').textContent=montage?text('还原草图和插画','Restore sketch and artwork'):text('把白板三版剪进前 6 秒','Cut all three into the first 6s')
+    reel.toggleAttribute('data-sequence-on',montage)
+    swap.hidden=montage
+    cue(0)
+    if(playingFilm)soundtrack.currentTime=0
+  }
   swap.onclick=()=>{
     artFirst=!artFirst
     swap.setAttribute('aria-pressed',String(artFirst))
@@ -752,9 +1143,10 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     const art = [back,bird.img]
     if (art.concat(objects[0].img).some(img => !img.complete || !img.naturalWidth)) return
     const key = art.map(img => img.src).join('/')
-    const signature = key + JSON.stringify(objects.map(({x,y,angle,width})=>[x,y,angle,width]))
+    const signature = key + Boolean(study) + JSON.stringify(objects.map(({x,y,angle,width})=>[x,y,angle,width]))
     if (signature !== lastPrint) {
       const doc = compose(back,objects)
+      keepProof()
       const ctx = paper.getContext('2d')
       ctx.imageSmoothingQuality = 'high'
       ctx.drawImage(doc.canvas,0,0,paper.width,paper.height)
@@ -766,15 +1158,16 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     const current = key + extra + breeze
     if (current !== lastGame) {
       stopPreview?.()
-      stopPreview = playMail(mini, message, art, zh, {extra,breeze})
+      stopPreview = playMail(mini,message,art,zh,activeRules(),arrangingMail?positions=>{
+        deliveryRoutes.set(extra,positions)
+      }:null)
       lastGame = current
     }
   }
   function syncRelay() {
     for (const button of palettes) button.setAttribute('aria-pressed',String(button.dataset.palette === area.dataset.scene))
     boardView.dataset.activeSky = area.dataset.scene
-    stock.children[0].src = back.src
-    stock.children[1].src = bird.img.src
+    refreshBoard()
     if (visible) updateOutputs()
   }
   new IntersectionObserver(([entry])=>{
@@ -785,21 +1178,9 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   area.addEventListener('lostpointercapture', syncRelay)
   area.addEventListener('keydown', syncRelay)
   desk.addEventListener('assembly', syncRelay)
-  for (const button of palettes) {
-    button.onclick = async () => {
-      if (requests.size || desk.hasAttribute('aria-busy')) return
-      const selected = skies.find(btn => btn.dataset.sky === button.dataset.palette)
-      if (selected.dataset.sky === area.dataset.scene) return
-      if (game.hidden) {
-        await selected.onclick()
-      } else if (await sky(selected)) {
-        display()
-        startGame()
-      }
-      if (selected.dataset.sky !== area.dataset.scene) message.textContent=text('背景载入失败，请再试一次。','Could not load the sky. Please try again.')
-    }
-  }
   function returnToDesk(asGame) {
+    if(arrangingMail)setRouteMode(false)
+    if(asGame&&!game.hidden)startGame()
     part('[data-project="sky-post"]').click()
     if (asGame && game.hidden) follow[2].click()
     else if (!asGame && !game.hidden) part('[data-paper]').click()
@@ -849,26 +1230,33 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     function connect(fromNode,toNode,label) {
       edges.push({id:fromNode+'-'+toNode,fromNode,fromSide:'right',toNode,toSide:'left',toEnd:'arrow',label})
     }
-    file('actor',0,130,350,245,'Sources/Puffin.webp','image/webp')
-    file('cloud',0,415,350,190,'Sources/Cloud.webp','image/webp')
-    nodes.push({id:'request',x:0,y:670,width:350,height:120,type:'text',text:text('换一片天空，保留角色和云的位置。','Try a new sky without moving the puffin or cloud.')})
+    // Preserve how the visitor arranged the cards. The desktop document
+    // also keeps each of the three uncomposited skies and the cloud.
+    const layout=positions()
+    const xy=name=>[layout[name][0]*23,layout[name][1]*11.84]
+    file('actor',...xy('actor'),470,365,'Sources/Puffin.webp','image/webp')
+    file('cloud',-440,860,345,185,'Sources/Cloud.webp','image/webp')
+    nodes.push({id:'request',type:'text',x:xy('request')[0],y:xy('request')[1],width:470,height:248,
+      text:[noteField.value.trim(),poseNames[nextPose],study?frameNames.join(' / '):''].filter(Boolean).join('\n\n')})
+    connect('actor','request')
+    connect('cloud','request')
     for(const [i,btn] of palettes.entries()){
-      const id=btn.dataset.palette, y=i*325
-      file('sky-'+id,475,y+50,275,187,'Sources/'+id+'.webp','image/webp')
-      file('proof-'+id,890,y,435,282,'Options/'+id+'.png','image/png')
-      connect('sky-'+id,'proof-'+id,btn.textContent.trim())
-      connect(id===scene?'actor':'cloud','proof-'+id)
+      const id=btn.dataset.palette
+      file('sky-'+id,-440,22+i*269,345,228,'Sources/'+id+'.webp','image/webp')
+      file('proof-'+id,...xy('proof-'+id),420,284,'Options/'+id+'.png','image/png')
+      connect('sky-'+id,'request',captionsBySky[i])
+      connect('request','proof-'+id,btn.textContent.trim())
     }
-    file('chosen',1510,265,550,410,text('风铃岛.psd','Windbell.psd'),'image/vnd.adobe.photoshop')
-    file('print',2210,55,406,270,'Artwork.png','image/png')
-    file('model',2210,624,406,390,stillSources[2],'video/mp4')
-    file('sketch',2210,345,406,255,stillSources[0],'image/webp')
-    file('drawing',2210,1060,330,450,'Sources/Character.png','image/png')
-    file('timeline',2760,348,384,160,text('角色短片.scut','Character film.scut'),'application/x-sparkcrate-cut')
-    file('mail',2760,96,384,160,text('风铃岛来信.html','Windbell Mail.html'),'text/html')
+    file('chosen',...xy('chosen'),780,562,text('风铃岛.psd','Windbell.psd'),'image/vnd.adobe.photoshop')
+    file('print',2490,55,406,270,'Artwork.png','image/png')
+    file('model',2490,624,406,390,stillSources[2],'video/mp4')
+    file('sketch',2490,345,406,255,stillSources[0],'image/webp')
+    file('drawing',2490,1060,330,450,'Sources/Character.png','image/png')
+    file('timeline',3030,348,384,160,text('角色短片.scut','Character film.scut'),'application/x-sparkcrate-cut')
+    file('mail',3030,96,384,160,text('风铃岛来信.html','Windbell Mail.html'),'text/html')
     connect('proof-'+scene,'chosen',text('选用','Chosen'))
     connect('chosen','print')
-    for(const id of ['model','sketch','print','drawing']) connect(id,'timeline')
+    for(const id of montage?['model','drawing',...choices.map(k=>'proof-'+k)]:['model','sketch','print','drawing'])connect(id,'timeline')
     connect('print','mail')
     return {nodes,edges}
   }
@@ -902,7 +1290,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   const archiveNote=pick('[data-zip-status]')
   archive.onclick=async()=>{
     if (archive.disabled) return
-    if (requests.size || desk.hasAttribute('aria-busy')) {
+    if (working || requests.size || desk.hasAttribute('aria-busy')) {
       archiveNote.textContent=text('请等这一笔修改完成后再下载。','Wait for the current edit to finish and try again.')
       return
     }
@@ -911,6 +1299,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     const scene=area.dataset.scene
     const cut=presentation()
     const boardFile=layoutBoard(scene)
+    const layout=study
     const sources=[
       ['Sources/Puffin.webp',bird.img.src],
       ['Sources/Cloud.webp',objects[0].img.src],
@@ -949,7 +1338,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
       files['Artwork.png']=await png(output)
       for(const b of skies){
         const name=b.dataset.sky
-        if (name!==scene) putArt(ctx,await getImage(b.dataset.src),items)
+        if (name!==scene) putArt(ctx,await getImage(b.dataset.src),withLayout(name,items,layout))
         files['Options/'+name+'.png']=name===scene ? files['Artwork.png'] : await png(output)
       }
       files['Readme.md']=encode(text(
