@@ -2,7 +2,7 @@
 .homepage .pitch p {max-width:810px;line-height:1.58}
 .homepage .pitch p span{display:inline}
 .homepage:lang(zh) .pitch p span{display:block}
-.homepage:lang(zh) .pitch h1 span{white-space:nowrap}
+.homepage .pitch h1 span{white-space:nowrap}
 .pitch-mobile{display:none}
 .homepage:lang(zh) .pitch p{max-width:47em}
 .pitch .try-dam{display:inline-flex;align-items:center;gap:7px;height:49px;font-size:15px;font-weight:540;border:1px solid var(--line);padding:0 20px;border-radius:11px;background:var(--panel)}
@@ -287,24 +287,38 @@
 
 
 /* The opening file browser hands the real selection to a layered proof. */
-.dam-sr{overflow:hidden;position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+.dam-guide,.dam-steps,.dam-steps button{display:flex;align-items:center}
+.dam-guide{gap:28px;margin:0 2px 11px}
+.homepage .dam-guide h2{font-size:18px;font-weight:590;letter-spacing:-.025em;margin-right:auto;line-height:1.35}
+.dam-steps{gap:28px}
+.dam-steps button{gap:7px;position:relative;color:var(--muted);font-size:14px;min-height:36px;white-space:nowrap;font-weight:520}
+.dam-steps button+button:before{content:"";position:absolute;right:calc(100% + 7px);width:14px;height:1px;background:var(--line)}
+.dam-steps button span{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;font:550 12px Inter,sans-serif;box-shadow:inset 0 0 0 1px var(--line)}
+.dam-steps button[aria-current],.dam-steps button:hover{color:var(--accent)}
+.dam-steps button:hover span{box-shadow:inset 0 0 0 1px var(--accent)}
+.dam-steps button[aria-current] span{box-shadow:none;background:var(--accent);color:var(--paper)}
+.dam-guide .run-tour{justify-content:center;min-width:96px}
 .studio-block{border-top:1px solid var(--line);padding-block:clamp(58px,5.8vw,94px)}
 .studio-block .section-copy h2{font-size:clamp(32px,3.1vw,48px);line-height:1.18}
 .homepage .studio-block .section-copy p{font-size:16px;line-height:1.72}
 .catalogue{--browse:clamp(504px,40.7vw,558px)}
 .catalogue .dam-top{padding-left:16px;min-height:53px;gap:11px}
+.dam-tools{display:contents}
+.dam-tools .dam-field{order:1}
 .dam-brand{margin-right:3px}
 .dam-tab,.dam-pass,[data-choose-again],.proof-controls,.proof-controls button,.dam-brief h3,.dam-trace li,.dam-sources,.dam-legend{display:flex;align-items:center;gap:7px}
 .dam-tab,.dam-pass,.proof-controls button,[data-choose-again]{font-size:13px;font-weight:520;min-height:34px;padding:0 11px;border-radius:6px;white-space:nowrap;justify-content:center}
 .dam-tab[aria-pressed=true]{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
 .dam-tab[aria-pressed=false]:hover,[data-choose-again]:hover,.proof-controls button:not(.dam-fill):hover,.catalogue .run-tour:hover{background:var(--hover);color:var(--ink)}
-.catalogue .dam-project{margin-inline:6px auto;color:var(--muted);font-size:13px;font-weight:500}
+.catalogue .dam-project{margin-inline:6px;color:var(--muted);font-size:13px;font-weight:500}
 .catalogue .run-tour{font-size:13px;min-height:34px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--panel)}
 .catalogue .dam-body{grid-template-columns:18% minmax(0,1fr);height:var(--browse)}
 .catalogue .dam-folders{padding:11px}
 .catalogue .dam-folders button{height:34px;margin-bottom:2px}
 .catalogue .dam-folders h3{padding:12px 10px 0;margin-top:11px}
 .catalogue .dam-thumbs{grid-template-rows:repeat(2,minmax(0,1fr));min-height:0}
+.catalogue[data-matches="4"] .dam-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);align-items:center}
+.catalogue[data-matches="4"] .dam-item{height:min(100%,23vw,260px)}
 .catalogue .dam-files{--gaps:15px}
 .catalogue .dam-filter{min-height:51px}
 .catalogue .dam-item{min-height:0;display:flex}
@@ -334,7 +348,11 @@
 [data-choose-again]{margin-top:auto;justify-content:flex-start;background:var(--panel);border:1px solid var(--line);height:40px}
 .dam-proof{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;background:var(--panel)}
 .dam-paper{display:grid;place-items:center;min-width:0;padding:22px;background-image:radial-gradient(var(--dot) .65px,transparent .75px);background-size:16px 16px}
-.dam-paper canvas{width:100%;height:auto;max-width:calc(1.6 * var(--browse));box-shadow:0 6px 23px #191b201c;background:#fff9eb}
+.dam-page{position:relative;width:100%;max-width:calc(1.6 * var(--browse));box-shadow:0 6px 23px #191b201c;background:#fff9eb}
+.dam-page canvas{width:100%;height:auto}
+.dam-page button{position:absolute;cursor:grab;touch-action:none;user-select:none}
+.dam-page button:is(:focus-visible,:hover,:active){outline:1.5px solid #3957e2;box-shadow:0 0 0 2px white;outline-offset:0;border-radius:2px}
+.dam-page button:active{cursor:grabbing}
 .proof-controls{border-top:1px solid var(--line);padding:10px 14px;height:58px;gap:4px}
 .proof-controls button[aria-pressed=true]{background:var(--highlight);color:var(--accent)}
 .proof-controls button[data-save-sheet=png]{margin-left:auto}
@@ -345,6 +363,11 @@
   .pitch .launch{margin-top:17px}
 }
 @media(max-width:1100px){
+  .dam-guide{gap:16px}
+  .dam-steps{gap:17px}
+  .dam-steps button{gap:5px;font-size:13px}
+  .dam-steps button+button:before{width:7px;right:calc(100% + 5px)}
+  .homepage .dam-guide h2{font-size:16px}
   .catalogue .dam-body{grid-template-columns:minmax(159px,18%) minmax(0,1fr)}
   .catalogue .dam-folders{padding:10px 8px}
   .catalogue .dam-files{--gaps:11px}
@@ -358,15 +381,17 @@
 }
 @media(max-width:900px){
   .catalogue{--browse:460px}
+  .dam-guide{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:0 1px 7px}
+  .dam-steps{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:4px}
+  .dam-steps button+button:before{display:none}
+  .dam-guide .run-tour{grid-column:2;grid-row:1;min-width:0}
   .catalogue .dam-body{display:flex;flex-direction:column}
   .catalogue .dam-folders{padding:6px 8px;flex:none}
   .catalogue .dam-folders h3{display:none}
   .catalogue .dam-folders button{height:32px;margin:0}
   .catalogue .dam-files{flex:1}
   .catalogue .dam-project{display:none}
-  .catalogue .dam-top .run-tour{margin-left:auto}
   .catalogue .dam-top .dam-field{margin-left:auto}
-  .catalogue .dam-top:has(.dam-field:not([hidden])) .run-tour{margin-left:0}
   .catalogue .dam-state{font-size:12px}
   .catalogue .dam-actions form{gap:3px;padding-right:4px}
   .catalogue .dam-actions .dam-field{width:120px}
@@ -379,19 +404,22 @@
 }
 @media(max-width:680px){
   .homepage .pitch p,.homepage:lang(zh) .pitch p{max-width:33em;text-wrap:balance}
-  .homepage:lang(zh) .pitch h1{font-size:clamp(27px,7.9vw,35px)}
-  .homepage:lang(zh) .pitch p span{display:inline}
-  .homepage .pitch-mobile{display:inline}
+  .homepage:lang(zh) .pitch h1{font-size:clamp(21px,7.1vw,39px);white-space:nowrap}
+  .homepage:lang(zh) .pitch p span{display:block}
+  .homepage .dam-guide h2{font-size:15px}
   .catalogue{--browse:clamp(415px,calc(100vw + 94px),580px)}
   .catalogue .dam-top{display:flex;flex-wrap:wrap;gap:5px;padding:7px 10px;min-height:49px}
   .dam-brand{width:18px;height:18px}
-  .catalogue .dam-top .dam-field{order:5;width:100%}
-  .catalogue .dam-top .run-tour{margin-left:auto!important;background:none;border-color:transparent;padding:0 3px;font-size:12px;height:33px;min-height:33px}
+  .dam-tools{display:flex;align-items:center;gap:6px;flex:0 0 100%;min-width:0}
+  .catalogue .dam-top .dam-field{order:0;flex:1;min-width:0;width:auto}
+  .catalogue[data-area=sheet] .dam-tools{display:none}
+  .catalogue .dam-guide .run-tour{background:none;border-color:transparent;padding:0 2px;font-size:12px;height:33px;min-height:33px}
   .dam-tab{font-size:12px;padding:0 7px}
   .catalogue .dam-project{font-size:12px;gap:4px}
-  .catalogue[data-area=files] .dam-top:not(:has(.dam-tab:not([hidden])+.dam-tab:not([hidden]))) .dam-project{display:flex;margin:0 0 0 5px}
   .dam-legend{font-size:12px;margin:10px 2px 0;text-wrap:pretty}
   .catalogue .dam-thumbs{grid-template-rows:repeat(3,minmax(0,1fr));gap:9px}
+  .catalogue[data-matches="4"] .dam-thumbs{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px}
+  .catalogue[data-matches="4"] .dam-item{height:100%}
   .catalogue .dam-filter{min-height:42px}
   .catalogue .dam-match{min-height:39px}
   .catalogue .dam-title{margin:4px 0 0}
@@ -406,7 +434,7 @@
   .homepage .catalogue .dam-request{margin:0;padding:8px 10px;border-radius:9px;font-size:13px;order:1;line-height:1.55;grid-column:span 2;width:100%}
   .dam-sources{order:3;min-height:0;align-self:start;max-width:113px;flex-wrap:wrap;gap:5px;justify-content:flex-end}
   .dam-sources img{height:34px;flex-basis:34px;max-width:34px;padding:3px}
-  .dam-trace{order:2}
+  .dam-trace{order:2;min-height:63px}
   .dam-trace li{padding-block:2px;font-size:11px;gap:4px}
   .dam-trace small{font-size:10px}
   .dam-trace svg{width:13px}
@@ -423,7 +451,8 @@
 }
 @media(max-width:380px){
   .dam-brand{display:none}
-  .catalogue .dam-top .run-tour{font-size:11px}
+  .dam-steps button{font-size:12px;gap:4px}
+  .dam-steps button span{height:17px;width:17px;font-size:10px}
   .catalogue .dam-tab{font-size:11px;padding-inline:5px}
   .catalogue .dam-actions .dam-field{padding:0 6px}
   .catalogue .dam-actions .dam-field svg{display:none}
@@ -435,8 +464,11 @@
 }
 
 
-.dam-action-note{font-size:12px;line-height:1.35;color:var(--accent);overflow-wrap:anywhere}
-.catalogue[data-area="sheet"] .dam-action-note{display:none}
+.dam-action-note{flex:1;min-width:0;font-size:14px;font-weight:520;line-height:1.4;color:var(--accent);overflow-wrap:anywhere;text-align:center;text-wrap:balance}
+.catalogue[data-cue=png] [data-dam-ext=png],.catalogue[data-cue=tag] .dam-actions form .dam-fill,
+.catalogue[data-cue=group] .dam-tags button:first-child,.catalogue[data-cue=group] [data-facets],
+.catalogue[data-cue=send] .dam-pass{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.catalogue[data-cue=group] .dam-tags button:first-child{background:var(--highlight);color:var(--accent)}
 .catalogue .dam-top .dam-field{flex-shrink:0}
 @media(min-width:901px){
   .catalogue{--browse:clamp(415px,min(50vh,calc(26vw + 130px)),495px)}
@@ -447,15 +479,14 @@
   .catalogue .dam-match{min-height:41px}
   .catalogue .dam-brief{gap:16px}
   .catalogue .dam-paper{height:var(--browse);padding:16px}
-  .catalogue .dam-paper canvas{max-width:calc(1.6 * (var(--browse) - 32px))}
+  .catalogue .dam-page{max-width:calc(1.6 * (var(--browse) - 32px))}
   .catalogue .dam-tab{flex:none}
 }
 @media(max-width:960px){
-  .dam-action-note{display:none}
+  .dam-action-note{font-size:12px}
   .catalogue .dam-body{max-width:100%}
 }
 @media(max-width:680px){
-  .catalogue .dam-top:not(:has(.dam-tab:not([hidden])+.dam-tab:not([hidden]))) .dam-project{display:flex;margin-left:4px}
   .dam-sources img{flex-basis:34px}
   .dam-sources{max-width:73px}
   .dam-sources img:nth-child(5){display:none}
@@ -464,6 +495,7 @@
 }
 @media(max-width:357px){
   .pitch .launch{gap:8px}
+  .pitch .try-dam svg{display:none}
   .pitch .launch .primary{font-size:13px;padding-inline:12px}
   .pitch .try-dam{font-size:13px;gap:4px}
 }
@@ -521,36 +553,61 @@
 @media(max-width:680px){
   .catalogue .dam-top{position:relative}
   .catalogue .dam-top .dam-borrow{order:6;font-size:12px;padding:0 4px;color:var(--accent)}
-  .catalogue .dam-top .dam-field{width:auto;flex:auto;min-width:0;flex-basis:calc(100% - 140px)}
   .catalogue[data-area="sheet"] .dam-borrow{display:none}
-  .catalogue .dam-top .run-tour{order:2}
   .dam-dir-switch{font-size:12px;padding:3px 11px}
   .dam-dir-switch select{font-size:13px}
   .source-pick select{font-size:16px}
   .dam-top .dam-field input::placeholder{font-size:13px}
 }
-@media(max-width:390px){
- .catalogue .dam-top .dam-field{flex-basis:calc(100% - 155px)}
-}
 
 
 .cutout-preview canvas{position:absolute;inset:0;width:100%;height:100%;padding:3%;object-fit:contain}
 .catalogue .dam-top .dam-project{flex:none}
-@media(min-width:961px) and (max-width:1180px){
-  .dam-action-note{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:681px) and (max-width:1080px){
+  .catalogue .dam-top .dam-field{width:21%;flex:0 0 21%}
+  .catalogue .dam-top .dam-project{display:none}
+  .catalogue .dam-top .dam-action-note{font-size:12px}
 }
 @media(max-width:890px){
   .homepage .studio-block .section-copy p{width:auto}
 }
 @media(max-width:680px){
-  .dam-top .dam-borrow{order:6}
-  .catalogue .dam-top .dam-field{flex-grow:1}
+  .catalogue .dam-top .dam-field{flex:1;min-width:0}
   .dam-actions .dam-field input{font-size:16px}
-  .catalogue .dam-top .dam-project{font-size:11px}
-  .catalogue .dam-top:has(.dam-action-note:not(:empty)) .dam-project{display:none!important}
-  .catalogue .dam-top:has([data-sheet-tab][hidden]) .dam-action-note:not(:empty){
-    display:block;flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:54px;font-size:11px;margin-left:4px
-  }
+  .catalogue .dam-top .dam-project{display:none}
+  .catalogue .dam-action-note{flex:1 1 0;text-align:right;text-wrap:pretty}
+  .catalogue [data-reset-positions] span{display:none}
+  .catalogue [data-reset-positions] svg{display:block}
+  .catalogue .dam-top:has([data-sheet-tab]:not([hidden])) .dam-brand{display:none}
+}
+@media(max-width:540px){
+  .homepage .pitch-mobile{display:inline}
+  .catalogue .dam-top:has([data-sheet-tab]:not([hidden])) .dam-action-note{font-size:11px}
+}
+.dam-guide:lang(en) h2{text-wrap:balance}
+@media(max-width:800px){
+  .homepage:lang(en) .pitch h1 span{display:block}
+}
+@media(max-width:360px){
+  .catalogue .dam-top:has([data-sheet-tab]:not([hidden])) .dam-action-note{min-width:100%;min-height:16px;text-align:left;padding-left:4px}
+  .catalogue .dam-guide h2:lang(en){max-width:15em;font-size:14px}
+  .catalogue .dam-guide .run-tour{white-space:nowrap}
+}
+@media(min-width:901px) and (max-height:990px){
+  .homepage .pitch{margin:clamp(14px,2.4vh,24px) auto 18px}
+  .homepage .pitch h1,.homepage:lang(zh) .pitch h1{font-size:clamp(42px,min(4.35vw,6.5vh),62px)}
+  .homepage .pitch p{margin-top:10px;font-size:clamp(16px,1.18vw,18px)}
+  .pitch .launch{margin-top:14px}
+  .dam-guide{margin-bottom:8px}
+  .catalogue{--browse:clamp(388px,calc(100svh - 497px),495px)}
+  .catalogue .dam-folders button{height:28px;margin-bottom:1px}
+  .catalogue .dam-top{padding-block:7px;min-height:48px}
+  .catalogue .dam-actions{padding-block:7px;min-height:50px}
+  .catalogue .dam-folio{min-height:calc(var(--browse) + 50px)}
+  .catalogue .dam-brief{padding-block:16px;gap:12px}
+  .catalogue .proof-controls{padding-block:7px;height:50px}
+  .catalogue .dam-paper{padding:12px}
+  .catalogue .dam-page{max-width:calc(1.6 * (var(--browse) - 24px))}
 }
 
 

@@ -25,18 +25,21 @@
       label.textContent = caption
       play.setAttribute('aria-label', caption)
     }
-    function tick(now) {
-      raf = 0
-      time += Math.min(now - previous, 120)
-      previous = now
+    function advance() {
       while (index < steps.length && time >= steps[index][0]) {
         const fn = steps[index++][1]
         fn()
         if (mode !== 'playing') return
       }
       progress?.(time)
-      if (index === steps.length) { draw('ended'); return }
-      raf = requestAnimationFrame(tick)
+      if (index === steps.length) draw('ended')
+    }
+    function tick(now) {
+      raf = 0
+      time += Math.min(now - previous, 120)
+      previous = now
+      advance()
+      if (mode === 'playing') raf = requestAnimationFrame(tick)
     }
     function schedule() {
       cancelAnimationFrame(raf)
@@ -49,7 +52,7 @@
       }
     }
     function takeover(event) {
-      if (event && play.contains(event.target)) return
+      if (event && (play.contains(event.target) || event.target.closest('[data-tour-step]'))) return
       if (event?.type==='pointerdown' && event.pointerType==='touch' && !event.target.closest('button,input,a,canvas')) return
       if (mode === 'ended') return
       draw('ended')
@@ -76,6 +79,15 @@
       schedule()
     })
     draw('ready')
+    // A chapter opens on its settled frame. Resume from there only on request.
+    return position => {
+      index = 0
+      time = position
+      draw('playing')
+      advance()
+      if (mode === 'playing') draw('paused')
+      schedule()
+    }
   }
 
   function catalogue(root) {
@@ -83,6 +95,15 @@
     const many = selector => list(root,selector)
     const cards = many('[data-art-id]')
     const progress = get('.dam-action-note')
+    const chapters = many('[data-tour-step]')
+    function describe(chapter, note, highlight = '') {
+      chapters.forEach((button, i) => {
+        if (chapter === i) button.setAttribute('aria-current','step')
+        else button.removeAttribute('aria-current')
+      })
+      root.dataset.cue = highlight
+      progress.textContent = note
+    }
     const query = get('[data-dam-q]')
     const input = get('[data-dam-tag]')
     const folders = many('[data-dam-dir]')
@@ -164,6 +185,7 @@
       current(colors,colors.find(b=>b.dataset.damCol===color))
       current(formats,formats.find(b=>b.dataset.damExt===format))
       const n = filtered.length, count = selected.size
+      root.dataset.matches = n
       get('.dam-no').hidden = !!n
       get('[data-dam-count]').textContent = t(n+' 份素材',n+(n===1?' asset':' assets'))
       updateOptions()
@@ -189,18 +211,22 @@
       if (kind==='format') format=format===value ? '' : value
       refresh()
     }
-    function applyTag(name) {
+    function applyTag(name, keepFilter=false) {
       if (!name || !selected.size) return
       const added = [...selected].filter(item=>!groups.get(name)?.has(item))
       if (!added.length) return refresh(t('所选素材已有此标签','All selected assets already have this tag'))
-      history.push({name,added})
+      const action={name,added}
+      history.push(action)
       addTag(name,added)
       const count = added.length
-      const chosen = [...selected]
-      clear()
-      chosen.forEach(card=>selected.add(card))
+      if (!keepFilter) {
+        const chosen = [...selected]
+        clear()
+        chosen.forEach(card=>selected.add(card))
+      }
       refresh(t('已为 '+count+' 份素材添加「'+name+'」',count+' tagged “'+name+'”'))
       progress.textContent=t('已标记 · ','Tagged · ')+name
+      return action
     }
     for (const dir of folders) dir.onclick=()=>filter('dir',dir.dataset.damDir)
     for (const b of colors) b.onclick=()=>filter('color',b.dataset.damCol)
@@ -229,9 +255,10 @@
       event.preventDefault()
       applyTag(input.value.trim())
     }
-    undo.onclick=()=>{
-      const action=history.pop()
-      if (!action) return
+    function removeTag(action) {
+      const index=history.indexOf(action)
+      if (index<0) return
+      history.splice(index,1)
       const group=groups.get(action.name)
       for (const el of action.added) group.delete(el)
       if (!group.size) {
@@ -239,6 +266,11 @@
         many('[data-tag-filter]').find(el=>el.dataset.tagFilter===action.name).remove()
         if (tag===action.name) tag=''
       }
+    }
+    undo.onclick=()=>{
+      const action=history.at(-1)
+      if (!action) return
+      removeTag(action)
       refresh(t('已撤销添加「'+action.name+'」','Undid tag “'+action.name+'”'))
     }
     const facets=get('[data-facets]')
@@ -314,37 +346,81 @@
       refresh(t('已复制「'+name+'」，共选中 '+selected.size+' 份','Copied '+name+' · '+selected.size+' selected'))
     }
 
-    mobile.addEventListener('change',()=>{page=0;refresh()})
-    refresh()
-    const select = key => {
-      selected.add(find(key))
+    mobile.addEventListener('change',()=>{
+      const note=progress.textContent
+      page=0
       refresh()
+      if (chapters.some(button=>button.hasAttribute('aria-current'))) progress.textContent=note
+    })
+    refresh()
+    const sheet=contactSheet(root,selected,describe)
+    const picks=['flight','letter','pouch','scarf']
+    let exampleTag
+    function begin() {
+      // Replay can undo the sample's tag, never the visitor's own edits.
+      if (exampleTag) removeTag(exampleTag)
+      exampleTag=null
+      sheet.home(true)
+      clear()
+      let name=equipment
+      for(let i=2;groups.has(name);i++) name=equipment+' '+i
+      input.value=name
+      refresh()
+      describe(0,t('先按格式筛出 PNG 图片','Filter the library by PNG format'),'png')
     }
-    const sheet=contactSheet(root,selected)
-    tour(root,[
-      [0,()=>{sheet.home();clear();input.value=equipment;refresh(t('在所有文件夹中筛选 PNG','Filter PNGs across all folders'));progress.textContent=t('筛选 PNG 素材','Find PNGs')}],
-      [1160,()=>filter('format','png')],
-      [1500,()=>select('flight')],
-      [1810,()=>select('letter')],
-      [2120,()=>select('pouch')],
-      [2430,()=>select('scarf')],
-      [3180,()=>applyTag(equipment)],
-      [4420,()=>sheet.start(true)],
-      [4730,()=>sheet.phaseAt(1)],
-      [5210,()=>sheet.phaseAt(2)],
-      [5820,sheet.finish]
-    ],sheet.finish,time=>{if (time>=4420 && time<5210) sheet.type(time-4420)})
+    function selectArt(key) {
+      const target=find(key)
+      page=Math.floor(filtered.indexOf(target)/(mobile.matches?9:10))
+      selected.add(target)
+      refresh()
+      describe(0,t('选出海鹦和三件随身物品','Puffin and accessories')+'  ·  '+selected.size+'/4')
+    }
+    const readAt=11900, readyAt=16100
+    const seek=tour(root,[
+      [0,begin],
+      [2400,()=>{
+        filter('format','png')
+        describe(0,t('找到 '+filtered.length+' 张 PNG，选出海鹦和配件',filtered.length+' PNGs found. Pick the puffin and its gear.'))
+      }],
+      ...picks.map((key,i)=>[3700+i*740,()=>selectArt(key)]),
+      [7100,()=>describe(1,t('给 4 张图一起加上「'+input.value+'」标签','Tag all four images “'+input.value+'”'),'tag')],
+      [8250,()=>{
+        exampleTag=applyTag(input.value,true)
+        describe(1,t('标签已添加，下次可以按标签找图','Tag added. Find these images by tag.'),'group')
+      }],
+      [9600,()=>{
+        filter('tag',input.value)
+        filtered.forEach(card=>selected.add(card))
+        refresh()
+        describe(1,t('按「'+tag+'」找回 4 张图','One tag brings all four images back.'),'group')
+      }],
+      [10900,()=>describe(2,t('把选中的 4 张图交给 AI 排版','Send these four picks to the AI agent.'),'send')],
+      [readAt,()=>sheet.start(true)],
+      [13150,()=>sheet.phaseAt(1)],
+      [14550,()=>sheet.phaseAt(2)],
+      [readyAt,sheet.finish]
+    ],()=>{
+      describe(-1,'')
+      sheet.finish()
+    },time=>{if (time>=readAt && time<13150) sheet.type(time-readAt)})
+    const stops=[6300,10000,15000,readyAt]
+    chapters.forEach((button,i)=>button.onclick=()=>seek(stops[i]))
   }
 
   // Rasterize each thumbnail independently and keep names on a separate
   // layer. The download and the visible proof use the same canvas stack.
-  function contactSheet(root, selected) {
+  function contactSheet(root, selected, describe) {
     const get=selector=>$(root,selector)
     const browse=get('.dam-shelf')
     const panel=get('.dam-folio')
     const libTab=get('[data-shelf-tab]')
     const docTab=get('[data-sheet-tab]')
     const proof=get('.dam-paper canvas')
+    // Keep alpha rounding stable across repeated PSD and PNG readbacks.
+    const pixels=canvas=>canvas.getContext('2d',{willReadFrequently:true})
+    const composite=pixels(proof)
+    const reset=get('[data-reset-positions]')
+    const paper=proof.parentElement
     const brief=get('.dam-result')
     const steps=list(panel,'.dam-trace li')
     const tone=get('[data-sheet-color]')
@@ -354,11 +430,15 @@
     const w=proof.width, h=proof.height
     const instruction=get('.dam-request')
     const defaultPrompt=instruction.textContent
-    let prompt=defaultPrompt
+    let prompt=defaultPrompt, example=false
     let drawing, sources=[], revision=0, dark=false, names=true, phase=0
     let task=0, pending=false
     const paused=()=>{clearTimeout(task);task=0}
-    const lock=flag=>controls.forEach(b=>b.disabled=flag)
+    const lock=flag=>{
+      controls.forEach(b=>b.disabled=flag)
+      reset.disabled=flag || !sources.some(o=>o.dx || o.dy)
+      for (const handle of list(paper,'button')) handle.disabled=flag
+    }
     function page(active) {
       browse.hidden=active
       panel.hidden=!active
@@ -374,7 +454,7 @@
         const canvas=document.createElement('canvas')
         canvas.width=width
         canvas.height=height
-        paint(canvas.getContext('2d'))
+        paint(pixels(canvas))
         children.push({name,left,top,canvas})
       }
       const n=sources.length
@@ -431,11 +511,12 @@
         ctx.fillText('FIELD NOTES    /    01',w-76,82)
         ctx.fillStyle=soft
         ctx.font='500 24px Inter, sans-serif'
-        ctx.fillText(t('云端邮差     素材选集','Windbell Island     •     Asset selection'),w-76,119)
+        ctx.fillText(example?t('云端邮差     角色设定','Sky Post     •     Character sheet')
+          :t('云端邮差     素材选集','Sky Post     •     Asset selection'),w-76,119)
       })
-      sources.forEach(({image,label},i)=>{
+      sources.forEach(({image,label,dx,dy},i)=>{
         const {left,top,width,bh}=positions[i]
-        plane(label,left,top,width,bh,ctx=>{
+        plane(label,left+dx,top+dy,width,bh,ctx=>{
           ctx.imageSmoothingQuality='high'
           ctx.drawImage(image,0,0,width,bh)
         })
@@ -469,21 +550,94 @@
     }
     function draw() {
       if (!drawing) return
-      const ctx=proof.getContext('2d')
-      ctx.clearRect(0,0,w,h)
-      const limit=phase>=3?drawing.children.length:phase<2?1:1+sources.length
-      for(const {canvas,left,top} of drawing.children.slice(0,limit)) ctx.drawImage(canvas,left,top)
+      composite.clearRect(0,0,w,h)
+      const limit=phase>=3?drawing.children.length:phase===2?1+sources.length:phase+1
+      for(const {canvas,left,top} of drawing.children.slice(0,limit)) composite.drawImage(canvas,left,top)
+    }
+    // Handles sit outside the pixels. The preview and PSD share each layer's
+    // position in document coordinates even after a resize or a paper change.
+    function addHandle(source,index) {
+      const handle=document.createElement('button')
+      const layer=()=>drawing.children[index+1]
+      const {width,height}=layer().canvas
+      const x=layer().left, y=layer().top
+      handle.type='button'
+      handle.title=t('拖动或用方向键移动 ','Drag or use arrow keys to move ')+source.label
+      handle.setAttribute('aria-label',handle.title)
+      handle.style.width=(width/w*100)+'%'
+      handle.style.height=(height/h*100)+'%'
+      function place(left,top) {
+        const item=layer()
+        item.left=Math.max(0,Math.min(w-width,Math.round(left)))
+        item.top=Math.max(0,Math.min(h-height,Math.round(top)))
+        source.dx=item.left-x
+        source.dy=item.top-y
+        handle.style.left=(item.left/w*100)+'%'
+        handle.style.top=(item.top/h*100)+'%'
+      }
+      function move(left,top) {
+        place(left,top)
+        draw()
+        reset.disabled=!sources.some(o=>o.dx || o.dy)
+        progressNote()
+      }
+      function progressNote() {
+        get('.dam-action-note').textContent=source.label+'  ·  X '+layer().left+'   Y '+layer().top
+      }
+      let drag
+      handle.onpointerdown=event=>{
+        if (!event.isPrimary || event.button!==0) return
+        const rect=proof.getBoundingClientRect()
+        drag={id:event.pointerId, startX:event.clientX, startY:event.clientY,
+          left:layer().left,top:layer().top,sx:w/rect.width,sy:h/rect.height}
+        handle.setPointerCapture(event.pointerId)
+        progressNote()
+      }
+      handle.onpointermove=event=>{
+        if (drag?.id!==event.pointerId) return
+        move(drag.left+(event.clientX-drag.startX)*drag.sx, drag.top+(event.clientY-drag.startY)*drag.sy)
+      }
+      handle.onpointercancel=event=>{
+        if (drag?.id===event.pointerId) move(drag.left,drag.top)
+      }
+      handle.onlostpointercapture=()=>{drag=null}
+      handle.onkeydown=event=>{
+        const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[event.key]
+        if (!delta) return
+        event.preventDefault()
+        const unit=event.shiftKey?10:1
+        move(layer().left+delta[0]*unit,layer().top+delta[1]*unit)
+      }
+      place(x,y)
+      source.reset=()=>place(x,y)
+      paper.append(handle)
+    }
+    reset.onclick=()=>{
+      sources.forEach(source=>source.reset())
+      draw()
+      reset.disabled=true
+      describe(3,t('已还原所有图片的位置','All images are back in place.'))
+    }
+    function ready() {
+      if (!drawing || phase!==3 || panel.hidden) return
+      brief.textContent=t('每张图单独一层。下载 PSD 后还能继续编辑。','Each image has its own layer. Save the PSD to keep editing.')
+      describe(3,example?t('试试单独拖动邮包','Try dragging the bag.'):t('拖动图片调整位置','Drag an image to move it.'))
+      if (!paper.querySelector('button')) sources.forEach(addHandle)
+      lock(false)
     }
     function phaseAt(step) {
       if (step<=phase || (panel.hidden && step<3)) return
       phase=step
       steps.forEach((li,i)=>li.hidden=i>=step)
-      if (step===3) {
+      if (step===1) {
         instruction.textContent=prompt
-        if (drawing) {
-          brief.textContent=t('排好了。可以换底色、隐藏文件名，或下载分层 PSD。','Ready. Change the paper, hide the labels or save the layered PSD.')
-          lock(false)
-        }
+        describe(2,t('先放入第一张图','Place the first image.'))
+      } else if (step===2) {
+        describe(2,t('排好图片，再标注文件名','Arrange and label.'))
+        brief.textContent=t('图片已排好，下一步标注文件名。','Layout ready. Next, add file names.')
+      } else if (step===3) {
+        instruction.textContent=prompt
+        ready()
       }
       draw()
     }
@@ -498,13 +652,17 @@
       draw()
     }
     function type(time) {
-      instruction.textContent=prompt.slice(0,Math.ceil(prompt.length*Math.min(1,time/320)))
+      instruction.textContent=prompt.slice(0,Math.ceil(prompt.length*Math.min(1,time/570)))
     }
     function start(automatic=false) {
       if (!selected.size) return
       paused()
       const token=++revision
+      example=automatic
+      docTab.lastChild.textContent=example?t('角色设定.psd','Character.psd'):t('素材选集.psd','Selection.psd')
+      for (const handle of list(paper,'button')) handle.remove()
       sources=[...selected].map(el=>({
+        dx:0,dy:0,
         image:$(el,'.dam-thumb img'),
         label:$(el,'b').textContent+'.'+el.dataset.filetype
       }))
@@ -519,21 +677,21 @@
         rest.textContent='+'+(sources.length-5)
         thumbs.append(rest)
       }
-      prompt=sources.length===4
-        ? t('第一张做主图，另外三件放在右边。标好文件名，各留一层。','Put the first asset on the left and the other three on the right. Keep names and layers separate.')
+      prompt=automatic
+        ? t('做一页角色设定。海鹦放左边，信、邮包和围巾放右边，每张图单独一层。','Puffin on the left, letter, bag and scarf on the right. One layer per image.')
         : defaultPrompt
       page(true)
+      describe(2,t('读取选中的 '+sources.length+' 张图','Reading selection…'))
       dark=false
       names=true
       drawing=null
       phase=0
       for(const li of steps) li.hidden=true
       updateControls()
-      $(steps[0],'small').textContent=sources.length+t(' 份素材',' assets')
+      $(steps[0],'small').textContent=sources.length+t(' 份素材',sources.length===1?' asset':' assets')
       $(steps[1],'small').textContent=w+' × '+h
       lock(true)
-      const ctx=proof.getContext('2d')
-      ctx.clearRect(0,0,w,h)
+      composite.clearRect(0,0,w,h)
       brief.textContent=t('正在排版…','Creating the layout…')
       let typed=0
       function stream(){
@@ -551,20 +709,27 @@
         if (token!==revision) return
         pending=false
         refresh()
-        if (phase===3) {
-          brief.textContent=t('排好了。可以换底色、隐藏文件名，或下载分层 PSD。','Ready. Change the paper, hide the labels or save the layered PSD.')
-          lock(false)
-        }
+        ready()
       }).catch(()=>{
         if(token!==revision)return
         pending=false
+        describe(-1,t('未能载入素材','Could not load the images.'))
         brief.textContent=t('预览载入失败，请返回资产库重新选择。','A preview failed to load. Return to the library and try again.')
       })
     }
     const finish=()=>{paused();if(sources.length) phaseAt(3)}
-    const home=()=>{finish();page(false)}
-    get('[data-choose-again]').onclick=libTab.onclick=home
-    docTab.onclick=()=>{finish();page(true)}
+    function home(replay=false) {
+      if (replay) {
+        paused()
+        revision++
+        sources=[]
+        drawing=null
+      } else finish()
+      page(false)
+      describe(-1,t('选好图片，交给 Agent 排版','Pick images to lay out with AI.'))
+    }
+    get('[data-choose-again]').onclick=libTab.onclick=()=>home()
+    docTab.onclick=()=>{finish();page(true);ready()}
     get('[data-to-agent]').onclick=()=>{
       start()
       if (reduced.matches) finish()
@@ -586,7 +751,7 @@
           new Blob([(await import(document.querySelector('#formats').dataset.writer)).encode(doc)],{type:'image/vnd.adobe.photoshop'})
         if (!content || token!==revision) return
         const link=document.createElement('a')
-        link.download='Sky-Post-Selection.'+format
+        link.download=(example?'Sky-Post-Character.':'Sky-Post-Selection.')+format
         link.href=URL.createObjectURL(content)
         link.click()
         setTimeout(()=>URL.revokeObjectURL(link.href),30000)

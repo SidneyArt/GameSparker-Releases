@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fafaf8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>SparkCrate — Digital Asset Management and AI Creation</title>
+<title>SparkCrate — Digital Asset Management with a Creative AI Agent</title>
 <meta name="description" content="Organize images, video, layered artwork and 3D models locally. Find clips by image, compare revisions and use AI agents to turn selected assets into editable work.">
 <link rel="canonical" href="https://sparkcrate.app/">
 <link rel="alternate" hreflang="en" href="https://sparkcrate.app/">
 <link rel="alternate" hreflang="zh-CN" href="https://sparkcrate.app/zh/">
 <link rel="alternate" hreflang="x-default" href="https://sparkcrate.app/">
 <meta property="og:site_name" content="SparkCrate">
-<meta property="og:title" content="SparkCrate — Digital Asset Management and AI Creation">
+<meta property="og:title" content="SparkCrate — Digital Asset Management with a Creative AI Agent">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sparkcrate.app/">
 <meta property="og:locale" content="en_US">
@@ -36,8 +36,8 @@
 <script defer src="/assets/objects.js?v=42c6e953c3"></script>
 <script defer src="/assets/bench.js?v=1416602697"></script>
 <script defer src="/assets/modules.js?v=4800717c36"></script>
-<link rel="stylesheet" href="/assets/library.css?v=04af0f86da">
-<script defer src="/assets/library.js?v=d5700db102"></script>
+<link rel="stylesheet" href="/assets/library.css?v=7769bbd930">
+<script defer src="/assets/library.js?v=ab9881fc0e"></script>
 </head>
 <body class="homepage">
 <script>try{const v=localStorage.getItem('gs-guide-theme');document.body.classList.toggle('reading-light',v?v==='light':true)}catch{document.body.classList.add('reading-light')}</script>
@@ -55,25 +55,35 @@
 <main id="main">
 <section class="intro wrap" aria-labelledby="headline">
   <div class="pitch">
-    <h1 id="headline">Your asset library,<wbr> with an <em>AI<svg aria-hidden="true" viewBox="0 0 119 18" preserveAspectRatio="none" fill="currentColor"><path d="M1 13 Q50 -1 110 4 Q123 7 116 9 Q58 6 7 16Z"/><path d="M35 15 Q75 8 99 12 L101 14 Q72 13 35 17Z"/></svg></em> agent</h1>
-    <p><span>Manage images, video, PSDs and 3D models locally. Find files by image or description.</span> <span>Let an agent lay out a PSD or cut a video. Keep editing the same layers and timeline.</span></p>
+    <h1 id="headline">Manage digital assets. <span>Create with <em>AI<svg aria-hidden="true" viewBox="0 0 119 18" preserveAspectRatio="none" fill="currentColor"><path d="M1 13 Q50 -1 110 4 Q123 7 116 9 Q58 6 7 16Z"/><path d="M35 15 Q75 8 99 12 L101 14 Q72 13 35 17Z"/></svg></em>.</span></h1>
+    <p><span>Organize your files by project. Find images with a few words or video clips with a screenshot.</span> <span>Let an AI agent turn your picks into a layered PSD or a video cut you can keep editing.</span></p>
     <div class="launch"><a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.19/SparkCrate-Setup-0.2.19.exe"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 17 17" fill="currentColor"><path d="M0 0h8v8H0zM9 0h8v8H9zM0 9h8v8H0zM9 9h8v8H9z"/></svg>Download for Windows</a>
       <a href="#workspace" class="try-dam">Try the agent<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
       <div class="release-line"><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.19" data-version>v0.2.19</a><span>Windows x64</span></div>
     </div>
   </div>
   <section class="catalogue" id="library" aria-labelledby="library-title" data-tour-demo>
-    <h2 id="library-title" class="dam-sr">Library · filtering, batch tagging and layout with an agent</h2>
+    <div class="dam-guide">
+      <h2 id="library-title">A character sheet from 4 images</h2>
+      <div class="dam-steps" role="group" aria-label="Jump to a demo step and pause">
+        <button type="button" data-tour-step="0" aria-current="step"><span>1</span>Select</button>
+        <button type="button" data-tour-step="1"><span>2</span>Tag</button>
+        <button type="button" data-tour-step="2"><span>3</span>AI layout</button>
+        <button type="button" data-tour-step="3"><span>4</span>Edit layers</button>
+      </div>
+      <button type="button" class="run-tour" data-tour-run aria-label="Play demo"><span class="run-play"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></svg></span><span class="run-pause"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14"/></svg></span><span class="run-again"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.6 10a8.5 8.5 0 1 1 1.6 7"/></svg></span><span data-tour-label>Play demo</span></button>
+    </div>
     <div class="library-shell dam-surface">
     <div class="dam-top">
       <img class="dam-brand" width="22" height="22" src="/assets/mark.svg?v=a0ebf466b6" alt="">
       <button class="dam-tab" data-shelf-tab type="button" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>Library</button>
-      <button class="dam-tab" data-sheet-tab type="button" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Selection.psd</button>
+      <button class="dam-tab" data-sheet-tab type="button" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Character.psd</button>
       <span class="dam-project"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg>Sky Post</span>
-      <button type="button" class="dam-borrow" data-bring aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v5M3 5v14l2-8h17l-2 8H3"/></svg><span>Import from project</span></button>
-      <span class="dam-action-note" aria-hidden="true"></span>
-      <label class="dam-field"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10.5a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 1 1 13.5 0Zm-2 5 5.5 5.5"/></svg><input data-dam-q type="search" autocomplete="off" placeholder="File or tag" aria-label="Search files and tags"></label>
-      <button type="button" class="run-tour " data-tour-run aria-label="Play demo"><span class="run-play"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></svg></span><span class="run-pause"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14"/></svg></span><span class="run-again"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.6 10a8.5 8.5 0 1 1 1.6 7"/></svg></span><span data-tour-label>Play demo</span></button>
+      <span class="dam-action-note" role="status" aria-atomic="true"></span>
+      <div class="dam-tools">
+        <label class="dam-field"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10.5a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 1 1 13.5 0Zm-2 5 5.5 5.5"/></svg><input data-dam-q type="search" autocomplete="off" placeholder="File or tag" aria-label="Search files and tags"></label>
+        <button type="button" class="dam-borrow" data-bring aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v5M3 5v14l2-8h17l-2 8H3"/></svg><span>Import from project</span></button>
+      </div>
     </div>
     <div class="dam-shelf" data-tour-start>
     <div class="dam-body">
@@ -240,17 +250,18 @@
         <div class="dam-sources"></div>
         <ol class="dam-trace">
           <li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Read selection</span><small></small></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Arrange and label</span><small></small></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Create PSD</span><small></small></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Arrange images</span><small></small></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Label and layer</span><small></small></li>
         </ol>
         <div class="dam-result" role="status"></div>
         <button type="button" data-choose-again><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11a6 6 0 0 1 0 12h-3M10 4l-6 6 6 6"/></svg>Choose other assets</button>
       </div>
       <div class="dam-proof">
-        <div class="dam-paper"><canvas width="1600" height="1000" aria-label="Preview of the layered reference sheet"></canvas></div>
+        <div class="dam-paper"><div class="dam-page"><canvas width="1600" height="1000" aria-label="Layered preview with movable images"></canvas></div></div>
         <div class="proof-controls">
           <button type="button" data-sheet-color><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 1 1 0 7M4 4v6h6"/></svg><span>Dark paper</span></button>
           <button type="button" data-sheet-names aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0Zm13 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/></svg>Labels</button>
+          <button type="button" data-reset-positions aria-label="Reset layer positions" title="Reset layer positions" disabled><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.6 10a8.5 8.5 0 1 1 1.6 7"/></svg><span>Reset</span></button>
           <button type="button" data-save-sheet="png"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>PNG</button>
           <button type="button" data-save-sheet="psd" class="dam-fill"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>PSD</button>
         </div>
@@ -304,7 +315,7 @@
     <button type="button" data-dam-copy class="dam-fill"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>Copy to project</button>
   </footer>
 </dialog>
-    <div class="dam-legend"><span>Filter by color, type or tag. Make a layered PSD from your selected previews.</span><span>Preset actions · No sign-in</span></div>
+    <div class="dam-legend"><span>Pick your own assets and choose “Lay out with AI” to make a layered PSD from their previews.</span><span>Preset actions · No sign-in</span></div>
   </section>
   <div class="credits" role="group" aria-label="Supported agents, models and creative tools">
     <div class="marquee"><div class="scroll-row"><div><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div><div aria-hidden="true"><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div></div></div>
