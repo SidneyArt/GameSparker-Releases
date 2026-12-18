@@ -36,8 +36,8 @@
 <script defer src="/assets/objects.js?v=42c6e953c3"></script>
 <script defer src="/assets/bench.js?v=1416602697"></script>
 <script defer src="/assets/modules.js?v=4800717c36"></script>
-<link rel="stylesheet" href="/assets/library.css?v=7769bbd930">
-<script defer src="/assets/library.js?v=ab9881fc0e"></script>
+<link rel="stylesheet" href="/assets/library.css?v=fb3716048d">
+<script defer src="/assets/library.js?v=8f67e8fad9"></script>
 </head>
 <body class="homepage">
 <script>try{const v=localStorage.getItem('gs-guide-theme');document.body.classList.toggle('reading-light',v?v==='light':true)}catch{document.body.classList.add('reading-light')}</script>
@@ -64,211 +64,278 @@
   </div>
   <section class="catalogue" id="library" aria-labelledby="library-title" data-tour-demo>
     <div class="dam-guide">
-      <h2 id="library-title">A character sheet from 4 images</h2>
+      <div class="dam-task"><h2 id="library-title">A character sheet from 4 images</h2><span class="dam-action-note" role="status" aria-atomic="true"></span></div>
       <div class="dam-steps" role="group" aria-label="Jump to a demo step and pause">
-        <button type="button" data-tour-step="0" aria-current="step"><span>1</span>Select</button>
-        <button type="button" data-tour-step="1"><span>2</span>Tag</button>
-        <button type="button" data-tour-step="2"><span>3</span>AI layout</button>
-        <button type="button" data-tour-step="3"><span>4</span>Edit layers</button>
+        <button type="button" data-tour-step="0" aria-current="step"><span>1</span>Filter</button>
+        <button type="button" data-tour-step="1"><span>2</span>Attach</button>
+        <button type="button" data-tour-step="2"><span>3</span>Send</button>
+        <button type="button" data-tour-step="3"><span>4</span>Edit PSD</button>
       </div>
       <button type="button" class="run-tour" data-tour-run aria-label="Play demo"><span class="run-play"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8z"/></svg></span><span class="run-pause"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14"/></svg></span><span class="run-again"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.6 10a8.5 8.5 0 1 1 1.6 7"/></svg></span><span data-tour-label>Play demo</span></button>
     </div>
-    <div class="library-shell dam-surface">
-    <div class="dam-top">
-      <img class="dam-brand" width="22" height="22" src="/assets/mark.svg?v=a0ebf466b6" alt="">
-      <button class="dam-tab" data-shelf-tab type="button" aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>Library</button>
-      <button class="dam-tab" data-sheet-tab type="button" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Character.psd</button>
-      <span class="dam-project"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg>Sky Post</span>
-      <span class="dam-action-note" role="status" aria-atomic="true"></span>
-      <div class="dam-tools">
-        <label class="dam-field"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10.5a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 1 1 13.5 0Zm-2 5 5.5 5.5"/></svg><input data-dam-q type="search" autocomplete="off" placeholder="File or tag" aria-label="Search files and tags"></label>
-        <button type="button" class="dam-borrow" data-bring aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v5M3 5v14l2-8h17l-2 8H3"/></svg><span>Import from project</span></button>
+    <div class="library-shell dam-surface" data-area="files">
+      <div class="dam-rail" aria-hidden="true">
+        <img width="20" height="20" src="/assets/mark.svg?v=a0ebf466b6" alt="">
+        <img src="/media/tour/rail-sky-post.webp?v=c38e474eb8" alt="" width="30" height="30" title="Sky Post">
       </div>
-    </div>
-    <div class="dam-shelf" data-tour-start>
-    <div class="dam-body">
-      <div class="dam-dir-switch">
-      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg><select aria-label="Filter by folder or tag" data-facets></select>
-      <button type="button" data-dam-all>Clear filters</button>
-    </div>
-      <div class="dam-folders" role="group" aria-label="Filter by folder">
-        <button type="button" data-dam-dir="all" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg><span>All assets</span><small></small></button>
+      <aside class="dam-agent" aria-label="Agent chat">
+        <div class="dam-bar"><strong><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a3 3 0 0 1 3-3Zm5 0V3H9m0 9v2m6-2v2M2 12v3m20-3v3"/></svg>Agent</strong><small>Preset demo</small></div>
+        <div class="dam-session"><img width="20" height="20" src="/assets/mark.svg?v=a0ebf466b6" alt=""><span data-session-label>Draft · Character sheet</span></div>
+        <div class="dam-welcome"><img width="20" height="20" src="/assets/mark.svg?v=a0ebf466b6" alt=""><span>Drag assets here from the library</span></div>
+        <div class="dam-chat" hidden>
+          <div class="dam-message"><div class="dam-sources"></div><p class="dam-request"></p></div>
+          <div class="dam-reply"><img width="20" height="20" src="/assets/mark.svg?v=a0ebf466b6" alt=""><strong>SparkCrate</strong></div>
+          <ol class="dam-trace">
+            <li hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>Read asset previews</span><small></small></li>
+            <li hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>Arrange images</span><small></small></li>
+            <li hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span>Save layered file</span><small></small></li>
+          </ol>
+          <p class="dam-result" role="status"></p>
+          <div class="dam-delivery" hidden>
+            <button type="button" data-open-sheet>
+              <canvas width="112" height="70" aria-hidden="true"></canvas>
+              <span><strong></strong><small>Sky Post</small></span>
+            </button>
+            <button type="button" data-locate-sheet title="Show in library" aria-label="Show in library"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19H3V5h7l2 2h9v5m-2 2a3 3 0 1 1-6 0 3 3 0 1 1 6 0zm-1 2 4 5"/></svg></button>
+          </div>
+        </div>
+        <div class="dam-composer">
+          <div class="dam-refs" aria-label="Attached images"></div>
+          <p class="dam-draft"></p>
+          <div class="dam-compose-tools">
+            <button type="button" data-add-ref aria-expanded="false" title="Add a reference" aria-label="Add a reference"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <div class="dam-popup dam-add-menu" hidden>
+              <button type="button" data-reference-current><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-6 5 5 3-3 5 5M15 8h.1"/></svg>Reference selected asset</button>
+              <button type="button" class="dam-borrow" data-bring aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v5M3 5v14l2-8h17l-2 8H3"/></svg><span>Import from project</span></button>
+            </div>
+            <span><img width="20" height="20" src="/assets/mark.svg?v=a0ebf466b6" alt="">SparkCrate</span>
+            <button type="button" data-send-draft disabled title="Send preset request" aria-label="Send preset request"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+          </div>
+        </div>
+      </aside>
+      <div class="dam-main">
+        <div class="dam-bar">
+          <button type="button" data-shelf-tab aria-pressed="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-6 5 5 3-3 5 5M15 8h.1"/></svg>Library</button>
+          <span class="dam-project"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h7l2 2h9v12H3z"/></svg>Sky Post</span>
+          <button type="button" data-details aria-expanded="false" title="Asset details" aria-label="Asset details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM15 4v16M18 8h.1M18 11h.1"/></svg></button>
+        </div>
+        <div class="dam-shelf" data-tour-start>
+          <nav class="dam-folders" aria-label="Filter by folder">
+            <button type="button" data-dam-dir="all" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg><span>All assets</span><small></small></button>
 <button type="button" data-dam-dir="stars" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg><span>Favorites</span><small></small></button>
-<h3>Folders</h3><button type="button" data-dam-dir="f0" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg><span>Character</span><small></small></button>
+<h3><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h7l2 2h9v12H3z"/></svg>Sky Post</h3><button type="button" data-dam-dir="f0" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg><span>Character</span><small></small></button>
 <button type="button" data-dam-dir="f1" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg><span>Scenes</span><small></small></button>
 <button type="button" data-dam-dir="f2" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg><span>Figurine</span><small></small></button>
 <button type="button" data-dam-dir="f3" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg><span>Book</span><small></small></button>
 <button type="button" data-dam-dir="f4" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg><span>Artwork</span><small></small></button>
         <button type="button" hidden data-dam-dir="borrow" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v12H3z"/></svg><span>Imported</span><small></small></button>
-        <h3>Tags</h3>
-        <div class="dam-tags"></div>
-      </div>
-      <div class="dam-files">
-        <div class="dam-filter">
-          <div class="dam-color" role="group" aria-label="Filter by color">
+          </nav>
+          <div class="dam-files">
+            <div class="dam-filebar">
+              <div class="dam-dir-switch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h7l2 2h9v12H3z"/></svg><select aria-label="Choose folder" data-facets></select></div>
+              <span class="dam-location"></span><span data-dam-count></span>
+              <label class="dam-field"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10.5a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 1 1 13.5 0Zm-2 5 5.5 5.5"/></svg><input data-dam-q type="search" autocomplete="off" placeholder="File or tag" aria-label="Search files and tags"></label>
+            </div>
+            <div class="dam-filter">
+              <div class="dam-tool"><button type="button" data-tool="color" aria-expanded="false"><i></i>Color<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div class="dam-popup" data-options="color" hidden><div class="dam-color" role="group" aria-label="Filter by color">
             <button type="button" data-dam-col="red" title="Red" aria-label="Red" aria-pressed="false"><i style="background:#db5339"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></button>
 <button type="button" data-dam-col="gold" title="Yellow" aria-label="Yellow" aria-pressed="false"><i style="background:#e3aa36"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></button>
 <button type="button" data-dam-col="blue" title="Blue" aria-label="Blue" aria-pressed="false"><i style="background:#3d83ad"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></button>
-          </div>
-          <div class="dam-type" role="group" aria-label="Filter by format">
+          </div></div></div>
+              <div class="dam-tool"><button type="button" data-tool="tag" aria-expanded="false">Tags<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div class="dam-popup" data-options="tag" hidden><div class="dam-tags"></div></div></div>
+              <div class="dam-tool"><button type="button" data-tool="format" aria-expanded="false">Format<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div class="dam-popup" data-options="format" hidden><div class="dam-type" role="group" aria-label="Filter by format">
             <button type="button" data-dam-ext="png" aria-pressed="false">PNG</button>
 <button type="button" data-dam-ext="webp" aria-pressed="false">WebP</button>
 <button type="button" data-dam-ext="psd" aria-pressed="false">PSD</button>
 <button type="button" data-dam-ext="glb" aria-pressed="false">GLB</button>
 <button type="button" data-dam-ext="mp4" aria-pressed="false">MP4</button>
-          </div>
-          <button type="button" data-dam-all>Clear filters</button>
-        </div>
-        <div class="dam-thumbs">
+          </div></div></div>
+              <button type="button" data-dam-all>Clear filters</button>
+            </div>
+            <div class="dam-match" hidden>
+              <span class="dam-state" role="status"></span>
+              <button type="button" data-dam-select hidden>Clear selection</button>
+            </div>
+            <div class="dam-thumbs">
           <div class="dam-item" data-art-id="flight" data-filetype="png" data-catalogue="f0" data-tones="red blue">
             <button type="button" data-dam-mark aria-label="Cruising · PNG" title="Character / Cruising.png · 221 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/flight.webp?v=ca0581e979" alt="" loading="lazy" decoding="async" ><small>PNG</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/flight.webp?v=ca0581e979" alt="" loading="lazy" decoding="async" ><small>PNG</small></span>
               <span class="dam-title"><b>Cruising</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Cruising"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="sun" data-filetype="webp" data-catalogue="f1" data-tones="gold red">
             <button type="button" data-dam-mark aria-label="South Post · WebP" title="Scenes / South Post.webp · 190 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/sun.webp?v=e75ec53729" alt="" loading="lazy" decoding="async" ><small>WebP</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/sun.webp?v=e75ec53729" alt="" loading="lazy" decoding="async" ><small>WebP</small></span>
               <span class="dam-title"><b>South Post</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite South Post"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="letter" data-filetype="png" data-catalogue="f0" data-tones="red gold">
             <button type="button" data-dam-mark aria-label="Sealed letter · PNG" title="Character / Sealed letter.png · 176 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/letter.webp?v=96a115602e" alt="" loading="lazy" decoding="async" ><small>PNG</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/letter.webp?v=96a115602e" alt="" loading="lazy" decoding="async" ><small>PNG</small></span>
               <span class="dam-title"><b>Sealed letter</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Sealed letter"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="story" data-filetype="psd" data-catalogue="f3" data-tones="blue red gold">
             <button type="button" data-dam-mark aria-label="A lift · PSD" title="Book / A lift.psd · 7.2 MB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/story.webp?v=a98bd91b8a" alt="" loading="lazy" decoding="async" ><small>PSD</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/story.webp?v=a98bd91b8a" alt="" loading="lazy" decoding="async" ><small>PSD</small></span>
               <span class="dam-title"><b>A lift</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite A lift"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="model" data-filetype="glb" data-catalogue="f2" data-tones="red blue">
             <button type="button" data-dam-mark aria-label="Windbell Island · GLB" title="Figurine / Windbell Island.glb · 17.4 MB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/model.webp?v=a47e063dd2" alt="" loading="lazy" decoding="async" ><small>GLB</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/model.webp?v=a47e063dd2" alt="" loading="lazy" decoding="async" ><small>GLB</small></span>
               <span class="dam-title"><b>Windbell Island</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Windbell Island"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="wave" data-filetype="png" data-catalogue="f1" data-tones="blue">
             <button type="button" data-dam-mark aria-label="Whale · PNG" title="Scenes / Whale.png · 879 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/wave.webp?v=27e34d54e1" alt="" loading="lazy" decoding="async" ><small>PNG</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/wave.webp?v=27e34d54e1" alt="" loading="lazy" decoding="async" ><small>PNG</small></span>
               <span class="dam-title"><b>Whale</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Whale"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="winds" data-filetype="webp" data-catalogue="f1" data-tones="blue">
             <button type="button" data-dam-mark aria-label="Storm · WebP" title="Scenes / Storm.webp · 213 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/winds.webp?v=63008b3c83" alt="" loading="lazy" decoding="async" ><small>WebP</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/winds.webp?v=63008b3c83" alt="" loading="lazy" decoding="async" ><small>WebP</small></span>
               <span class="dam-title"><b>Storm</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Storm"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="pouch" data-filetype="png" data-catalogue="f0" data-tones="gold">
             <button type="button" data-dam-mark aria-label="Mailbag · PNG" title="Character / Mailbag.png · 168 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/pouch.webp?v=5d873810c5" alt="" loading="lazy" decoding="async" ><small>PNG</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/pouch.webp?v=5d873810c5" alt="" loading="lazy" decoding="async" ><small>PNG</small></span>
               <span class="dam-title"><b>Mailbag</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Mailbag"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="plan" data-filetype="webp" data-catalogue="f4" data-tones="red gold blue">
             <button type="button" data-dam-mark aria-label="Turnaround · WebP" title="Artwork / Turnaround.webp · 326 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/plan.webp?v=f04a434dd1" alt="" loading="lazy" decoding="async" ><small>WebP</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/plan.webp?v=f04a434dd1" alt="" loading="lazy" decoding="async" ><small>WebP</small></span>
               <span class="dam-title"><b>Turnaround</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Turnaround"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="scarf" data-filetype="png" data-catalogue="f0" data-tones="red">
             <button type="button" data-dam-mark aria-label="Scarf · PNG" title="Character / Scarf.png · 139 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/scarf.webp?v=363602bd34" alt="" loading="lazy" decoding="async" ><small>PNG</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/scarf.webp?v=363602bd34" alt="" loading="lazy" decoding="async" ><small>PNG</small></span>
               <span class="dam-title"><b>Scarf</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Scarf"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="tower" data-filetype="png" data-catalogue="f0" data-tones="gold red">
             <button type="button" data-dam-mark aria-label="Lighthouse · PNG" title="Character / Lighthouse.png · 202 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/tower.webp?v=4f1ff14d8e" alt="" loading="lazy" decoding="async" ><small>PNG</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/tower.webp?v=4f1ff14d8e" alt="" loading="lazy" decoding="async" ><small>PNG</small></span>
               <span class="dam-title"><b>Lighthouse</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Lighthouse"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="turn" data-filetype="mp4" data-catalogue="f2" data-tones="blue red">
             <button type="button" data-dam-mark aria-label="Turntable · MP4" title="Figurine / Turntable.mp4 · 3.7 MB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/turn.webp?v=df94d54c17" alt="" loading="lazy" decoding="async" ><small>MP4</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/turn.webp?v=df94d54c17" alt="" loading="lazy" decoding="async" ><small>MP4</small></span>
               <span class="dam-title"><b>Turntable</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Turntable"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="coast" data-filetype="webp" data-catalogue="f4" data-tones="blue red">
             <button type="button" data-dam-mark aria-label="Night flight · WebP" title="Artwork / Night flight.webp · 514 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/coast.webp?v=603d8be453" alt="" loading="lazy" decoding="async" ><small>WebP</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/coast.webp?v=603d8be453" alt="" loading="lazy" decoding="async" ><small>WebP</small></span>
               <span class="dam-title"><b>Night flight</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Night flight"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="dive" data-filetype="png" data-catalogue="f0" data-tones="blue red">
             <button type="button" data-dam-mark aria-label="Diving · PNG" title="Character / Diving.png · 237 KB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/dive.webp?v=c6cd2ead12" alt="" loading="lazy" decoding="async" ><small>PNG</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/dive.webp?v=c6cd2ead12" alt="" loading="lazy" decoding="async" ><small>PNG</small></span>
               <span class="dam-title"><b>Diving</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Diving"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
 <div class="dam-item" data-art-id="grandpa" data-filetype="psd" data-catalogue="f3" data-tones="gold red">
             <button type="button" data-dam-mark aria-label="Our turn · PSD" title="Book / Our turn.psd · 7.2 MB" aria-pressed="false">
-              <span class="dam-thumb"><img src="/media/library/grandpa.webp?v=a898017658" alt="" loading="lazy" decoding="async" ><small>PSD</small><i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></i></span>
+              <span class="dam-thumb"><img draggable="false" src="/media/library/grandpa.webp?v=a898017658" alt="" loading="lazy" decoding="async" ><small>PSD</small></span>
               <span class="dam-title"><b>Our turn</b><span class="dam-tagged" hidden><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg></span></span>
             </button>
+            <button type="button" data-dam-toggle aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
             <button type="button" class="dam-star" aria-pressed="false" aria-label="Favorite Our turn"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.25 6.9 1-5 4.87L18.18 21 12 17.76 5.82 21 7 14.12 2 9.25l6.9-1Z"/></svg></button>
           </div>
           <div class="dam-no" hidden><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10.5a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 1 1 13.5 0Zm-2 5 5.5 5.5"/></svg><p>No matches</p><button type="button" data-dam-clear>Show all assets</button></div>
         </div>
-        <div class="dam-match">
-          <span data-dam-count></span>
-          <button type="button" data-dam-select>Select all</button>
-          <div class="dam-pages" hidden><button type="button" data-dam-prev aria-label="Previous page"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><span></span><button type="button" data-dam-next aria-label="Next page"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+          </div>
+          <aside class="dam-details" hidden>
+            <div class="dam-detail-title"><strong>Asset details</strong><button type="button" data-close-details title="Close details" aria-label="Close details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+            <p data-selection-note></p>
+            <div class="dam-single" hidden>
+              <img alt=""><strong></strong><span></span>
+              <button type="button" data-reference-one><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-6 3-3 3a3.5 3.5 0 0 0 5 5l4-4m2-4 3-3a3.5 3.5 0 0 0-5-5l-4 4"/></svg>Reference in Agent</button>
+              <button type="button" data-preview-result hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Preview asset</button>
+            </div>
+            <form data-dam-form hidden>
+              <strong>Edit tags in bulk</strong>
+              <select data-dam-tag aria-label="Choose a project tag"></select>
+              <button type="submit">Add to selection</button>
+              <button type="button" data-remove-tag>Remove from selection</button>
+              <small role="status"></small>
+              <button type="button" data-dam-undo hidden>Undo last tag change</button>
+            </form>
+          </aside>
+        </div>
+        <div class="dam-folio" hidden>
+          <div class="dam-doc-tools">
+            <button type="button" data-choose-again><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Back to library</button>
+            <b data-doc-name></b>
+            <button type="button" data-save-sheet="png"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>PNG</button>
+            <button type="button" data-save-sheet="psd" class="dam-fill"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>PSD</button>
+          </div>
+          <div class="dam-proof">
+            <div class="dam-paper">
+              <div class="dam-page"><canvas width="1600" height="1000" aria-label="Layered preview with draggable artwork"></canvas></div>
+              <div class="dam-fit"><span>PSD · 1600 × 1000 px</span><button type="button" data-reset-positions aria-label="Reset layer positions" title="Reset layer positions" disabled><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.6 10a8.5 8.5 0 1 1 1.6 7"/></svg><span>Reset</span></button></div>
+            </div>
+            <div class="dam-layers">
+              <div class="dam-layer-title"><strong>Asset details</strong><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></svg>Edit</span></div>
+              <div class="dam-layer-caption">Layers</div>
+              <div class="dam-layer-list"></div>
+              <div class="dam-position">
+                <strong>Position</strong>
+                <label>X<input data-offset="left" type="number" min="0" step="1"></label>
+                <label>Y<input data-offset="top" type="number" min="0" step="1"></label>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      <div class="dam-drag" hidden aria-hidden="true"><span></span><b></b><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l15 7-7 2-2 7zM12 12l7 7"/></svg></div>
+      <template data-icons><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8l9 9-8 8-9-9zM8 8h.5"/></svg></template>
     </div>
-    <div class="dam-actions">
-      <span class="dam-state" role="status">Select multiple assets to tag them together</span>
-      <form data-dam-form>
-        <label class="dam-field"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11zM8 6.5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg><input type="text" data-dam-tag value="Character kit" aria-label="Tag name" maxlength="24" autocomplete="off" required></label>
-        <button class="dam-fill" type="submit" disabled>Add tag</button>
-        <button class="dam-undo" type="button" data-dam-undo aria-label="Undo tagging" title="Undo tagging" disabled><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11a6 6 0 0 1 0 12h-3M10 4l-6 6 6 6"/></svg></button>
-      </form><button type="button" class="dam-pass" data-to-agent><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="16" height="16">Lay out with AI</button>
+    <div class="dam-legend">
+      <span data-legend>Select several images and drag them into the Agent chat together.</span>
+      <button type="button" data-assist-drag hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7H9l-6-8q-.5-3 2-2l2 2z"/></svg>Show drag and drop</button>
+      <button type="button" data-sheet-color hidden><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 1 1 0 7M4 4v6h6"/></svg><span>Dark paper</span></button>
+      <small>Demo uses sample images</small>
     </div>
-    </div>
-    <div class="dam-folio" hidden>
-      <div class="dam-brief">
-        <h3><img src="/assets/mark.svg?v=a0ebf466b6" width="20" height="20" alt="">SparkCrate Agent<small>Preset demo</small></h3>
-        <p class="dam-request">Make a reference sheet from my selection. Label each asset and keep it on its own layer.</p>
-        <div class="dam-sources"></div>
-        <ol class="dam-trace">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Read selection</span><small></small></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Arrange images</span><small></small></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg><span>Label and layer</span><small></small></li>
-        </ol>
-        <div class="dam-result" role="status"></div>
-        <button type="button" data-choose-again><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11a6 6 0 0 1 0 12h-3M10 4l-6 6 6 6"/></svg>Choose other assets</button>
-      </div>
-      <div class="dam-proof">
-        <div class="dam-paper"><div class="dam-page"><canvas width="1600" height="1000" aria-label="Layered preview with movable images"></canvas></div></div>
-        <div class="proof-controls">
-          <button type="button" data-sheet-color><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 1 1 0 7M4 4v6h6"/></svg><span>Dark paper</span></button>
-          <button type="button" data-sheet-names aria-pressed="true"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0Zm13 0a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z"/></svg>Labels</button>
-          <button type="button" data-reset-positions aria-label="Reset layer positions" title="Reset layer positions" disabled><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v6h6M3.6 10a8.5 8.5 0 1 1 1.6 7"/></svg><span>Reset</span></button>
-          <button type="button" data-save-sheet="png"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>PNG</button>
-          <button type="button" data-save-sheet="psd" class="dam-fill"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>PSD</button>
-        </div>
-      </div>
-    </div>
-    </div>
-<dialog class="source-dialog" aria-labelledby="source-label">
+    <dialog class="source-dialog" aria-labelledby="source-label">
   <header>
     <h3 id="source-label"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6l2 2h10v5M3 5v14l2-8h17l-2 8H3"/></svg>Import from another project</h3>
     <button type="button" data-leave-source aria-label="Close picker"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
@@ -315,7 +382,6 @@
     <button type="button" data-dam-copy class="dam-fill"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg>Copy to project</button>
   </footer>
 </dialog>
-    <div class="dam-legend"><span>Pick your own assets and choose “Lay out with AI” to make a layered PSD from their previews.</span><span>Preset actions · No sign-in</span></div>
   </section>
   <div class="credits" role="group" aria-label="Supported agents, models and creative tools">
     <div class="marquee"><div class="scroll-row"><div><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div><div aria-hidden="true"><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div></div></div>

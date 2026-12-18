@@ -94,219 +94,412 @@
     const get = selector => $(root,selector)
     const many = selector => list(root,selector)
     const cards = many('[data-art-id]')
+    const find = key => cards.find(el=>el.dataset.artId === key)
+    const icon = n => get('[data-icons]').content.children[n].cloneNode(true)
+    const filename = card => $(card,'b').textContent+'.'+card.dataset.filetype
+    const imageCard = card => ['png','webp'].includes(card.dataset.filetype)
     const progress = get('.dam-action-note')
     const chapters = many('[data-tour-step]')
     function describe(chapter, note, highlight = '') {
-      chapters.forEach((button, i) => {
+      chapters.forEach((button,i)=>{
         if (chapter === i) button.setAttribute('aria-current','step')
         else button.removeAttribute('aria-current')
       })
       root.dataset.cue = highlight
       progress.textContent = note
     }
+
     const query = get('[data-dam-q]')
     const input = get('[data-dam-tag]')
     const folders = many('[data-dam-dir]')
+    const folderMenu = get('[data-facets]')
     const colors = many('[data-dam-col]')
     const formats = many('[data-dam-ext]')
-    const submit = get('[data-dam-form] [type=submit]')
+    const form = get('[data-dam-form]')
     const undo = get('[data-dam-undo]')
-    const pageBar = get('.dam-pages')
     const status = get('.dam-state')
-    const all = get('[data-dam-select]')
+    const clearSelection = get('[data-dam-select]')
     const tags = get('.dam-tags')
-    const id = el => el.dataset.artId
-    const equipment = input.defaultValue
-    const mobile = matchMedia('(max-width:680px)')
-    const selected = new Set(), stars = new Set(), history = []
-    const groups = new Map()
-    let scope = 'all', color = '', format = '', tag = '', page = 0, filtered = []
-    const applies = (el, key) => key === 'all' || (key === 'stars' ? stars.has(el) : el.dataset.catalogue === key)
-    function addTag(key, items) {
-      if (!groups.has(key)) {
-        groups.set(key, new Set())
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.dataset.tagFilter = key
-        button.append(get('.dam-actions label svg').cloneNode(true), document.createElement('span'), document.createElement('small'))
-        button.querySelector('span').textContent = key
-        button.title = key
-        button.addEventListener('click',()=>filter('tag',key))
-        tags.prepend(button)
+    const tools = many('[data-tool]')
+    const grid = get('.dam-thumbs')
+    const details = get('.dam-details')
+    const single = get('.dam-single')
+    const agent = get('.dam-agent')
+    const shell = get('.library-shell')
+    const shelf = get('.dam-shelf')
+    const assist = get('[data-assist-drag]')
+    const send = get('[data-send-draft]')
+    const file = get('[data-open-sheet]')
+    const delivery = get('.dam-delivery')
+    const outputs = new Map()
+    const refs = new Set(), selected = new Set(), stars = new Set()
+    const aran = t('海鹦阿岚','Aran the puffin')
+    const example = ['flight','letter','pouch','scarf'].map(find)
+    const groups = new Map([
+      [aran, new Set(['flight','letter','pouch','plan','scarf','dive'].map(find))],
+      [t('飞行动作','Flight'),new Set([find('flight'),find('dive')])],
+      [t('绘本插画','Book art'),new Set([find('story'),find('grandpa')])],
+      [t('待确认','For review'),new Set([find('plan')])]
+    ])
+    let scope = 'all', color = '', format = '', tag = '', filtered = [], previousEdit, anchor
+    const applies = (el,key) => key==='all' || (key==='stars' ? stars.has(el) : el.dataset.catalogue===key)
+    const tagNames = card => [...groups.keys()].filter(key=>groups.get(key).has(card))
+    const labels = card => [filename(card),...tagNames(card)]
+    const usable = items => items.length && items.every(imageCard)
+    const options = many('.dam-popup')
+    function showMenu(menu) {
+      for (const popup of options) {
+        popup.hidden=popup!==menu
+        popup.previousElementSibling.setAttribute('aria-expanded',String(!popup.hidden))
       }
-      for (const item of items) groups.get(key).add(item)
     }
-    const find = key => cards.find(card => id(card) === key)
-    addTag(t('飞行动作','Flight'),[find('flight'),find('dive')])
-    addTag(t('绘本插画','Book art'),[find('story'),find('grandpa')])
+    const openMenu = menu => showMenu(menu.hidden ? menu : null)
+    for (const button of [...tools,get('[data-add-ref]')]) button.onclick=()=>openMenu(button.nextElementSibling)
+    document.addEventListener('pointerdown',event=>{
+      if (!event.target.closest('.dam-tool,.dam-popup,[data-add-ref]')) showMenu(null)
+    })
+    root.addEventListener('focusout',event=>{
+      if(event.relatedTarget && !event.relatedTarget.closest('.dam-tool,.dam-popup,[data-add-ref]')) showMenu(null)
+    })
+    root.addEventListener('keydown',event=>{
+      if(event.key!=='Escape' || picker.open) return
+      const open=options.find(el=>!el.hidden)
+      if(open) {
+        showMenu(null)
+        open.previousElementSibling.focus()
+      } else if(!details.hidden) {
+        showDetails(false)
+        get('[data-details]').focus()
+      } else if(!shelf.hidden) {
+        selected.clear()
+        refresh()
+      }
+    })
+
+    for (const key of groups.keys()) {
+      const button=document.createElement('button')
+      button.type='button'
+      button.dataset.tagFilter=key
+      button.append(icon(2),document.createElement('span'),document.createElement('small'))
+      $(button,'span').textContent=key
+      button.onclick=()=>{tag=tag===key?'':key;updateFilter()}
+      tags.append(button)
+      input.add(new Option(key,key))
+    }
+    for(const button of folders) {
+      const key=button.dataset.damDir
+      folderMenu.add(new Option($(button,'span').textContent,key))
+      button.onclick=()=>{scope=key;updateFilter()}
+    }
+    folderMenu.onchange=()=>{scope=folderMenu.value;updateFilter()}
+    for(const b of colors) {
+      b.append(b.title)
+      b.onclick=()=>{color=color===b.dataset.damCol?'':b.dataset.damCol;updateFilter()}
+    }
+    for(const b of formats) b.onclick=()=>{format=format===b.dataset.damExt?'':b.dataset.damExt;updateFilter()}
+    query.oninput=()=>updateFilter()
     function clear() {
-      query.value = ''
-      page = 0
-      scope = 'all'
-      format = color = tag = ''
+      scope='all'
+      format=color=tag=query.value=''
       selected.clear()
+      anchor=null
     }
-    function refresh(message='') {
-      const text = query.value.trim().toLowerCase()
-      const labels = new Map(cards.map(card=>[card,[]]))
-      for (const [key,items] of groups) for (const card of items) labels.get(card).push(key)
-      filtered = cards.filter(el =>
-        applies(el,scope) && (!color || el.dataset.tones.split(' ').includes(color)) &&
-        (!format || el.dataset.filetype === format) &&
-        (!tag || groups.get(tag)?.has(el)) &&
-        (!text || [$(el,'b').textContent,el.dataset.filetype,...labels.get(el)].some(name=>name.toLowerCase().includes(text))))
-      const pageSize = mobile.matches ? 9 : 10
-      const total = Math.max(1, Math.ceil(filtered.length / pageSize))
-      page = Math.min(page,total-1)
-      const visible = new Set(filtered.slice(page*pageSize,(page+1)*pageSize))
-      pageBar.hidden = total < 2
-      get('.dam-pages span').textContent = (page+1) + ' / ' + total
-      get('[data-dam-prev]').disabled = !page
-      get('[data-dam-next]').disabled = page+1 === total
-      for (const card of cards) {
-        card.hidden = !visible.has(card)
-        if (!filtered.includes(card)) selected.delete(card)
-        pressed($(card,'[data-dam-mark]'),selected.has(card))
-        pressed($(card,'.dam-star'),stars.has(card))
-        const badge = $(card,'.dam-tagged')
-        badge.hidden = !labels.get(card).length
-        badge.title = labels.get(card).join(', ')
-      }
-      for (const dir of folders) {
-        const key = dir.dataset.damDir
-        pressed(dir,scope === key && !tag)
-        $(dir,'small').textContent = cards.filter(card=>applies(card,key)).length
-      }
-      for (const dir of many('[data-tag-filter]')) {
-        const key = dir.dataset.tagFilter
-        pressed(dir,tag===key)
-        $(dir,'small').textContent = groups.get(key).size
-      }
-      current(colors,colors.find(b=>b.dataset.damCol===color))
-      current(formats,formats.find(b=>b.dataset.damExt===format))
-      const n = filtered.length, count = selected.size
-      root.dataset.matches = n
-      get('.dam-no').hidden = !!n
-      get('[data-dam-count]').textContent = t(n+' 份素材',n+(n===1?' asset':' assets'))
-      updateOptions()
-      for (const b of many('[data-dam-all]')) b.disabled = !tag && !color && !format && !text && scope === 'all'
-      all.hidden = !n
-      all.textContent = count===n ? t('取消选择','Deselect all') : t('全选','Select all')
-      undo.disabled = !history.length
-      get('[data-to-agent]').disabled = !count
-      submit.disabled = !count || !input.value.trim()
-      status.textContent = message || (count ? t('已选 '+count+' 份素材',count+' selected') : tag ? t('标签「'+tag+'」 · '+n+' 份素材',tag+' · '+n+(n===1?' asset':' assets')) : t('选择素材，批量添加标签','Select assets to tag together'))
-      progress.textContent = message || (count ? t('已选 '+count+' 份素材',count+' selected') : format ? t('按格式筛选 · ','Format · ')+format.toUpperCase() : '')
-      root.dataset.selection = count
-    }
-    function filter(kind,value) {
-      page=0
-      if (kind==='tag') {
-        const active=tag===value
-        clear()
-        if (!active) tag=value
-      }
-      if (kind==='dir') { scope=value;tag='' }
-      if (kind==='color') color=color===value ? '' : value
-      if (kind==='format') format=format===value ? '' : value
+    function updateFilter() {
+      showMenu(null)
+      selected.clear()
+      anchor=null
+      grid.scrollTop=0
       refresh()
     }
-    function applyTag(name, keepFilter=false) {
-      if (!name || !selected.size) return
-      const added = [...selected].filter(item=>!groups.get(name)?.has(item))
-      if (!added.length) return refresh(t('所选素材已有此标签','All selected assets already have this tag'))
-      const action={name,added}
-      history.push(action)
-      addTag(name,added)
-      const count = added.length
-      if (!keepFilter) {
-        const chosen = [...selected]
-        clear()
-        chosen.forEach(card=>selected.add(card))
+    get('[data-dam-clear]').onclick=()=>{clear();updateFilter()}
+    get('[data-dam-all]').onclick=()=>{format=color=tag=query.value='';updateFilter()}
+
+    function refresh(message) {
+      const text=query.value.trim().toLowerCase()
+      const isMatch=card=>applies(card,scope) && (!color || card.dataset.tones.split(' ').includes(color)) &&
+        (!format || card.dataset.filetype===format) && (!tag || groups.get(tag).has(card)) &&
+        (!text || labels(card).some(name=>name.toLowerCase().includes(text)))
+      filtered=cards.filter(isMatch)
+      for(const card of cards) {
+        card.hidden=!filtered.includes(card)
+        if(card.hidden) selected.delete(card)
+        pressed($(card,'.dam-star'),stars.has(card))
+        const checkbox=$(card,'[data-dam-toggle]')
+        pressed(checkbox,selected.has(card))
+        checkbox.setAttribute('aria-label',(selected.has(card)?t('取消选择 ','Deselect '):t('选择 ','Select '))+filename(card))
+        pressed($(card,'[data-dam-mark]'),selected.has(card))
+        const marker=$(card,'.dam-tagged')
+        marker.hidden=!tagNames(card).length
+        marker.title=tagNames(card).join(' · ')
       }
-      refresh(t('已为 '+count+' 份素材添加「'+name+'」',count+' tagged “'+name+'”'))
-      progress.textContent=t('已标记 · ','Tagged · ')+name
-      return action
+      folders.forEach((button,i)=>{
+        const key=button.dataset.damDir
+        pressed(button,key===scope)
+        if(key===scope) get('.dam-location').textContent=$(button,'span').textContent
+        $(button,'small').textContent=cards.filter(card=>applies(card,key)).length
+        folderMenu.options[i].hidden=button.hidden
+      })
+      folderMenu.value=scope
+      for(const b of many('[data-tag-filter]')) {
+        pressed(b,b.dataset.tagFilter===tag)
+        $(b,'small').textContent=groups.get(b.dataset.tagFilter).size
+      }
+      for(const b of colors) pressed(b,b.dataset.damCol===color)
+      for(const b of formats) pressed(b,b.dataset.damExt===format)
+      for(const b of tools) b.classList.toggle('is-filtered',!!{color,tag,format}[b.dataset.tool])
+      const n=selected.size
+      root.dataset.selection=n
+      get('[data-dam-count]').textContent=filtered.length
+      get('.dam-no').hidden=filtered.length!==0
+      get('[data-dam-all]').disabled=!(color || format || tag || text)
+      clearSelection.hidden=n<2
+      const criteria=[colors.find(b=>b.dataset.damCol===color)?.title,tag,format.toUpperCase(),query.value.trim()].filter(Boolean)
+      get('.dam-match').hidden=!criteria.length && n<2
+      status.textContent=[...criteria,n>1 ? t('已选择 '+n+' 项素材',n+' selected') : ''].filter(Boolean).join('  ·  ')
+      status.title=status.textContent
+
+      updateDetails()
+      aids()
+      if(message) describe(0,message)
+      else if(!shelf.hidden && !refs.size && !pending) {
+        if(n===1 && outputs.has([...selected][0])) describe(3,t('双击分层稿，或按回车键再次打开。','Double-click the PSD or press Enter to open it.'))
+        else if(n && !usable([...selected])) describe(0,t('这次排版演示请选 PNG 或 WebP 图片。','Choose PNG or WebP images for this layout demo.'))
+        else describe(n?1:0,n?t('把选中的图片拖入 Agent 对话。','Drag the selected images into Agent chat.'):t('按标签筛选，选中海鹦和三件随身物品。','Filter by tag and select the puffin and three accessories.'))
+      }
     }
-    for (const dir of folders) dir.onclick=()=>filter('dir',dir.dataset.damDir)
-    for (const b of colors) b.onclick=()=>filter('color',b.dataset.damCol)
-    for (const b of formats) b.onclick=()=>filter('format',b.dataset.damExt)
-    for (const el of cards) bindCard(el)
-    function bindCard(el) {
-      for (const [selector,group] of [['[data-dam-mark]',selected],['.dam-star',stars]]) {
-        $(el,selector).onclick=()=>{
-          if (group.has(el)) group.delete(el)
-          else group.add(el)
-          refresh()
+    const selectAll=()=>{
+      selected.clear()
+      for(const card of filtered) selected.add(card)
+      refresh()
+    }
+    clearSelection.onclick=()=>{selected.clear();anchor=null;refresh()}
+    grid.onclick=event=>{if(event.target===grid) clearSelection.onclick()}
+    shelf.addEventListener('keydown',event=>{
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==='a' && !event.target.matches('input,select')) {
+        event.preventDefault()
+        selectAll()
+      }
+    })
+    function showDetails(active) {
+      details.hidden=!active
+      get('[data-details]').setAttribute('aria-expanded',String(active))
+    }
+    get('[data-details]').onclick=()=>showDetails(details.hidden)
+    get('[data-close-details]').onclick=()=>showDetails(false)
+    function updateDetails() {
+      const n=selected.size
+      get('[data-selection-note]').textContent=n?t('已选 '+n+' 项素材',n+' selected'):t('请选择素材','Select an asset')
+      single.hidden=n!==1
+      form.hidden=n<2 && !previousEdit
+      for(const b of list(form,'select,button:not([data-dam-undo])')) b.disabled=n<2
+      undo.hidden=!previousEdit
+      const [card]=selected
+      get('[data-reference-current]').disabled=n!==1 || !imageCard(card)
+      if (n===1) {
+        $(single,'img').src=$(card,'img').src
+        $(single,'strong').textContent=filename(card)
+        $(single,'span').textContent=tagNames(card).join(' · ')
+        get('[data-reference-one]').hidden=outputs.has(card)
+        get('[data-reference-one]').disabled=!imageCard(card)
+        get('[data-preview-result]').hidden=!outputs.has(card)
+        get('[data-preview-result]').onclick=()=>openSheet(card)
+      }
+    }
+    function editTag(add) {
+      if(selected.size<2) return
+      const label=input.value, members=groups.get(label)
+      const changed=[...selected].filter(card=>members.has(card)!==add)
+      if(changed.length) previousEdit={members,changed,add}
+      for(const card of changed) add ? members.add(card) : members.delete(card)
+      $(form,'small').textContent=t('已更新 '+changed.length+' 项 · ',changed.length+' updated · ')+label
+      refresh()
+    }
+    form.onsubmit=event=>{event.preventDefault();editTag(true)}
+    get('[data-remove-tag]').onclick=()=>editTag(false)
+    undo.onclick=()=>{
+      if(!previousEdit) return
+      const {members,changed,add}=previousEdit
+      for(const card of changed) add ? members.delete(card) : members.add(card)
+      previousEdit=null
+      $(form,'small').textContent=t('已撤销','Undone')
+      refresh()
+    }
+
+    // The browser selection can change independently of the references in a draft.
+    const draft=get('.dam-draft'), welcome=get('.dam-welcome'), chat=get('.dam-chat')
+    const request=get('.dam-request'), result=get('.dam-result'), log=many('.dam-trace li')
+    const thumbnails=get('.dam-sources')
+    const ghost=get('.dam-drag')
+    let payload, dragAnimation, guided=false, pending=false, revision=0, deadline, saved=false, autoOpen=false
+    const examplePrompt=t('用海鹦做主图，信、邮包和围巾排在右侧。标上文件名，每张图单独一层。',
+      'Puffin on the left, accessories on the right. One layer per image, with filenames.')
+    const promptFor=items=>items.length===4 && items.every((x,i)=>x===example[i]) ? examplePrompt :
+      items.length===4 ? t('第一张做主图，另三张排在右侧。标上文件名，每张图单独一层。','Feature the first image and stack the others to its right. Name each image and keep its layer separate.') :
+      t('把这些图片排成一页，标出文件名。每张图单独一层，保存为 PSD。','Lay out the images on one page. Label each one and save a PSD with separate layers.')
+    const preview=card=>{
+      const img=document.createElement('img')
+      img.src=$(card,'img').src
+      img.alt=''
+      img.title=filename(card)
+      img.draggable=false
+      return img
+    }
+    function aids() {
+      assist.hidden=guided || pending || shelf.hidden || !usable([...selected]) || [...selected].every(card=>refs.has(card))
+      get('[data-legend]').textContent=shelf.hidden ?
+        t('拖动画面里的图片，或用图层旁的眼睛查看每一层。','Drag an image or toggle a layer with its eye icon.') :
+        t('勾选多张图片，一起拖入 Agent 对话。','Select several images and drag them into the Agent chat together.')
+    }
+    function draftView() {
+      const items=[...refs]
+      get('.dam-refs').replaceChildren(...items.map(card=>{
+        const chip=document.createElement('span')
+        const name=document.createElement('b')
+        const remove=document.createElement('button')
+        name.textContent=filename(card)
+        chip.title=name.textContent
+        remove.type='button'
+        remove.setAttribute('aria-label',t('移除引用 ','Remove reference ')+name.textContent)
+        remove.append(icon(0))
+        remove.onclick=()=>{
+          refs.delete(card)
+          draftView()
+          if(refs.size) describe(1,t('已更新引用。确认后发送。','Check the remaining images, then send.'),'refs')
+          else describe(1,t('请将要用的图片拖入对话。','Drag images into the chat.'))
+        }
+        chip.append(preview(card),name,remove)
+        return chip
+      }))
+      draft.classList.toggle('is-empty',!items.length && !chat.hidden)
+      draft.textContent=items.length ? promptFor(items) : chat.hidden ? examplePrompt : t('拖入图片继续排版…','Drag in images for a new layout…')
+      $(welcome,'span').textContent=items.length?t('想怎么处理这些素材？','What would you like to do with these assets?'):
+        t('从资产库拖入素材','Drag assets here from the library')
+      send.disabled=!items.length || pending
+      aids()
+    }
+    function attach(items) {
+      showMenu(null)
+      if(!usable(items)) {
+        describe(0,t('这次示例只用 PNG 和 WebP 排版，请重新选图。','For this example, select only PNG and WebP images.'))
+        return
+      }
+      for(const item of items) refs.add(item)
+      draftView()
+      describe(1,t('已引用 '+refs.size+' 张图，确认后点发送。',refs.size+' images attached. Check the draft and press Send.'),'refs')
+    }
+    get('[data-reference-current]').onclick=get('[data-reference-one]').onclick=()=>attach([...selected])
+    function bindCard(card) {
+      const mark=$(card,'[data-dam-mark]')
+      mark.draggable=!outputs.has(card)
+      const checkbox=$(card,'[data-dam-toggle]')
+      checkbox.onclick=()=>{
+        if(selected.has(card)) selected.delete(card)
+        else selected.add(card)
+        anchor=card
+        refresh()
+      }
+      mark.onkeydown=event=>{
+        if(event.key===' ') {
+          event.preventDefault()
+          checkbox.onclick()
         }
       }
-    }
-    for (const b of many('[data-dam-all],[data-dam-clear]')) b.onclick=()=>{ clear(); refresh() }
-    query.oninput=()=>{page=0;refresh()}
-    input.oninput=()=>{submit.disabled=!selected.size || !input.value.trim()}
-    all.onclick=()=>{
-      if (selected.size===filtered.length) selected.clear()
-      else for(const card of filtered) selected.add(card)
-      refresh()
-    }
-    get('[data-dam-prev]').onclick=()=>{page--;refresh()}
-    get('[data-dam-next]').onclick=()=>{page++;refresh()}
-    get('[data-dam-form]').onsubmit=event=>{
-      event.preventDefault()
-      applyTag(input.value.trim())
-    }
-    function removeTag(action) {
-      const index=history.indexOf(action)
-      if (index<0) return
-      history.splice(index,1)
-      const group=groups.get(action.name)
-      for (const el of action.added) group.delete(el)
-      if (!group.size) {
-        groups.delete(action.name)
-        many('[data-tag-filter]').find(el=>el.dataset.tagFilter===action.name).remove()
-        if (tag===action.name) tag=''
+      mark.ondblclick=event=>{
+        if(outputs.has(card) && !(event.ctrlKey || event.metaKey || event.shiftKey)) openSheet(card)
+      }
+      $(card,'b').dataset.ext='.'+card.dataset.filetype
+      mark.onclick=event=>{
+        if(event.detail===0 && outputs.has(card)) {openSheet(card);return}
+        const toggle=event.ctrlKey || event.metaKey
+        if(event.shiftKey && selected.size && filtered.includes(anchor)) {
+          const a=filtered.indexOf(anchor), b=filtered.indexOf(card)
+          if(!toggle) selected.clear()
+          for(const item of filtered.slice(Math.min(a,b),Math.max(a,b)+1)) selected.add(item)
+        } else {
+          if(!toggle) selected.clear()
+          if(selected.has(card)) selected.delete(card)
+          else selected.add(card)
+          anchor=card
+        }
+        refresh()
+      }
+      mark.ondragstart=event=>{
+        if(!event.dataTransfer) return
+        payload=selected.has(card)?[...selected]:[card]
+        event.dataTransfer.effectAllowed='copy'
+        event.dataTransfer.setData('text/plain',payload.map(filename).join('\n'))
+        agent.classList.add('is-target')
+      }
+      mark.ondragend=release
+      $(card,'.dam-star').onclick=()=>{
+        if(stars.has(card)) stars.delete(card)
+        else stars.add(card)
+        refresh()
       }
     }
-    undo.onclick=()=>{
-      const action=history.at(-1)
-      if (!action) return
-      removeTag(action)
-      refresh(t('已撤销添加「'+action.name+'」','Undid tag “'+action.name+'”'))
+    function release() {
+      payload=null
+      agent.classList.remove('is-target')
+      ghost.hidden=true
+      cancelAnimationFrame(dragAnimation)
     }
-    const facets=get('[data-facets]')
-    function updateOptions(){
-      const choices=[...folders,...many('[data-tag-filter]')].filter(el=>!el.hidden)
-      const options=choices.map(el=>{
-        const value=el.dataset.damDir || 'tag-'+el.dataset.tagFilter
-        return new Option($(el,'span').textContent+'  ('+$(el,'small').textContent+')',
-          value,false,el.getAttribute('aria-pressed')==='true')
-      })
-      facets.replaceChildren(...options)
+    agent.ondragover=event=>{
+      event.preventDefault()
+      if(event.dataTransfer) event.dataTransfer.dropEffect=payload?'copy':'none'
     }
-    facets.onchange=()=>{
-      const value=facets.value
-      if (value.startsWith('tag-')) filter('tag',value.slice(4))
-      else filter('dir',value)
+    agent.ondrop=event=>{
+      event.preventDefault()
+      if(payload) attach(payload)
+      release()
     }
-    // Browsing a second project is isolated from the working selection.
+    for(const card of cards) bindCard(card)
+    function dragFrame(items,fraction) {
+      const from=$(items[0],'.dam-thumb').getBoundingClientRect(), to=get('.dam-composer').getBoundingClientRect()
+      const frame=shell.getBoundingClientRect()
+      if(ghost.hidden) {
+        $(ghost,'span').replaceChildren(preview(items[0]))
+        $(ghost,'b').textContent=items.length
+        agent.classList.add('is-target')
+        ghost.hidden=false
+      }
+      const f=fraction*fraction*(3-2*fraction)
+      const x=(from.left+from.width*.5)*(1-f)+(to.left+to.width*.5)*f-frame.left
+      const y=(from.top+from.height*.5)*(1-f)+(to.top+22)*f-frame.top-28*Math.sin(Math.PI*f)
+      ghost.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)'
+    }
+    // An explicit substitute for dragging, outside the mock desktop, for touch and keyboard.
+    assist.onclick=()=>{
+      release()
+      const items=[...selected]
+      const start=performance.now()
+      function frame(now) {
+        const f=(now-start)/850
+        if(reduced.matches || f>=1) { release();attach(items);return }
+        dragFrame(items,Math.max(0,f))
+        dragAnimation=requestAnimationFrame(frame)
+      }
+      frame(start)
+    }
+    root.addEventListener('pointerdown',()=>{if(!ghost.hidden && !guided) release()},true)
     // Only explicit confirmation creates a separate preview copy.
     const picker=get('.source-dialog')
     const sourceOptions=many('[data-dam-source]')
     const sourceProject=get('[data-source-project]')
     let picked, serial=0
-    function preview(button) {
+    function previewSource(button) {
       picked=button
       current(sourceOptions,button)
       get('[data-source-name]').textContent=$(button,'span').textContent+'.'+button.dataset.filetype
       get('[data-source-image]').src=$(button,'img').src
       get('[data-source-image]').alt=$(button,'span').textContent
     }
-    for(const source of sourceOptions) source.onclick=()=>preview(source)
+    for(const source of sourceOptions) source.onclick=()=>previewSource(source)
     sourceProject.onchange=()=>{
       for(const source of sourceOptions) source.hidden=source.dataset.sourceGroup!==sourceProject.value
-      preview(sourceOptions.find(el=>!el.hidden))
+      previewSource(sourceOptions.find(el=>!el.hidden))
     }
     get('[data-bring]').onclick=()=>{
+      showMenu(null)
       if(!picked) sourceProject.onchange()
       picker.showModal()
     }
@@ -337,116 +530,387 @@
       cards.unshift(card)
       get('.dam-thumbs').prepend(card)
       get('[data-dam-dir="borrow"]').hidden=false
-      sheet.home()
+      showShelf()
       picker.close()
-      page=0
+      grid.scrollTop=0
       scope='all'
       tag=format=color=query.value=''
       selected.add(card)
       refresh(t('已复制「'+name+'」，共选中 '+selected.size+' 份','Copied '+name+' · '+selected.size+' selected'))
     }
-
-    mobile.addEventListener('change',()=>{
-      const note=progress.textContent
-      page=0
+    const layered=contactSheet(root,icon,describe)
+    // The file in the reply and the library entry refer to the same editable sheet.
+    // Keep only source images and edits for older results, not full-size canvases.
+    let latest, opened, featured
+    function remember() {
+      if(!opened) return
+      const state=outputs.get(opened)
+      layered.store(state)
+      $(opened,'img').src=state.preview
+      if(opened===latest) {
+        const thumb=$(file,'canvas')
+        const ctx=thumb.getContext('2d')
+        ctx.clearRect(0,0,thumb.width,thumb.height)
+        ctx.drawImage(get('.dam-page canvas'),0,0,thumb.width,thumb.height)
+      }
+    }
+    function loadSheet(card) {
+      if(opened!==card) {
+        remember()
+        opened=card
+        layered.create(outputs.get(card))
+      }
+      get('[data-doc-name]').textContent=filename(card)
+    }
+    function saveResult(entry) {
+      const card=find('flight').cloneNode(true)
+      card.dataset.artId='sheet-'+(++serial)
+      card.dataset.catalogue='root'
+      card.dataset.filetype='psd'
+      card.dataset.tones='red blue gold'
+      const title=entry.example?t('角色设定','Character sheet'):t('素材选集','Asset selection')
+      const names=new Set(cards.map(el=>filename(el)))
+      let name=title
+      for(let n=2;names.has(name+'.psd');n++) name=title+' ('+n+')'
+      $(card,'b').textContent=name
+      $(card,'small').textContent='PSD'
+      const mark=$(card,'[data-dam-mark]')
+      mark.title=filename(card)
+      mark.setAttribute('aria-label',mark.title)
+      $(card,'.dam-star').setAttribute('aria-label',t('收藏','Favorite ')+name)
+      outputs.set(card,entry)
+      latest=card
+      if(entry.guided) featured=card
+      bindCard(card)
+      cards.unshift(card)
+      grid.prepend(card)
+      loadSheet(card)
+      remember()
+      $(file,'strong').textContent=filename(card)
+      file.title=t('预览资源 · ','Preview asset · ')+filename(card)
+      file.setAttribute('aria-label',file.title)
       refresh()
-      if (chapters.some(button=>button.hasAttribute('aria-current'))) progress.textContent=note
+    }
+    const tone=get('[data-sheet-color]')
+    const tab=get('[data-shelf-tab]')
+    const panel=get('.dam-folio')
+    const view=active=>{
+      shelf.hidden=active
+      panel.hidden=tone.hidden=!active
+      get('[data-details]').hidden=active
+      shell.dataset.area=active?'sheet':'files'
+      showMenu(null)
+      aids()
+    }
+    function showShelf() {
+      remember()
+      view(false)
+      if(saved) describe(0,t('可重新选图。点会话里的 PSD 能回到刚才的图层。','Select other images, or reopen the PSD from chat.'))
+    }
+    tab.onclick=get('[data-choose-again]').onclick=showShelf
+    function openSheet(card=latest) {
+      if(!outputs.has(card) || pending) return
+      loadSheet(card)
+      view(true)
+      describe(3,t('拖动一张图，看看其他图层有没有变。','Drag one image. The other layers stay in place.'))
+    }
+    file.onclick=()=>openSheet()
+    get('[data-locate-sheet]').onclick=()=>{
+      showShelf()
+      clear()
+      selected.add(latest)
+      anchor=latest
+      refresh()
+      showDetails(false)
+      grid.scrollTop=0
+      $(latest,'[data-dam-mark]').focus({preventScroll:true})
+    }
+    const scrollChat=()=>{ chat.scrollTop=chat.scrollHeight }
+    function showProgress(n) {
+      log.forEach((el,i)=>{el.hidden=i>=n})
+      if(n===1) result.textContent=t('正在排列图片…','Arranging the images…')
+      if(n===2) result.textContent=t('正在保存分层稿…','Saving the layered file…')
+      scrollChat()
+    }
+    let ready
+    function finish() {
+      if(!pending) return
+      const token=revision
+      ready.then(entry=>{
+        if(token!==revision || !pending) return
+        pending=false
+        if(!entry) {
+          result.textContent=t('图片载入失败，请重新发送。','An image failed to load. Please send again.')
+          for(const card of sent) refs.add(card)
+          draftView()
+          scrollChat()
+          return
+        }
+        saveResult(entry)
+        saved=true
+        showProgress(3)
+        result.textContent=t('排好了。每张图都能单独移动。','Each image has its own layer.')
+        delivery.hidden=false
+        scrollChat()
+        send.disabled=!refs.size
+        aids()
+        describe(2,t('点击会话中的 PSD，打开分层稿。','Open the PSD in the conversation to edit it.'),'saved')
+        if(autoOpen) openSheet()
+      })
+    }
+    let sent=[]
+    function submit() {
+      if(pending || !refs.size) return
+      clearTimeout(deadline)
+      revision++
+      showShelf()
+      pending=true
+      saved=autoOpen=false
+      sent=[...refs]
+      const isExample=sent.length===4 && sent.every((card,i)=>card===example[i])
+      const title=isExample ? t('角色设定','Character sheet') : t('素材选集','Asset selection')
+      get('[data-session-label]').textContent=title
+      delivery.hidden=welcome.hidden=true
+      chat.hidden=false
+      thumbnails.replaceChildren(...sent.map(preview))
+      request.textContent=draft.textContent
+      refs.clear()
+      draftView()
+      result.textContent=t('正在读取图片…','Reading images…')
+      $(log[0],'small').textContent=t(sent.length+' 张图',sent.length+' images')
+      $(log[1],'small').textContent='1600 × 1000'
+      $(log[2],'small').textContent=t((sent.length+2)+' 个图层',(sent.length+2)+' layers')
+      showProgress(0)
+      describe(2,t('Agent 按你发送的图片和要求制作分层稿。','Agent is laying out the images from your message.'))
+      const inputs=sent.map(card=>({image:preview(card),label:filename(card),dx:0,dy:0}))
+      const entry={inputs,example:isExample,guided}
+      ready=Promise.all(inputs.map(({image})=>image.decode())).then(()=>entry,()=>null)
+      if(!guided) {
+        deadline=setTimeout(()=>{
+          showProgress(1)
+          deadline=setTimeout(()=>{
+            showProgress(2)
+            deadline=setTimeout(finish,450)
+          },450)
+        },310)
+      }
+    }
+    send.onclick=submit
+
+    const guideStart=()=>describe(0,t('在资产库打开「标签」，筛选海鹦阿岚。','In the library, open Tags and choose Aran the puffin.'))
+    const resetGuide=()=>{
+      remember()
+      revision++
+      clearTimeout(deadline)
+      release()
+      clear()
+      guided=true
+      pending=saved=autoOpen=false
+      sent=[]
+      refs.clear()
+      chat.hidden=delivery.hidden=true
+      // Replaying an unedited example should not fill the library with duplicate copies.
+      if(featured && !stars.has(featured) && !tagNames(featured).length && !outputs.get(featured).modified) {
+        if(opened===featured) opened=null
+        cards.splice(cards.indexOf(featured),1)
+        outputs.delete(featured)
+        featured.remove()
+      }
+      featured=latest=null
+      welcome.hidden=false
+      get('[data-session-label]').textContent=t('草稿 · 角色设定','Draft · Character sheet')
+      draftView()
+      view(false)
+      showDetails(false)
+      grid.scrollTop=0
+      refresh()
+      guideStart()
+    }
+    const choose=card=>{
+      selected.add(card)
+      const n=selected.size
+      refresh(t('勾选海鹦、信、邮包和围巾。','Select the puffin, letter, bag and scarf.')+'  '+n+'/4')
+    }
+    const dragStart=7350, dragEnd=8870
+    const seek=tour(root,[
+      [0,resetGuide],
+      [1450,()=>{showMenu(get('[data-options=tag]'));root.dataset.cue='tag'}],
+      [2900,()=>{
+        showMenu(null)
+        // Do not silently rewrite a tag the visitor has edited.
+        if(example.every(card=>groups.get(aran).has(card))) tag=aran
+        else format='png'
+        refresh(t('勾选海鹦、信、邮包和围巾。','Select the puffin, letter, bag and scarf.'))
+      }],
+      ...example.map((card,i)=>[3970+710*i,()=>choose(card)]),
+      [dragStart,()=>describe(1,t('将 4 张图一起拖入 Agent 对话。','Drag the four images into Agent chat together.'))],
+      [dragEnd,()=>{release();attach([...selected])}],
+      [11450,submit],
+      [12300,()=>showProgress(1)],
+      [13300,()=>showProgress(2)],
+      [14400,finish],
+      [17100,()=>{guided=false;autoOpen=true;openSheet()}]
+    ],()=>{
+      guided=autoOpen=false
+      release()
+      root.dataset.cue=''
+      aids()
+      // Once a message has been sent, finish that request even if the user takes over.
+      if(pending) finish()
+    },time=>{
+      if(time>=dragStart && time<dragEnd) dragFrame(example,(time-dragStart)/(dragEnd-dragStart))
+    })
+    chapters.forEach((button,i)=>{
+      button.onclick=()=>seek([6550,9450,15000,17100][i])
     })
     refresh()
-    const sheet=contactSheet(root,selected,describe)
-    const picks=['flight','letter','pouch','scarf']
-    let exampleTag
-    function begin() {
-      // Replay can undo the sample's tag, never the visitor's own edits.
-      if (exampleTag) removeTag(exampleTag)
-      exampleTag=null
-      sheet.home(true)
-      clear()
-      let name=equipment
-      for(let i=2;groups.has(name);i++) name=equipment+' '+i
-      input.value=name
-      refresh()
-      describe(0,t('先按格式筛出 PNG 图片','Filter the library by PNG format'),'png')
-    }
-    function selectArt(key) {
-      const target=find(key)
-      page=Math.floor(filtered.indexOf(target)/(mobile.matches?9:10))
-      selected.add(target)
-      refresh()
-      describe(0,t('选出海鹦和三件随身物品','Puffin and accessories')+'  ·  '+selected.size+'/4')
-    }
-    const readAt=11900, readyAt=16100
-    const seek=tour(root,[
-      [0,begin],
-      [2400,()=>{
-        filter('format','png')
-        describe(0,t('找到 '+filtered.length+' 张 PNG，选出海鹦和配件',filtered.length+' PNGs found. Pick the puffin and its gear.'))
-      }],
-      ...picks.map((key,i)=>[3700+i*740,()=>selectArt(key)]),
-      [7100,()=>describe(1,t('给 4 张图一起加上「'+input.value+'」标签','Tag all four images “'+input.value+'”'),'tag')],
-      [8250,()=>{
-        exampleTag=applyTag(input.value,true)
-        describe(1,t('标签已添加，下次可以按标签找图','Tag added. Find these images by tag.'),'group')
-      }],
-      [9600,()=>{
-        filter('tag',input.value)
-        filtered.forEach(card=>selected.add(card))
-        refresh()
-        describe(1,t('按「'+tag+'」找回 4 张图','One tag brings all four images back.'),'group')
-      }],
-      [10900,()=>describe(2,t('把选中的 4 张图交给 AI 排版','Send these four picks to the AI agent.'),'send')],
-      [readAt,()=>sheet.start(true)],
-      [13150,()=>sheet.phaseAt(1)],
-      [14550,()=>sheet.phaseAt(2)],
-      [readyAt,sheet.finish]
-    ],()=>{
-      describe(-1,'')
-      sheet.finish()
-    },time=>{if (time>=readAt && time<13150) sheet.type(time-readAt)})
-    const stops=[6300,10000,15000,readyAt]
-    chapters.forEach((button,i)=>button.onclick=()=>seek(stops[i]))
+    draftView()
+    guideStart()
   }
 
-  // Rasterize each thumbnail independently and keep names on a separate
-  // layer. The download and the visible proof use the same canvas stack.
-  function contactSheet(root, selected, describe) {
+  function contactSheet(root,icon,describe) {
     const get=selector=>$(root,selector)
-    const browse=get('.dam-shelf')
     const panel=get('.dam-folio')
-    const libTab=get('[data-shelf-tab]')
-    const docTab=get('[data-sheet-tab]')
-    const proof=get('.dam-paper canvas')
-    // Keep alpha rounding stable across repeated PSD and PNG readbacks.
+    const proof=get('.dam-page canvas')
     const pixels=canvas=>canvas.getContext('2d',{willReadFrequently:true})
     const composite=pixels(proof)
     const reset=get('[data-reset-positions]')
     const paper=proof.parentElement
-    const brief=get('.dam-result')
-    const steps=list(panel,'.dam-trace li')
     const tone=get('[data-sheet-color]')
-    const captions=get('[data-sheet-names]')
-    const controls=list(panel,'.proof-controls button')
-    const thumbs=get('.dam-sources')
+    const layerList=get('.dam-layer-list')
+    const preview=document.createElement('canvas')
+    preview.width=320
+    preview.height=200
+    const fields=list(panel,'[data-offset]')
     const w=proof.width, h=proof.height
-    const instruction=get('.dam-request')
-    const defaultPrompt=instruction.textContent
-    let prompt=defaultPrompt, example=false
-    let drawing, sources=[], revision=0, dark=false, names=true, phase=0
-    let task=0, pending=false
-    const paused=()=>{clearTimeout(task);task=0}
-    const lock=flag=>{
-      controls.forEach(b=>b.disabled=flag)
-      reset.disabled=flag || !sources.some(o=>o.dx || o.dy)
-      for (const handle of list(paper,'button')) handle.disabled=flag
+    let drawing, sources=[], revision=0, dark=false, example=false, selected=1, pending=false
+    const refreshPosition=()=>{
+      fields.forEach(input=>{
+        input.disabled=selected===0 || selected>sources.length || drawing.children[selected].hidden
+        input.value=drawing.children[selected][input.dataset.offset]
+      })
     }
-    function page(active) {
-      browse.hidden=active
-      panel.hidden=!active
-      root.dataset.area=active?'sheet':'files'
-      get('.dam-top label').hidden=active
-      docTab.hidden=!sources.length
-      pressed(docTab,active)
-      pressed(libTab,!active)
+    function chooseLayer(index) {
+      selected=index
+      for(const row of layerList.children) {
+        const active=Number(row.dataset.index)===index
+        row.classList.toggle('is-selected',active)
+        pressed(row.lastElementChild,active)
+      }
+      sources.forEach((o,i)=>{o.handle.hidden=!!drawing.children[i+1].hidden})
+      refreshPosition()
+    }
+    const layerViews=[]
+    function layers() {
+      layerViews.length=0
+      layerList.replaceChildren()
+      drawing.children.forEach((layer,index)=>{
+        const row=document.createElement('div')
+        const eye=document.createElement('button')
+        const select=document.createElement('button')
+        const label=document.createElement('span')
+        const thumbnail=document.createElement('canvas')
+        thumbnail.width=56
+        thumbnail.height=48
+        row.className='dam-layer-row'
+        row.dataset.index=index
+        eye.type=select.type='button'
+        eye.append(icon(1))
+        eye.setAttribute('aria-label',t('显示图层 ','Show layer ')+layer.name)
+        if(index===sources.length+1) eye.dataset.sheetNames=''
+        pressed(eye,true)
+        eye.onclick=()=>{
+          const item=drawing.children[index]
+          item.hidden=!item.hidden
+          pressed(eye,!item.hidden)
+          draw()
+          chooseLayer(index)
+          describe(3,t(item.hidden?'已隐藏图层 · ':'已显示图层 · ',item.hidden?'Layer hidden · ':'Layer visible · ')+item.name)
+        }
+        label.textContent=select.title=layer.name
+        select.onclick=()=>chooseLayer(index)
+        layerViews.push(thumbnail)
+        select.append(thumbnail,label)
+        row.append(eye,select)
+        layerList.prepend(row)
+      })
+      layerList.scrollTop=0
+    }
+    function refreshThumbnails() {
+      drawing.children.forEach(({canvas},i)=>{
+        const ctx=pixels(layerViews[i])
+        const ratio=Math.min(56/canvas.width,48/canvas.height)
+        const width=ratio*canvas.width, height=ratio*canvas.height
+        ctx.clearRect(0,0,56,48)
+        ctx.drawImage(canvas,(56-width)/2,(48-height)/2,width,height)
+      })
+    }
+    fields.forEach(input=>{
+      input.onchange=()=>{
+        if(!input.disabled && Number.isFinite(input.valueAsNumber)) {
+          const item=drawing.children[selected]
+          const next={left:item.left,top:item.top,[input.dataset.offset]:input.valueAsNumber}
+          sources[selected-1].move(next.left,next.top)
+        }
+        refreshPosition()
+      }
+    })
+    function draw() {
+      composite.clearRect(0,0,w,h)
+      for(const {canvas,left,top,hidden} of drawing.children) {
+        if(!hidden) composite.drawImage(canvas,left,top)
+      }
+
+    }
+    function updateTone() {
+      pressed(tone,dark)
+      $(tone,'span').textContent=dark?t('换浅色底','Light paper'):t('换深色底','Dark paper')
+    }
+    tone.onclick=()=>{
+      dark=!dark
+      const next=createDoc()
+      next.children.forEach((item,i)=>{ item.hidden=!!drawing.children[i].hidden })
+      drawing=next
+      refreshThumbnails()
+      draw()
+      updateTone()
+      describe(3,dark?t('已切换为深色底。','Switched to dark paper.'):t('已切换为浅色底。','Switched to light paper.'))
+    }
+    function lock(active) {
+      pending=active
+      for(const button of list(panel,'[data-save-sheet]')) button.disabled=active
+      reset.disabled=active || !sources.some(o=>o.dx || o.dy)
+      for(const box of [paper,layerList,get('.dam-position')]) box.inert=active
+      tone.disabled=active
+    }
+    function store(record) {
+      record.inputs=sources.map(({image,label,dx,dy})=>({image,label,dx,dy}))
+      record.dark=dark
+      record.hidden=drawing.children.map(layer=>!!layer.hidden)
+      record.modified=dark || record.hidden.some(Boolean) || sources.some(s=>s.dx || s.dy)
+      const ctx=pixels(preview)
+      ctx.clearRect(0,0,preview.width,preview.height)
+      ctx.drawImage(proof,0,0,preview.width,preview.height)
+      record.preview=preview.toDataURL('image/webp',.92)
+    }
+    function create(record) {
+      revision++
+      example=record.example
+      dark=!!record.dark
+      sources=record.inputs.map(item=>({...item}))
+      for(const handle of list(paper,'button')) handle.remove()
+      drawing=createDoc()
+      sources.forEach(addHandle)
+      layers()
+      record.hidden?.forEach((hidden,i)=>{
+        drawing.children[i].hidden=hidden
+        pressed(layerList.children[record.hidden.length-1-i].firstElementChild,!hidden)
+      })
+      chooseLayer(1)
+      refreshThumbnails()
+      draw()
+      updateTone()
+      lock(false)
     }
     function createDoc() {
       const children=[]
@@ -521,7 +985,7 @@
           ctx.drawImage(image,0,0,width,bh)
         })
       })
-      if (names) plane(t('文件名','File labels'),0,0,w,h,ctx=>{
+      plane(t('文件名','File labels'),0,0,w,h,ctx=>{
         ctx.textAlign='center'
         sources.forEach(({label},i)=>{
           if(feature) {
@@ -548,19 +1012,13 @@
       })
       return {width:w,height:h,children,canvas:proof}
     }
-    function draw() {
-      if (!drawing) return
-      composite.clearRect(0,0,w,h)
-      const limit=phase>=3?drawing.children.length:phase===2?1+sources.length:phase+1
-      for(const {canvas,left,top} of drawing.children.slice(0,limit)) composite.drawImage(canvas,left,top)
-    }
     // Handles sit outside the pixels. The preview and PSD share each layer's
     // position in document coordinates even after a resize or a paper change.
     function addHandle(source,index) {
       const handle=document.createElement('button')
       const layer=()=>drawing.children[index+1]
       const {width,height}=layer().canvas
-      const x=layer().left, y=layer().top
+      const x=layer().left-source.dx, y=layer().top-source.dy
       handle.type='button'
       handle.title=t('拖动或用方向键移动 ','Drag or use arrow keys to move ')+source.label
       handle.setAttribute('aria-label',handle.title)
@@ -582,11 +1040,14 @@
         progressNote()
       }
       function progressNote() {
+        refreshPosition()
         get('.dam-action-note').textContent=source.label+'  ·  X '+layer().left+'   Y '+layer().top
       }
       let drag
+      handle.onfocus=()=>chooseLayer(index+1)
       handle.onpointerdown=event=>{
         if (!event.isPrimary || event.button!==0) return
+        chooseLayer(index+1)
         const rect=proof.getBoundingClientRect()
         drag={id:event.pointerId, startX:event.clientX, startY:event.clientY,
           left:layer().left,top:layer().top,sx:w/rect.width,sy:h/rect.height}
@@ -608,138 +1069,19 @@
         const unit=event.shiftKey?10:1
         move(layer().left+delta[0]*unit,layer().top+delta[1]*unit)
       }
-      place(x,y)
+      place(layer().left,layer().top)
       source.reset=()=>place(x,y)
+      source.handle=handle
+      source.move=move
       paper.append(handle)
     }
     reset.onclick=()=>{
       sources.forEach(source=>source.reset())
       draw()
+      refreshPosition()
       reset.disabled=true
       describe(3,t('已还原所有图片的位置','All images are back in place.'))
     }
-    function ready() {
-      if (!drawing || phase!==3 || panel.hidden) return
-      brief.textContent=t('每张图单独一层。下载 PSD 后还能继续编辑。','Each image has its own layer. Save the PSD to keep editing.')
-      describe(3,example?t('试试单独拖动邮包','Try dragging the bag.'):t('拖动图片调整位置','Drag an image to move it.'))
-      if (!paper.querySelector('button')) sources.forEach(addHandle)
-      lock(false)
-    }
-    function phaseAt(step) {
-      if (step<=phase || (panel.hidden && step<3)) return
-      phase=step
-      steps.forEach((li,i)=>li.hidden=i>=step)
-      if (step===1) {
-        instruction.textContent=prompt
-        describe(2,t('先放入第一张图','Place the first image.'))
-      } else if (step===2) {
-        describe(2,t('排好图片，再标注文件名','Arrange and label.'))
-        brief.textContent=t('图片已排好，下一步标注文件名。','Layout ready. Next, add file names.')
-      } else if (step===3) {
-        instruction.textContent=prompt
-        ready()
-      }
-      draw()
-    }
-    function updateControls() {
-      pressed(captions,names)
-      $(tone,'span').textContent=dark?t('换浅色底','Light paper'):t('换深色底','Dark paper')
-      $(steps[2],'small').textContent=(sources.length+(names?2:1))+t(' 个图层',' layers')
-    }
-    function refresh() {
-      drawing=createDoc()
-      updateControls()
-      draw()
-    }
-    function type(time) {
-      instruction.textContent=prompt.slice(0,Math.ceil(prompt.length*Math.min(1,time/570)))
-    }
-    function start(automatic=false) {
-      if (!selected.size) return
-      paused()
-      const token=++revision
-      example=automatic
-      docTab.lastChild.textContent=example?t('角色设定.psd','Character.psd'):t('素材选集.psd','Selection.psd')
-      for (const handle of list(paper,'button')) handle.remove()
-      sources=[...selected].map(el=>({
-        dx:0,dy:0,
-        image:$(el,'.dam-thumb img'),
-        label:$(el,'b').textContent+'.'+el.dataset.filetype
-      }))
-      thumbs.replaceChildren(...sources.slice(0,5).map(({image,label})=>{
-        const copy=new Image()
-        copy.src=image.src
-        copy.alt=label
-        return copy
-      }))
-      if (sources.length>5) {
-        const rest=document.createElement('small')
-        rest.textContent='+'+(sources.length-5)
-        thumbs.append(rest)
-      }
-      prompt=automatic
-        ? t('做一页角色设定。海鹦放左边，信、邮包和围巾放右边，每张图单独一层。','Puffin on the left, letter, bag and scarf on the right. One layer per image.')
-        : defaultPrompt
-      page(true)
-      describe(2,t('读取选中的 '+sources.length+' 张图','Reading selection…'))
-      dark=false
-      names=true
-      drawing=null
-      phase=0
-      for(const li of steps) li.hidden=true
-      updateControls()
-      $(steps[0],'small').textContent=sources.length+t(' 份素材',sources.length===1?' asset':' assets')
-      $(steps[1],'small').textContent=w+' × '+h
-      lock(true)
-      composite.clearRect(0,0,w,h)
-      brief.textContent=t('正在排版…','Creating the layout…')
-      let typed=0
-      function stream(){
-        if(token!==revision||phase===3)return
-        typed+=chinese?3:8
-        instruction.textContent=prompt.slice(0,typed)
-        if (typed<prompt.length) task=setTimeout(stream,27)
-      }
-      if(automatic) type(0)
-      else if(reduced.matches) instruction.textContent=prompt
-      else stream()
-      pending=true
-      for(const {image} of sources) image.loading='eager'
-      Promise.all([document.fonts.ready,...sources.map(o=>o.image.decode())]).then(()=>{
-        if (token!==revision) return
-        pending=false
-        refresh()
-        ready()
-      }).catch(()=>{
-        if(token!==revision)return
-        pending=false
-        describe(-1,t('未能载入素材','Could not load the images.'))
-        brief.textContent=t('预览载入失败，请返回资产库重新选择。','A preview failed to load. Return to the library and try again.')
-      })
-    }
-    const finish=()=>{paused();if(sources.length) phaseAt(3)}
-    function home(replay=false) {
-      if (replay) {
-        paused()
-        revision++
-        sources=[]
-        drawing=null
-      } else finish()
-      page(false)
-      describe(-1,t('选好图片，交给 Agent 排版','Pick images to lay out with AI.'))
-    }
-    get('[data-choose-again]').onclick=libTab.onclick=()=>home()
-    docTab.onclick=()=>{finish();page(true);ready()}
-    get('[data-to-agent]').onclick=()=>{
-      start()
-      if (reduced.matches) finish()
-      else {
-        const token=revision
-        for (const i of [1,2,3]) setTimeout(()=>{if (token===revision) phaseAt(i)},i*340)
-      }
-    }
-    tone.onclick=()=>{dark=!dark;refresh()}
-    captions.onclick=()=>{names=!names;refresh()}
     for (const button of list(panel,'[data-save-sheet]')) button.onclick=async()=>{
       if (!drawing || pending) return
       const token=revision
@@ -756,12 +1098,11 @@
         link.click()
         setTimeout(()=>URL.revokeObjectURL(link.href),30000)
       } catch {
-        if (token===revision) brief.textContent=t('导出失败，请重试。','Could not export. Try again.')
+        if (token===revision) get('.dam-action-note').textContent=t('导出失败，请重试。','Could not export. Try again.')
       } finally {if (token===revision) lock(false)}
     }
-    return {home,start,type,phaseAt,finish}
+    return {create,store}
   }
-
 
   catalogue(document.querySelector('#library'))
 
