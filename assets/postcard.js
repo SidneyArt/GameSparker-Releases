@@ -309,7 +309,6 @@
     return ()=>{observer.disconnect();signal.abort();cancelAnimationFrame(frame)}
   }
 
-
   // The presets and the hand controls share the very same artwork and exporter.
   const desk = document.querySelector('#workspace')
   const part = selector => desk.querySelector(selector)
@@ -423,23 +422,20 @@
     }
   }
   part('[data-html]').onclick=()=>saveGame(part('[data-html]'),rules,part('.play-tip'))
-  async function saveGame(button,settings,status) {
-    button.disabled=true
-    const title=text('风铃岛来信.html','Windbell-Mail.html')
+  async function standaloneMail(settings) {
     const chosen=JSON.stringify({extra:settings.extra,breeze:settings.breeze})
-    try {
-      const assets = await Promise.all([back.src,bird.img.src].map(async src=>{
-        const res=await fetch(src)
-        if(!res.ok) throw Error()
-        const blob=await res.blob()
-        return new Promise((resolve,reject)=>{
-          const reader=new FileReader()
-          reader.onload=()=>resolve(reader.result)
-          reader.onerror=reject
-          reader.readAsDataURL(blob)
-        })
-      }))
-      const standalone=`<!doctype html><html lang="${zh?'zh-CN':'en'}"><meta charset="utf-8"><title>Sky Post</title>
+    const assets = await Promise.all([back.src,bird.img.src].map(async src=>{
+      const res=await fetch(src)
+      if(!res.ok) throw Error()
+      const blob=await res.blob()
+      return new Promise((resolve,reject)=>{
+        const reader=new FileReader()
+        reader.onload=()=>resolve(reader.result)
+        reader.onerror=reject
+        reader.readAsDataURL(blob)
+      })
+    }))
+    return `<!doctype html><html lang="${zh?'zh-CN':'en'}"><meta charset="utf-8"><title>Sky Post</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>
 body{margin:0;display:grid;min-height:100dvh;place-content:center;background:#142439;color:white;text-align:center;font:16px/1.5 system-ui}
 canvas{width:min(96vw,146vh,1280px);aspect-ratio:16/9;display:block;cursor:pointer;touch-action:manipulation;border-radius:12px}
@@ -449,11 +445,12 @@ const images=${JSON.stringify(assets)}.map(src=>{const img=new Image(); img.src=
 Promise.all(images.map(i=>i.decode())).then(()=>{const field=document.querySelector('canvas')
 field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,${zh},${chosen})})
 </script></html>`
-      const link=document.createElement('a')
-      link.download=title
-      link.href=URL.createObjectURL(new Blob([standalone],{type:'text/html;charset=utf-8'}))
-      link.click()
-      setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  }
+  async function saveGame(button,settings,status) {
+    button.disabled=true
+    try {
+      const html=await standaloneMail(settings)
+      downloadBlob(new Blob([html],{type:'text/html;charset=utf-8'}),text('风铃岛来信.html','Windbell-Mail.html'))
     } catch {
       status.textContent=text('下载失败，请重试。','Could not save the game. Please try again.')
     } finally { button.disabled=false }
@@ -541,9 +538,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     captions(initial.question,initial.answer)
   })
 
-
-
-  // The postcard, the second example and both downloads use the same project state.
+  // The board, timeline, game and downloads all use the live artwork.
   const relay = document.querySelector('.relay')
   const paper = relay.querySelector('[data-linked-proof]')
   const mini = relay.querySelector('[data-linked-game]')
@@ -558,6 +553,200 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   const typeReady = document.fonts.load('600 21px Space').catch(()=>[])
   let typeLoaded = false
   typeReady.then(()=>{ typeLoaded = true; syncRelay() })
+  // Render the user's current layers with each sky. The thumbnails, shot and
+  // export all use the same artwork rectangle, excluding the paper margins.
+  const pick = selector=>relay.querySelector(selector)
+  const boardView = pick('.choice-board')
+  const variantSkies = new Map()
+  function putArt(ctx, skyImage, items) {
+    const scale = Math.max(1600/skyImage.naturalWidth,900/skyImage.naturalHeight)
+    const w=skyImage.naturalWidth*scale,h=skyImage.naturalHeight*scale
+    ctx.drawImage(skyImage,(1600-w)/2,(900-h)/2,w,h)
+    for (const item of items) {
+      ctx.save()
+      ctx.translate(item.x*1600,item.y*900)
+      ctx.rotate(item.angle)
+      const lw=1600*item.width,lh=lw/item.ratio
+      ctx.drawImage(item.img,-lw/2,-lh/2,lw,lh)
+      ctx.restore()
+    }
+  }
+  function paintOption(button) {
+    const image = variantSkies.get(button.dataset.palette)
+    if (!image?.naturalWidth || objects.some(s=>!s.img.naturalWidth)) return
+    const canvas = button.querySelector('canvas'),ctx = canvas.getContext('2d')
+    ctx.imageSmoothingQuality='high'
+    ctx.setTransform(canvas.width/1600,0,0,canvas.height/900,0,0)
+    putArt(ctx,image,objects)
+  }
+  // Character study on the left, turntable on the right. Their native sizes
+  // add up to the 1280 × 720 canvas. The two clips remain independent.
+  function drawStudy(canvas,item,doc) {
+    const c=canvas.getContext('2d')
+    c.imageSmoothingQuality='high'
+    c.fillStyle='#fff8e7'
+    c.fillRect(0,0,560,720)
+    c.fillStyle='#162c48'
+    c.font='italic 700 66px Georgia,serif'
+    c.fillText('Sky Post',46,108)
+    c.drawImage(doc.children[5].canvas,337,34,189,85)
+    c.fillStyle='#d35130'
+    c.fillRect(46,149,466,3)
+    const w=Math.min(468,385*item.ratio),h=w/item.ratio
+    c.drawImage(item.img,280-w/2,366-h/2,w,h)
+    c.fillStyle='#162c48'
+    c.font='600 20px Space, sans-serif'
+    c.fillText('W I N D B E L L    I S L A N D',46,650)
+    c.font='600 20px Space, sans-serif'
+    c.fillText('01  /  03',429,650)
+    c.drawImage(doc.children[6].canvas,0,0,920,18,46,589,469,11)
+  }
+
+  function renderBoard(doc) {
+    drawStudy(pick('[data-study]'),bird,doc)
+    const artwork=doc.canvas
+    for (const button of palettes) {
+      const name = button.dataset.palette
+      if (!variantSkies.has(name)) {
+        const skyImage = new Image()
+        variantSkies.set(name,skyImage)
+        skyImage.onload=()=>paintOption(button)
+        skyImage.onerror=()=>{variantSkies.delete(name)}
+        skyImage.src=skies.find(b=>b.dataset.sky===name).dataset.src
+      }
+      paintOption(button)
+    }
+    for (const canvas of [pick('[data-art-cut]'),pick('[data-take="1"]')]) {
+      const ctx=canvas.getContext('2d')
+      ctx.imageSmoothingQuality='high'
+      ctx.drawImage(artwork,32,32,1600,900,0,0,canvas.width,canvas.height)
+    }
+  }
+  const editProof=pick('[data-edit-proof]')
+  editProof.onclick=()=>returnToDesk(false)
+
+  // The short uses the project cover, a character study, the actual turntable
+  // and a local score. Start times are shared by playback and the .scut file.
+  const reel=pick('.reel')
+  const turntable=pick('[data-figure]')
+  const soundtrack=new Audio()
+  soundtrack.preload='none'
+  const scrub=pick('[data-seek-film]')
+  const startFilm=pick('[data-movie-start]')
+  const roll=pick('[data-roll]')
+  const quiet=pick('[data-quiet]')
+  const swap=pick('[data-swap-cut]')
+  const scores=[...relay.querySelectorAll('[data-score-src]')]
+  const problem=pick('.reel-error')
+  let musicIndex=0, artFirst=false, playingFilm=false, filmFrame=0
+  const stillSources=['Sources/Sketch.webp','Artwork.png','Sources/Turntable.mp4']
+  const sounds=['Sources/Music Box.mp3','Sources/Summer Dusk.mp3']
+  const shotTitles=text(['角色草图','你的插画','手办转台'],['Sketch','Your artwork','Turntable'])
+  const cuts = () => (artFirst?[1,0,2]:[0,1,2]).map((shot,i)=>({
+    shot, start:3*i, duration:i===2?6:3, source:stillSources[shot]
+  }))
+  const clock=seconds=>'00:'+String(Math.floor(seconds)).padStart(2,'0')
+  function cue(seconds) {
+    const clip=cuts().find(c=>seconds<c.start+c.duration) ?? cuts()[2]
+    scrub.value=seconds
+    scrub.setAttribute('aria-valuetext',clock(seconds)+' · '+shotTitles[clip.shot])
+    pick('.film-bed').style.setProperty('--pos',seconds/12*100+'%')
+    pick('[data-clock]').textContent=clock(seconds)
+    if (+reel.dataset.takeNumber!==clip.shot || !pick('[data-shot-title]').textContent) {
+      reel.dataset.takeNumber=clip.shot
+      pick('[data-shot-title]').textContent=shotTitles[clip.shot]
+    }
+    if (clip.shot!==2) {
+      turntable.pause()
+    } else {
+      if (turntable.networkState===HTMLMediaElement.NETWORK_EMPTY) turntable.load()
+      const at=seconds-clip.start
+      if (!playingFilm || Math.abs(turntable.currentTime-at)>.18) turntable.currentTime=at
+      if (playingFilm && turntable.paused && !soundtrack.paused) turntable.play().catch(()=>{})
+    }
+  }
+  function filmState(active) {
+    playingFilm=active
+    reel.toggleAttribute('data-playing',active)
+    for (const action of [roll,startFilm]) action.setAttribute('aria-label',active?text('暂停短片','Pause film'):text('播放短片','Play film'))
+    cancelAnimationFrame(filmFrame)
+    if (!active) {
+      soundtrack.pause()
+      turntable.pause()
+    }
+  }
+  function updateTime() {
+    if (!playingFilm) return
+    if (soundtrack.currentTime>=12 || soundtrack.ended) {
+      filmState(false)
+      cue(12)
+      return
+    }
+    cue(soundtrack.currentTime)
+    filmFrame=requestAnimationFrame(updateTime)
+  }
+  function failedPlayback() {
+    filmState(false)
+    problem.textContent=text('短片暂时无法播放，请重试。','Film unavailable. Try again.')
+  }
+  function playFilm() {
+    problem.textContent=''
+    if (+scrub.value>=12) cue(0)
+    const source=scores[musicIndex].dataset.scoreSrc
+    if (soundtrack.getAttribute('src')!==source) soundtrack.src=source
+    soundtrack.currentTime=+scrub.value
+    filmState(true)
+    soundtrack.play().catch(error=>{if(playingFilm && error.name!=='AbortError') failedPlayback()})
+    updateTime()
+  }
+  startFilm.onclick=roll.onclick=()=>playingFilm ? filmState(false) : playFilm()
+  scrub.oninput=()=>{
+    if (playingFilm) soundtrack.currentTime=+scrub.value
+    cue(+scrub.value)
+  }
+  quiet.onclick=()=>{
+    soundtrack.muted=!soundtrack.muted
+    quiet.setAttribute('aria-pressed',String(soundtrack.muted))
+    quiet.setAttribute('aria-label',soundtrack.muted ? text('打开声音','Unmute') : text('静音','Mute'))
+  }
+  swap.onclick=()=>{
+    artFirst=!artFirst
+    swap.setAttribute('aria-pressed',String(artFirst))
+    swap.querySelector('span').textContent=artFirst?text('用角色草图开场','Open with the sketch'):text('用我的插画开场','Open with my artwork')
+    reel.toggleAttribute('data-swapped',artFirst)
+    cue(0)
+    if (playingFilm) soundtrack.currentTime=0
+  }
+  function setScore(index) {
+    musicIndex=index
+    scores.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===musicIndex)))
+    const wave=pick('[data-wave]'),ctx=wave.getContext('2d')
+    const peaks=atob(scores[index].dataset.peaks)
+    ctx.clearRect(0,0,wave.width,wave.height)
+    ctx.fillStyle='#92d5c8'
+    for(let i=0;i<peaks.length;i++){
+      const h=Math.max(2,peaks.charCodeAt(i)*wave.height/255)
+      ctx.fillRect(4*i,(wave.height-h)/2,3,h)
+    }
+  }
+  scores.forEach((b,i)=>b.onclick=()=>{
+    setScore(i)
+    playFilm()
+  })
+  turntable.addEventListener('error',failedPlayback)
+  turntable.addEventListener('loadedmetadata',()=>cue(+scrub.value))
+  // Pause an offscreen preview, including when the visitor switches projects.
+  new IntersectionObserver(([entry])=>{
+    if (!entry.isIntersecting) filmState(false)
+    else if (turntable.preload==='none') turntable.preload='metadata'
+  }).observe(reel)
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) filmState(false) })
+  document.addEventListener('play',event=>{
+    if (event.target!==turntable && event.target.tagName==='VIDEO') filmState(false)
+  },true)
+  setScore(0)
+  cue(0)
+
   function updateOutputs() {
     if (!typeLoaded) return
     const art = [back,bird.img]
@@ -569,6 +758,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
       const ctx = paper.getContext('2d')
       ctx.imageSmoothingQuality = 'high'
       ctx.drawImage(doc.canvas,0,0,paper.width,paper.height)
+      renderBoard(doc)
       lastPrint = signature
       paper.dataset.scene = area.dataset.scene
     }
@@ -582,6 +772,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   }
   function syncRelay() {
     for (const button of palettes) button.setAttribute('aria-pressed',String(button.dataset.palette === area.dataset.scene))
+    boardView.dataset.activeSky = area.dataset.scene
     stock.children[0].src = back.src
     stock.children[1].src = bird.img.src
     if (visible) updateOutputs()
@@ -589,7 +780,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   new IntersectionObserver(([entry])=>{
     visible = entry.isIntersecting
     if (visible) updateOutputs()
-  },{rootMargin:'240px'}).observe(paper)
+  },{rootMargin:'300px'}).observe(relay)
   for (const img of [back, ...objects.map(item=>item.img)]) img.addEventListener('load',syncRelay)
   area.addEventListener('lostpointercapture', syncRelay)
   area.addEventListener('keydown', syncRelay)
@@ -626,11 +817,156 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   downloadPaper.onclick = async () => {
     if (requests.size || exporting) return
     downloadPaper.disabled = true
-    try { await saveCard('psd',msg=>{ message.textContent=msg }) }
+    try { await saveCard('psd',msg=>{ pick('[data-proof-status]').textContent=msg }) }
     finally { downloadPaper.disabled=false }
   }
 
   display()
+
+  function presentation() {
+    const title=text('角色短片','Character film')
+    const video=cuts().map(({source,start,duration,shot})=>({
+      id:'shot-'+shot,source,start,duration,fit:shot===2?'contain':'cover',x:shot===2?280/1280:0,volume:0
+    }))
+    return {
+      format:'sparkcrate.cut/1',name:title,width:1280,height:720,fps:24,
+      tracks:[
+        {id:'image',kind:'video',name:text('镜头','Shots'),clips:video},
+        {id:'study',kind:'video',name:text('角色原画','Character art'),clips:[
+          {id:'drawing',start:6,duration:6,source:'Sources/Character.png',fit:'contain',x:-360/1280,volume:0}
+        ]},
+        {id:'music',kind:'audio',name:text('配乐','Music'),clips:[
+          {id:'score',start:0,duration:12,source:sounds[musicIndex]}
+        ]}
+      ]
+    }
+  }
+  function layoutBoard(scene) {
+    const nodes=[],edges=[]
+    function file(id,x,y,width,height,path,mime) {
+      nodes.push({id,x,y,width,height,type:'file',file:path,mime})
+    }
+    function connect(fromNode,toNode,label) {
+      edges.push({id:fromNode+'-'+toNode,fromNode,fromSide:'right',toNode,toSide:'left',toEnd:'arrow',label})
+    }
+    file('actor',0,130,350,245,'Sources/Puffin.webp','image/webp')
+    file('cloud',0,415,350,190,'Sources/Cloud.webp','image/webp')
+    nodes.push({id:'request',x:0,y:670,width:350,height:120,type:'text',text:text('换一片天空，保留角色和云的位置。','Try a new sky without moving the puffin or cloud.')})
+    for(const [i,btn] of palettes.entries()){
+      const id=btn.dataset.palette, y=i*325
+      file('sky-'+id,475,y+50,275,187,'Sources/'+id+'.webp','image/webp')
+      file('proof-'+id,890,y,435,282,'Options/'+id+'.png','image/png')
+      connect('sky-'+id,'proof-'+id,btn.textContent.trim())
+      connect(id===scene?'actor':'cloud','proof-'+id)
+    }
+    file('chosen',1510,265,550,410,text('风铃岛.psd','Windbell.psd'),'image/vnd.adobe.photoshop')
+    file('print',2210,55,406,270,'Artwork.png','image/png')
+    file('model',2210,624,406,390,stillSources[2],'video/mp4')
+    file('sketch',2210,345,406,255,stillSources[0],'image/webp')
+    file('drawing',2210,1060,330,450,'Sources/Character.png','image/png')
+    file('timeline',2760,348,384,160,text('角色短片.scut','Character film.scut'),'application/x-sparkcrate-cut')
+    file('mail',2760,96,384,160,text('风铃岛来信.html','Windbell Mail.html'),'text/html')
+    connect('proof-'+scene,'chosen',text('选用','Chosen'))
+    connect('chosen','print')
+    for(const id of ['model','sketch','print','drawing']) connect(id,'timeline')
+    connect('print','mail')
+    return {nodes,edges}
+  }
+  function getImage(src) {
+    const copy=new Image()
+    copy.src=src
+    return copy.decode().then(()=>copy)
+  }
+  async function snapshot() {
+    // Freeze the URLs and transforms before loading any optional dependencies.
+    const items=objects.map(s=>({...s}))
+    const [sky,...layers]=await Promise.all([back,...items.map(s=>s.img)].map(img=>getImage(img.src)))
+    items.forEach((item,i)=>{item.img=layers[i]})
+    await typeReady
+    return {sky,items}
+  }
+  async function png(canvas){
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+    return new Uint8Array(await blob.arrayBuffer())
+  }
+  function downloadBlob(blob,name) {
+    const a=document.createElement('a')
+    a.download=name
+    a.href=URL.createObjectURL(blob)
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+  // Only public, same-origin sample files go into the archive. Everything,
+  // including the language and the active edit, is captured at download time.
+  const archive=pick('[data-archive]')
+  const archiveNote=pick('[data-zip-status]')
+  archive.onclick=async()=>{
+    if (archive.disabled) return
+    if (requests.size || desk.hasAttribute('aria-busy')) {
+      archiveNote.textContent=text('请等这一笔修改完成后再下载。','Wait for the current edit to finish and try again.')
+      return
+    }
+    archive.disabled=true
+    archiveNote.textContent=text('正在浏览器里整理源稿和素材…','Packing the source files in your browser…')
+    const scene=area.dataset.scene
+    const cut=presentation()
+    const boardFile=layoutBoard(scene)
+    const sources=[
+      ['Sources/Puffin.webp',bird.img.src],
+      ['Sources/Cloud.webp',objects[0].img.src],
+      [stillSources[0],pick('[data-sketch]').src],
+      [stillSources[2],turntable.src],
+      ...scores.map((s,i)=>[sounds[i],s.dataset.scoreSrc]),
+      ...skies.map(b=>['Sources/'+b.dataset.sky+'.webp',b.dataset.src])
+    ]
+    try {
+      const files={}
+      const pack=async([name,src])=>{
+        const response=await fetch(src)
+        if (!response.ok) throw Error(name)
+        files[name]=new Uint8Array(await response.arrayBuffer())
+      }
+      const [{zipSync},writer,{sky,items},html]=await Promise.all([
+        import(archive.dataset.zipModule),import(formats.dataset.writer),snapshot(),
+        standaloneMail(activeRules()),Promise.all(sources.map(pack))
+      ])
+      const encode=value=>new TextEncoder().encode(value)
+      files[text('风铃岛来信.html','Windbell Mail.html')]=encode(html)
+      files[text('角色短片.scut','Character film.scut')]=encode(JSON.stringify(cut,null,2))
+      files[text('方案对比.canvas','Options.canvas')]=encode(JSON.stringify(boardFile,null,2))
+      const doc=compose(sky,items)
+      files[text('风铃岛.psd','Windbell.psd')]=writer.encode(doc)
+      files['Windbell.png']=await png(doc.canvas)
+      const output=document.createElement('canvas')
+      output.width=560
+      output.height=720
+      drawStudy(output,items[1],doc)
+      files['Sources/Character.png']=await png(output)
+      output.width=1600
+      output.height=900
+      const ctx=output.getContext('2d')
+      ctx.drawImage(doc.canvas,32,32,1600,900,0,0,1600,900)
+      files['Artwork.png']=await png(output)
+      for(const b of skies){
+        const name=b.dataset.sky
+        if (name!==scene) putArt(ctx,await getImage(b.dataset.src),items)
+        files['Options/'+name+'.png']=name===scene ? files['Artwork.png'] : await png(output)
+      }
+      files['Readme.md']=encode(text(
+        '# 云端邮差\n\n在 SparkCrate 中打开解压后的 Sky Post 文件夹，保持子目录名称不变。\n\n从 方案对比.canvas 查看三版对比。风铃岛.psd 是选中的七层明信片，Windbell.png 是成品。Artwork.png 是短片采用的无边框画面。\n\n打开 角色短片.scut 继续剪辑。Sources 里有草图、手办转台和两首配乐。想替换镜头，先从改过的稿件导出一份新图，再在时间线上替换对应片段。\n\n在浏览器中打开 风铃岛来信.html 即可离线试玩。游戏包含下载时的角色、背景与规则。各文件都是独立副本。',
+        '# Sky Post\n\nOpen the extracted Sky Post folder in SparkCrate. Keep its folder structure intact.\n\nCompare the three options in Options.canvas. Windbell.psd is your seven-layer postcard, Windbell.png is the print and Artwork.png is the shot used in the cut.\n\nOpen Character film.scut to edit the film. Sources includes the sketch, turntable and two scores. To update a shot, export your new artwork and replace the clip on the timeline.\n\nOpen Windbell Mail.html in a browser to play offline. It includes the character, sky and rules at download time. These are independent copies.'
+      ))
+      // The media is already compressed. Store it directly and keep the
+      // download independent of external scripts or a remote packaging service.
+      const bytes=zipSync({'Sky Post':files},{level:0})
+      downloadBlob(new Blob([bytes],{type:'application/zip'}),'Sky-Post.zip')
+      archiveNote.textContent=text('项目已打包。解压后打开 Sky Post 文件夹。','Ready. Unzip and open the Sky Post folder.')
+    } catch {
+      archiveNote.textContent=text('项目文件未能全部载入，请检查网络并重试。','Could not load all project files. Check your connection and try again.')
+    } finally {
+      archive.disabled=false
+    }
+  }
 
   const formats = get('#formats')
   function setOpen(open, focus = false) {
@@ -732,30 +1068,17 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     if (notify===say) setOpen(false,true)
     exporting = save.disabled = true
     const scene = area.dataset.scene
-    const items = objects.map(s => ({ ...s }))
     const isPSD = format === 'psd'
     notify(text('正在准备文件…','Preparing your file…'))
     try {
-      // Keep the snapshot independent of edits while the optional writer loads.
-      const clone = async image => {
-        const copy = new Image()
-        copy.src = image.src
-        await copy.decode()
-        return copy
-      }
-      const [sky, ...art] = await Promise.all([back, ...items.map(s => s.img)].map(clone))
-      items.forEach((item, i) => { item.img = art[i] })
+      const {sky,items} = await snapshot()
       const writer = isPSD ? await import(formats.dataset.writer) : null
       await typeReady
       const doc = compose(sky, items)
       const blob = writer
         ? new Blob([writer.encode(doc)], {type:'image/vnd.adobe.photoshop'})
         : await new Promise(done => doc.canvas.toBlob(done,'image/png'))
-      const a = document.createElement('a')
-      a.download = `Sky-Post-${scene}.${format}`
-      a.href = URL.createObjectURL(blob)
-      a.click()
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000)
+      downloadBlob(blob,'Sky-Post-'+scene+'.'+format)
       notify(isPSD
         ? text('PSD 已导出，打开后可继续编辑 7 个图层。','PSD exported · 7 separate layers')
         : text('明信片已导出 · PNG 1664 × 1080','Postcard exported · PNG 1664 × 1080'))
