@@ -587,6 +587,16 @@
     }
     tick(start)
   }
+  desk.addEventListener('campaign-open',({detail:{fixed,name,layout}})=>{
+    if (project!=='yuzu-campaign') return
+    const panel=find('[data-thread="yuzu-campaign"]')
+    find('.brief',panel).textContent=t('打开组图里的'+name+'。','Open the '+name.toLowerCase()+' from this set.')
+    find('.reply p',panel).textContent=fixed
+      ? t('这张已锁定。可以查看图层，试排不会改到定稿。','This one is locked. Inspect the layers or try a layout without changing the approved art.')
+      : t('可以单独换构图。选好后点“采用此构图”，另外三张会保留。','Pick a composition and choose “Use layout” to change just this size.')
+    turn(panel,[[t('打开分层稿','Open PSD'),name],[t('当前构图','Layout'),layout]])
+  })
+
   desk.addEventListener('postcard-edit',({detail}) => {
     cancelRead()
     if (speaking?.reply.closest('[data-thread]') === thread) stopStream()

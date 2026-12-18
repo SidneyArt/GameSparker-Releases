@@ -172,23 +172,35 @@
     const clamp = (n, a, b) => Math.min(b, Math.max(a, n))
     const total = extra ? 5 : 3
     if(onPlace) breeze=false
-    const scale = Math.max(1280 / art[0].naturalWidth, 720 / art[0].naturalHeight)
-    const width = art[0].naturalWidth * scale
-    const height = art[0].naturalHeight * scale
-    const h = Math.min(228,234*art[1].naturalHeight/art[1].naturalWidth)
-    const w = h*art[1].naturalWidth/art[1].naturalHeight
+    // Keep the running game when the art director swaps a source. Updating
+    // image dimensions must not recreate the level or reset collected letters.
+    let width, height, h, w
+    function measureArt() {
+      if (art.some(img => !img.naturalWidth)) return
+      const scale = Math.max(1280 / art[0].naturalWidth, 720 / art[0].naturalHeight)
+      width = art[0].naturalWidth * scale
+      height = art[0].naturalHeight * scale
+      const aspect = art[1].naturalWidth / art[1].naturalHeight
+      h = Math.min(246, 256 / aspect)
+      w = h * aspect
+    }
+    measureArt()
+    for (const img of art) on(img, 'load', () => {
+      measureArt()
+      request()
+    })
     const travel = (u,v) => { goalX = clamp(u,w/2+10,1270-w/2); goalY = clamp(v,h/2+12,708-h/2) }
     canvas.dataset.goal = total
     canvas.dataset.wind = breeze ? 'on' : 'off'
     const progress = () => {
       if (onPlace) {
-        status.textContent=language('拖动信封，或用回车选信、方向键移动。','Drag a letter or use Enter to select one and arrows to move it.')
+        status.textContent=language('拖动信封调整路线','Drag the letters')
         return
       }
       canvas.dataset.score = score
       status.textContent = score===total
-        ? language('信都收齐了！点画面或按空格再玩。','All letters collected! Click or press Space to play again.')
-        : language('点信封或按方向键，让海鹦飞过去。','Tap a letter or steer with the arrow keys.') + '  ' + score + ' / ' + total
+        ? language('已收齐，点画面重玩','Tap to replay')
+        : language('点信封收信','Tap a letter') + '  ' + score + ' / ' + total
     }
     function reset() {
       time = 0
@@ -632,7 +644,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     arrangingMail=edit
     mini.toggleAttribute('data-arranging',edit)
     routeButton.setAttribute('aria-pressed',String(edit))
-    routeButton.querySelector('span').textContent=edit?text('完成，开始试飞','Play my route'):text('编排送信路线','Edit the route')
+    routeButton.querySelector('span').textContent=edit?text('试飞','Fly'):text('编辑路线','Edit route')
     resetRoute.hidden=!edit
     lastGame=undefined
     updateOutputs()
@@ -778,13 +790,13 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
         history.pop()
       }
       display()
-      if (!game.hidden) startGame()
       const label=palettes.find(b=>b.dataset.palette===target).textContent.trim()
       const before=Math.round(previous.layers[1].width*100), after=Math.round(bird.width*100)
       const size=before===after?'':text('主体宽度 ','Subject width ')+before+'% → '+after+'% · '
       messageBoard.textContent=label+' · '+size+text('已同步到源稿、短片和游戏。','Updated the PSD, film and game.')
       if (!reduce.matches) {
         motion(paper,[{opacity:.55},{opacity:1}])
+        if (boardView.dataset.view==='pair') motion(mini,[{opacity:.55},{opacity:1}])
         if(change.action==='study'){
           palettes.forEach((b,i)=>b.animate([{opacity:.4,transform:'translateX(-6px)'},{opacity:1,transform:'none'}],{duration:310,delay:i*110,fill:'backwards'}))
         }
@@ -1005,7 +1017,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   const swap=pick('[data-swap-cut]')
   const scores=[...relay.querySelectorAll('[data-score-src]')]
   const problem=pick('.reel-error')
-  let musicIndex=0, artFirst=false, playingFilm=false, filmFrame=0
+  let musicIndex=0, artFirst=true, playingFilm=false, filmFrame=0
   const stillSources=['Sources/Sketch.webp','Artwork.png','Sources/Turntable.mp4']
   const sounds=['Sources/Music Box.mp3','Sources/Summer Dusk.mp3']
   const shotTitles=text(['角色草图','你的插画','手办转台'],['Sketch','Your artwork','Turntable']).concat(captionsBySky)
@@ -1154,8 +1166,10 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
       lastPrint = signature
       paper.dataset.scene = area.dataset.scene
     }
+    mini.dataset.pose = nextPose
+    paper.dataset.pose = nextPose
     const {extra,breeze} = activeRules()
-    const current = key + extra + breeze
+    const current = [extra, breeze, arrangingMail].join('/')
     if (current !== lastGame) {
       stopPreview?.()
       stopPreview = playMail(mini,message,art,zh,activeRules(),arrangingMail?positions=>{
@@ -1166,6 +1180,9 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
   }
   function syncRelay() {
     for (const button of palettes) button.setAttribute('aria-pressed',String(button.dataset.palette === area.dataset.scene))
+    for (const b of relay.querySelectorAll('[data-shared-sky]')) {
+      b.setAttribute('aria-pressed',String(b.dataset.sharedSky===area.dataset.scene))
+    }
     boardView.dataset.activeSky = area.dataset.scene
     refreshBoard()
     if (visible) updateOutputs()
@@ -1284,8 +1301,36 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),30000)
   }
-  // Only public, same-origin sample files go into the archive. Everything,
-  // including the language and the active edit, is captured at download time.
+  // The print, playable preview and board share the same source controls.
+  // Switching views never creates a second copy of the project.
+  const views = [...relay.querySelectorAll('[data-view-key]')]
+  function showView(view) {
+    boardView.dataset.view = view
+    for (const button of views) button.setAttribute('aria-pressed', String(button.dataset.viewKey === view))
+    if (view !== 'film' && playingFilm) filmState(false)
+    if (view === 'board') drawWires()
+    if (visible) updateOutputs()
+  }
+  for (const button of views) button.onclick = () => showView(button.dataset.viewKey)
+  pick('[data-show-pair]').onclick = () => {
+    showView('pair')
+    views[0].focus({preventScroll:true})
+    boardView.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})
+  }
+  part('.open-board').addEventListener('click', () => showView('board'))
+  for (const button of relay.querySelectorAll('[data-shared-sky]')) {
+    button.onclick = () => {
+      if (button.dataset.sharedSky !== area.dataset.scene) applyChoice({sky:button.dataset.sharedSky})
+    }
+  }
+  function followViewLink() {
+    if (location.hash === '#reel-title') showView('film')
+    if (location.hash === '#mail-game-title') showView('pair')
+  }
+  window.addEventListener('hashchange', followViewLink)
+  followViewLink()
+
+  // Capture the current composition, placements and cuts before fetching files.
   const archive=pick('[data-archive]')
   const archiveNote=pick('[data-zip-status]')
   archive.onclick=async()=>{
