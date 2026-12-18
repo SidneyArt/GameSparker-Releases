@@ -26,14 +26,14 @@
 <link rel="preload" href="/assets/fonts/inter.woff2?v=7607354f1c" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=d146bbbe52">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SparkCrate","description":"Organize your creative assets in SparkCrate. Work with an AI agent on your own files, from layered art and playable games to precise video edits and 3D props.","applicationCategory":"DesignApplication","operatingSystem":"Windows x64","inLanguage":"en","url":"https://sparkcrate.app/","screenshot":"https://sparkcrate.app/media/tour/gallery-en.webp","image":"https://sparkcrate.app/assets/mark.svg?v=a0ebf466b6b5","downloadUrl":"https://github.com/SidneyArt/SparkCrate-Releases/releases/latest"}</script>
-<script src="/assets/site.js?v=574b1d85aa" defer></script>
-<link rel="stylesheet" href="/assets/desk.css?v=2936ed909a">
+<script src="/assets/site.js?v=b5aab24178" defer></script>
+<link rel="stylesheet" href="/assets/desk.css?v=fb16cd352d">
 <script defer src="/assets/desk.js?v=a24c891c65"></script>
 <script defer src="/assets/book.js?v=9c0b4c0dd4"></script>
 <script defer src="/assets/editions.js?v=11adeab250"></script>
-<script defer src="/assets/postcard.js?v=55d6e3f42c"></script>
+<script defer src="/assets/postcard.js?v=3cabafbe4d"></script>
 <script defer src="/assets/objects.js?v=2de6d8304b"></script>
-<script defer src="/assets/bench.js?v=c41494da51"></script>
+<script defer src="/assets/bench.js?v=adc690de0e"></script>
 </head>
 <body class="homepage">
 <script>try{const v=localStorage.getItem('gs-guide-theme');document.body.classList.toggle('reading-light',v?v==='light':true)}catch{document.body.classList.add('reading-light')}</script>
@@ -51,8 +51,8 @@
 <main id="main">
 <section class="intro wrap" aria-labelledby="headline">
   <div class="pitch">
-    <h1 id="headline">Put <em>AI<svg aria-hidden="true" viewBox="0 0 119 18" preserveAspectRatio="none" fill="currentColor"><path d="M1 13 Q50 -1 110 4 Q123 7 116 9 Q58 6 7 16Z"/><path d="M35 15 Q75 8 99 12 L101 14 Q72 13 35 17Z"/></svg></em> to work on your files.</h1>
-    <p>SparkCrate brings an AI agent to your asset library. Make layered art, video edits and playable games.</p>
+    <h1 id="headline">One workspace for you and <em>AI<svg aria-hidden="true" viewBox="0 0 119 18" preserveAspectRatio="none" fill="currentColor"><path d="M1 13 Q50 -1 110 4 Q123 7 116 9 Q58 6 7 16Z"/><path d="M35 15 Q75 8 99 12 L101 14 Q72 13 35 17Z"/></svg></em>.</h1>
+    <p>Organize your assets in SparkCrate. Ask AI to edit a layer or cut a clip, then keep working in the same file.</p>
     <div class="launch"><a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.19/SparkCrate-Setup-0.2.19.exe"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 17 17" fill="currentColor"><path d="M0 0h8v8H0zM9 0h8v8H9zM0 9h8v8H0zM9 9h8v8H9z"/></svg>Download for Windows</a>
       <div class="release-line"><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.19" data-version>v0.2.19</a><span>Windows x64</span></div>
     </div>
@@ -77,7 +77,15 @@
 <button type="button" data-pick="tide-radio"><img width="62" height="35" alt="" src="/media/tour/rail-tide-radio.webp?v=a18ac90647"><span>Sea Breeze Calling<small>Edit a clip</small></span><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button>
 <button type="button" data-pick="realistic-interior"><img width="62" height="35" alt="" src="/media/tour/rail-realistic-interior.webp?v=21db99817f"><span>Window Light<small>Extract models</small></span><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button>
 <button type="button" data-pick="cartoon-match"><img width="62" height="35" alt="" src="/media/tour/rail-cartoon-match.webp?v=63d1ce2684"><span>Candy Match-3<small>Change the level</small></span><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button></div>
-      <span class="demo-label">Guided demo</span>
+      <div class="demo-controls">
+        <span class="demo-label"><span>Guided </span>demo</span>
+        <button type="button" data-play-demo hidden>
+          <span data-symbol="pause"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M7.5 5h2v14h-2zM14.5 5h2v14h-2z"/></svg></span>
+          <span data-symbol="resume"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M7 4l12 8-12 8z"/></svg></span>
+          <span data-symbol="replay"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 11a9 9 0 1 1 1.4 6M3 5v6h6"/></svg></span>
+        </button>
+        <button type="button" data-take hidden><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 3l6.5 17 2.4-7L20 10zM14 14l6 6"/></svg>Take over</button>
+      </div>
     </div>
     <div class="doc-tabs">
       <button type="button" data-files aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z M3 17l5-6 4 4 4-7 5 9 M8 7h.01"/></svg>Assets</button>
@@ -95,14 +103,20 @@
 
       <div class="exchange">
         <ol class="prior" hidden aria-label="Earlier requests"></ol>
-        <p class="brief">Make a layered puffin postcard.</p>
+        <p class="brief">Make a postcard with the puffin and lighthouse. Keep the layers.</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs" aria-label="From the project library">
           <img src="/media/studio/soar.webp?v=28f36b03e7" alt="Puffin">
           <img src="/media/studio/day-mini.webp?v=adcac60c56" alt="Lighthouse">
           <img src="/media/studio/cloud.webp?v=86b62b3bc6" alt="Cloud">
         </div>
-        <div class="reply" role="status"><p>I made a 7-layer PSD from 3 assets. Try moving the puffin or cloud.</p></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
+        <div class="reply" role="status"><p>The postcard is ready. Drag the puffin or take the seven-layer PSD with you.</p></div>
       </div>
       <div class="followups">
         <div class="say-next"><span>Try a follow-up</span><button type="button" data-undo hidden><svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h11a6 6 0 0 1 0 12M3 11l6-6m-6 6 6 6"/></svg>Undo</button></div>
@@ -122,6 +136,12 @@
         <p class="brief">Let me try a few kinds of weather.</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/pixel-farm.webp?v=a2360ef5f1" alt="" draggable="false" loading="lazy"><img src="/media/farm-planted.webp?v=30f3f8131b" alt="" draggable="false" loading="lazy"><img src="/media/field.webp?v=d5e8869296" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>Try planting a carrot. Change the light or rain and the crop stays put.</p></div>
       </div>
       <div class="followups">
@@ -137,6 +157,12 @@
         <p class="brief">Try a few layouts with this model and can.</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/yuzu-person.webp?v=5739564e38" alt="" draggable="false" loading="lazy"><img src="/media/yuzu-product.webp?v=b82e57242f" alt="" draggable="false" loading="lazy"><img src="/media/yuzu-wide.webp?v=f823a760b4" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>The lettering, portrait and can stay in separate layers. Pick a layout and take the PSD.</p></div>
       </div>
       <div class="followups">
@@ -152,6 +178,12 @@
         <p class="brief">Cut a 24-second summer film.</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/works/cut-sunset-1.webp?v=b0e3485123" alt="" draggable="false" loading="lazy"><img src="/media/works/cut-sunset-3.webp?v=89ccd37a00" alt="" draggable="false" loading="lazy"><img src="/media/works/cut-sunset-6.webp?v=45119d0952" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>This cut follows the beat. Swap only seconds 6–10 and compare the original.</p></div>
       </div>
       <div class="followups">
@@ -167,6 +199,12 @@
         <p class="brief">Find props I can reuse from this room.</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/works/morning.webp?v=56843a07c5" alt="" draggable="false" loading="lazy"><img src="/media/studio/cup.webp?v=39cc05bc46" alt="" draggable="false" loading="lazy"><img src="/media/studio/sofa.webp?v=a4e5521a1c" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>I found four objects. Rotate each one, check its views or download it with its materials.</p></div>
       </div>
       <div class="followups">
@@ -182,6 +220,12 @@
         <p class="brief">Play the first move of the puzzle.</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/cartoon-match.webp?v=6baa4b1be4" alt="" draggable="false" loading="lazy"><img src="/media/candy.webp?v=4a37f5c031" alt="" draggable="false" loading="lazy"><img src="/media/match-board.webp?v=904784c064" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>Move the blue square down to line up three stars. You can take over or try a new objective.</p></div>
       </div>
       <div class="followups">
@@ -248,13 +292,13 @@
       <a data-preview data-title="field.webp" href="/media/field.webp?v=d5e8869296"><img src="/media/field.webp?v=d5e8869296" alt="" draggable="false" loading="lazy"><span>field.webp</span></a>
     </div>
     <div class="cabinet-grid" data-cabinet="sky-post" hidden>
-     <a data-preview data-title="soar.webp" href="/media/studio/soar.webp?v=28f36b03e7"><img src="/media/studio/soar.webp?v=28f36b03e7" alt="" draggable="false" loading="lazy"><span>soar.webp</span></a>
-      <a data-preview data-title="day.webp" href="/media/studio/day.webp?v=20f27c7400"><img src="/media/studio/day.webp?v=20f27c7400" alt="" draggable="false" loading="lazy"><span>day.webp</span></a>
-      <a data-preview data-title="cloud.webp" href="/media/studio/cloud.webp?v=86b62b3bc6"><img src="/media/studio/cloud.webp?v=86b62b3bc6" alt="" draggable="false" loading="lazy"><span>cloud.webp</span></a>
-      <a data-preview data-title="glide.webp" href="/media/studio/glide.webp?v=7969088f31"><img src="/media/studio/glide.webp?v=7969088f31" alt="" draggable="false" loading="lazy"><span>glide.webp</span></a>
-      <a data-preview data-title="dive.webp" href="/media/studio/dive.webp?v=26c8bffd98"><img src="/media/studio/dive.webp?v=26c8bffd98" alt="" draggable="false" loading="lazy"><span>dive.webp</span></a>
-      <a data-preview data-title="sun.webp" href="/media/studio/sun.webp?v=0cba54a347"><img src="/media/studio/sun.webp?v=0cba54a347" alt="" draggable="false" loading="lazy"><span>sun.webp</span></a>
-      <a data-preview data-title="night.webp" href="/media/studio/night.webp?v=63161483dc"><img src="/media/studio/night.webp?v=63161483dc" alt="" draggable="false" loading="lazy"><span>night.webp</span></a>
+     <a data-preview data-keyword="puffin" data-title="soar.webp" href="/media/studio/soar.webp?v=28f36b03e7"><img src="/media/studio/soar.webp?v=28f36b03e7" alt="" draggable="false" loading="lazy"><span>soar.webp</span></a>
+      <a data-preview data-keyword="lighthouse" data-title="day.webp" href="/media/studio/day.webp?v=20f27c7400"><img src="/media/studio/day.webp?v=20f27c7400" alt="" draggable="false" loading="lazy"><span>day.webp</span></a>
+      <a data-preview data-keyword="cloud" data-title="cloud.webp" href="/media/studio/cloud.webp?v=86b62b3bc6"><img src="/media/studio/cloud.webp?v=86b62b3bc6" alt="" draggable="false" loading="lazy"><span>cloud.webp</span></a>
+      <a data-preview data-keyword="glide" data-title="glide.webp" href="/media/studio/glide.webp?v=7969088f31"><img src="/media/studio/glide.webp?v=7969088f31" alt="" draggable="false" loading="lazy"><span>glide.webp</span></a>
+      <a data-preview data-keyword="dive" data-title="dive.webp" href="/media/studio/dive.webp?v=26c8bffd98"><img src="/media/studio/dive.webp?v=26c8bffd98" alt="" draggable="false" loading="lazy"><span>dive.webp</span></a>
+      <a data-preview data-keyword="sunset" data-title="sun.webp" href="/media/studio/sun.webp?v=0cba54a347"><img src="/media/studio/sun.webp?v=0cba54a347" alt="" draggable="false" loading="lazy"><span>sun.webp</span></a>
+      <a data-preview data-keyword="night" data-title="night.webp" href="/media/studio/night.webp?v=63161483dc"><img src="/media/studio/night.webp?v=63161483dc" alt="" draggable="false" loading="lazy"><span>night.webp</span></a>
       <a data-preview data-title="whale.webp" href="/media/studio/whale.webp?v=f905f620d8"><img src="/media/studio/whale.webp?v=f905f620d8" alt="" draggable="false" loading="lazy"><span>whale.webp</span></a>
       <a data-preview data-title="letter.webp" href="/media/studio/letter.webp?v=fbefcd2c17"><img src="/media/studio/letter.webp?v=fbefcd2c17" alt="" draggable="false" loading="lazy"><span>letter.webp</span></a>
     </div>
@@ -548,11 +592,38 @@
     <div class="marquee"><div class="scroll-row"><div><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div><div aria-hidden="true"><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div></div></div>
   </div>
 </section>
-<section id="features" class="wrap work-tour" data-tabs data-open aria-label="Inside the desktop app">
-   <div class="takeover">
-    <h2>Work with your agent in the same file</h2>
-    <p>Pick a layer, a few references on a board, or four seconds of footage. Tell your agent what to change, then take over the edit.</p>
-   </div>
+<section class="relay wrap" id="features" aria-labelledby="relay-title">
+  <div class="relay-intro">
+    <h2 id="relay-title">Turn that same postcard into a game.</h2>
+    <p>The agent reuses the puffin and sky from your project. Skip the export and reimport. Try a new sky to see both pieces change.</p>
+  </div>
+  <div class="relay-stage">
+    <div class="source-stack">
+      <div class="stock" aria-hidden="true"><img data-link-layer="sky" alt=""><img data-link-layer="bird" alt=""></div>
+      <div class="relay-palettes"><span>Pick a sky</span><div><button type="button" data-palette="day" aria-pressed="true" aria-label="Day" title="Day"><img class="" src="/media/studio/day-mini.webp?v=adcac60c56" alt="" draggable="false" ></button><button type="button" data-palette="sun" aria-pressed="false" aria-label="Sunset" title="Sunset"><img class="" src="/media/studio/sun-mini.webp?v=8d98730e99" alt="" draggable="false" ></button><button type="button" data-palette="night" aria-pressed="false" aria-label="Night" title="Night"><img class="" src="/media/studio/night-mini.webp?v=6ff3b16463" alt="" draggable="false" ></button></div></div>
+    </div>
+    <div class="relay-stroke"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+    <figure class="paper-result">
+      <a href="#workspace" data-return-art aria-label="Continue editing the postcard">
+        <canvas width="832" height="540" data-linked-proof></canvas>
+      </a>
+      <figcaption><span><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Postcard</span>
+        <button type="button" data-get-proof><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v5h16v-5"/></svg>Layered PSD</button></figcaption>
+    </figure>
+    <div class="relay-stroke"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+    <figure class="mail-result">
+      <canvas tabindex="0" role="application" data-linked-game width="1280" height="720" aria-label="Collect letters. Tap an envelope or press Space."></canvas>
+      <figcaption><span><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 6h12q3 0 4 10c.3 3-2 4-4 2l-2-2H8l-2 2c-2 2-4 1-4-2q1-10 4-10zM6 11h4M8 9v4M15 12h.1M18 10h.1"/></svg>Mail game</span>
+        <button type="button" data-get-game><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v5h16v-5"/></svg>HTML</button></figcaption>
+    </figure>
+  </div>
+  <div class="relay-notes">
+    <span role="status" data-linked-status></span>
+    <button type="button" class="more" data-play-editor>Ask the agent to change the game<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+  </div>
+  <details class="take-a-look">
+    <summary><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg>See how it comes together in the desktop app<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div id="tour" class="work-tour" data-tabs data-open aria-label="Inside the desktop app">
      <div class="work-list" data-tablist aria-label="Explore the desktop app">
     <a data-tab id="tab-assets" href="#feature-assets"><span class="study-label">Start with your files</span><span class="short-label">Assets</span><span class="study-text">Select files in the library and send them with your request. The agent can work from the originals in your project.</span></a>
     <a data-tab id="tab-layers" href="#feature-layers"><span class="study-label">Edit just the selection</span><span class="short-label">Layers</span><span class="study-text">Draw a selection or pick a single layer. Bring the result back as a new layer and keep the original.</span></a>
@@ -598,12 +669,13 @@
 
   </div>
   </div>
+  </details>
 </section>
 <section class="library-section wrap" id="explore" aria-labelledby="library-title">
   <div class="shelf-top">
     <div>
-      <h2 id="library-title">Remember the color, not the filename?</h2>
-      <p>Each project keeps its own assets, tags and chats. Try a color or search for the red scarf.</p>
+      <h2 id="library-title">What will you start with?</h2>
+      <p>Pick an asset and open its project to see what the agent can do with it.</p>
     </div>
     <label class="quick-search"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg><input type="search" data-find aria-label="Search sample assets" placeholder="Try “puffin”, “yuzu” or “3D”" autocomplete="off" maxlength="55"><span aria-live="polite" class="hit-count">21</span></label>
   </div>
@@ -612,45 +684,37 @@
     <div class="pager"><button type="button" data-back aria-label="Previous assets"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button><span data-tally></span><button type="button" data-forward aria-label="More assets"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
   </div>
   <div class="hits">
-          <a href="/media/works/puffin.webp?v=3130dc531b" data-preview data-title="Puffin" data-sample data-colors="0134" data-match="海鹦阿岚 Puffin 鸟 海鸟 角色 邮差 红围巾 阿岚 bird post sky red scarf character"><img loading="lazy" src="/media/works/mini-puffin.webp?v=a012bda900" alt="Puffin" width="370" height="234"><span>Puffin</span></a>
-          <a href="/media/works/morning.webp?v=56843a07c5" data-preview data-title="Morning light" data-sample data-colors="12" data-match="晨光工作室 Morning light 室内 3D 窗 海 光照 room window studio sea interior loft"><img loading="lazy" src="/media/works/mini-morning.webp?v=bb7d6f7862" alt="Morning light" width="370" height="234"><span>Morning light</span></a>
-          <a href="/media/yuzu-product.webp?v=b82e57242f" data-preview data-title="Yuzu soda" data-sample data-colors="13" data-match="柚子汽水 Yuzu soda 饮料 柚子 黄 广告 商品 drink yellow citrus advert"><img loading="lazy" src="/media/works/mini-yuzu-product.webp?v=792cba28b1" alt="Yuzu soda" width="370" height="234"><span>Yuzu soda</span></a>
-          <a href="/media/pixel-farm.webp?v=a2360ef5f1" data-preview data-title="Pixel Farm" data-sample data-colors="12" data-match="像素农场 Pixel Farm 农田 萝卜 游戏 田园 种地 farm game grass"><img loading="lazy" src="/media/works/mini-pixel-farm.webp?v=36d264adf1" alt="Pixel Farm" width="370" height="234"><span>Pixel Farm</span></a>
-          <a href="/media/sky-whale.webp?v=73dfd2a935" data-preview data-title="Whale Bay" data-sample data-colors="034" data-match="黄昏鲸湾 Whale Bay 海 鲸鱼 绘本 邮差 云端 sunset sea post illustration"><img loading="lazy" src="/media/works/mini-sky-whale.webp?v=140d3d101c" alt="Whale Bay" width="370" height="234"><span>Whale Bay</span></a>
-          <a href="/media/works/station.webp?v=af22eaed6e" data-preview data-title="Record player" data-sample data-colors="14" data-match="唱片机 Record player 音乐 室内 3D 唱片 music studio vinyl turntable"><img loading="lazy" src="/media/works/mini-station.webp?v=739913cb87" alt="Record player" width="370" height="234"><span>Record player</span></a>
-          <a href="/media/works/citrus.webp?v=931827b056" data-preview data-title="Yuzu slice" data-sample data-colors="12" data-match="柚子切面 Yuzu slice 柚光气泡 黄色 水果 柠檬 fruit citrus yellow" hidden><img loading="lazy" src="/media/works/mini-citrus.webp?v=bf8324b87d" alt="Yuzu slice" width="370" height="234"><span>Yuzu slice</span></a>
-          <a href="/media/works/coast.webp?v=7804efc21d" data-preview data-title="Seaside radio" data-sample data-colors="034" data-match="海边电台 Seaside radio 收音机 海风 音乐 夕阳 radio music sunset" hidden><img loading="lazy" src="/media/works/mini-coast.webp?v=91f2457ea6" alt="Seaside radio" width="370" height="234"><span>Seaside radio</span></a>
-          <a href="/media/works/pouch.webp?v=8ad4a7f714" data-preview data-title="Mail bag" data-sample data-colors="01" data-match="邮包 Mail bag 皮包 邮差 角色 黄色 海鹦 yellow bird puffin satchel post" hidden><img loading="lazy" src="/media/works/mini-pouch.webp?v=c6de4e1c7e" alt="Mail bag" width="370" height="234"><span>Mail bag</span></a>
-          <a href="/media/cartoon-match.webp?v=6baa4b1be4" data-preview data-title="Candy Match-3" data-sample data-colors="034" data-match="糖果三消 Candy Match-3 游戏 星星 熊 甜品 粉色 candy star game" hidden><img loading="lazy" src="/media/works/mini-cartoon-match.webp?v=d408b83fbe" alt="Candy Match-3" width="370" height="234"><span>Candy Match-3</span></a>
-          <a href="/media/works/stand.webp?v=87a4e98363" data-preview data-title="Windbell Isle" data-sample data-colors="034" data-match="风铃岛手办 Windbell Isle 灯塔 3D 云端邮差 海鹦 角色 阿岚 puffin character lighthouse sky post figure" hidden><img loading="lazy" src="/media/works/mini-stand.webp?v=cacd13fe5f" alt="Windbell Isle" width="370" height="234"><span>Windbell Isle</span></a>
-          <a href="/media/works/scarf.webp?v=8079fc3841" data-preview data-title="Red scarf" data-sample data-colors="0" data-match="红围巾 Red scarf 红 海鹦 角色 邮差 red bird puffin post" hidden><img loading="lazy" src="/media/works/mini-scarf.webp?v=b106a7c487" alt="Red scarf" width="370" height="234"><span>Red scarf</span></a>
-          <a href="/media/works/rain.webp?v=9231f53d36" data-preview data-title="Rainy night" data-sample data-colors="34" data-match="雨夜工作台 Rainy night 3D 室内 电脑 窗 猫 room rain desk studio" hidden><img loading="lazy" src="/media/works/mini-rain.webp?v=329f1867e7" alt="Rainy night" width="370" height="234"><span>Rainy night</span></a>
-          <a href="/media/works/postcard.webp?v=0eb0b9f7e3" data-preview data-title="Air mail" data-sample data-colors="0134" data-match="日航明信片 Air mail 海鹦 邮差 风景 云端 海 postcard sky puffin" hidden><img loading="lazy" src="/media/works/mini-postcard.webp?v=c14104e493" alt="Air mail" width="370" height="234"><span>Air mail</span></a>
-          <a href="/media/works/whale.webp?v=32810ca8d5" data-preview data-title="Blue whale" data-sample data-colors="34" data-match="蓝鲸 Blue whale 海 海洋 角色 鲸鱼 blue sea character ocean" hidden><img loading="lazy" src="/media/works/mini-whale.webp?v=db902894f8" alt="Blue whale" width="370" height="234"><span>Blue whale</span></a>
-          <a href="/media/yuzu-poster.webp?v=ea68b9b2ef" data-preview data-title="Yuzu poster" data-sample data-colors="13" data-match="柚光海报 Yuzu poster 柚子 饮料 广告 竖图 汽水 citrus soda drink ad" hidden><img loading="lazy" src="/media/works/mini-yuzu-poster.webp?v=a096919165" alt="Yuzu poster" width="370" height="234"><span>Yuzu poster</span></a>
-          <a href="/media/works/apple.webp?v=668d991da1" data-preview data-title="Apple sapling" data-sample data-colors="12" data-match="苹果树苗 Apple sapling 游戏 农场 种植 像素 树 tree pixel farm game" hidden><img loading="lazy" src="/media/works/mini-apple.webp?v=57ded39f68" alt="Apple sapling" width="370" height="234"><span>Apple sapling</span></a>
-          <a href="/media/works/letter.webp?v=0e7049ea21" data-preview data-title="Letter" data-sample data-colors="01" data-match="火漆信 Letter 道具 邮差 云端 海鹦 信封 post mail puffin" hidden><img loading="lazy" src="/media/works/mini-letter.webp?v=07874b523c" alt="Letter" width="370" height="234"><span>Letter</span></a>
-          <a href="/media/works/design.webp?v=7bfb1f58f1" data-preview data-title="Sketches" data-sample data-colors="014" data-match="造型探索 Sketches 插画 角色 海鹦 云端 设计 草稿 character puffin sky post concept" hidden><img loading="lazy" src="/media/works/mini-design.webp?v=b3d3e2a620" alt="Sketches" width="370" height="234"><span>Sketches</span></a>
-          <a href="/media/works/island.webp?v=bdcd60d18e" data-preview data-title="South Harbour" data-sample data-colors="01" data-match="南风邮局 South Harbour 海 邮差 场景 日景 邮局 海岛 风景 post island sea" hidden><img loading="lazy" src="/media/works/mini-island.webp?v=dc904cab6d" alt="South Harbour" width="370" height="234"><span>South Harbour</span></a>
-          <a href="/media/works/plant.webp?v=ae3fe7a334" data-preview data-title="Pumpkin" data-sample data-colors="12" data-match="成熟南瓜 Pumpkin 像素 农场 种植 游戏 作物 pixel farm game harvest" hidden><img loading="lazy" src="/media/works/mini-plant.webp?v=c1db378f8a" alt="Pumpkin" width="370" height="234"><span>Pumpkin</span></a>
+          <a href="/media/works/puffin.webp?v=3130dc531b" data-preview data-title="Puffin" data-sample data-source-project="sky-post" data-colors="0134" data-match="海鹦阿岚 Puffin 鸟 海鸟 角色 邮差 红围巾 阿岚 bird post sky red scarf character"><img loading="lazy" src="/media/works/mini-puffin.webp?v=a012bda900" alt="Puffin" width="370" height="234"><span>Puffin</span></a>
+          <a href="/media/works/morning.webp?v=56843a07c5" data-preview data-title="Morning light" data-sample data-source-project="realistic-interior" data-colors="12" data-match="晨光工作室 Morning light 室内 3D 窗 海 光照 room window studio sea interior loft"><img loading="lazy" src="/media/works/mini-morning.webp?v=bb7d6f7862" alt="Morning light" width="370" height="234"><span>Morning light</span></a>
+          <a href="/media/yuzu-product.webp?v=b82e57242f" data-preview data-title="Yuzu soda" data-sample data-source-project="yuzu-campaign" data-colors="13" data-match="柚子汽水 Yuzu soda 饮料 柚子 黄 广告 商品 drink yellow citrus advert"><img loading="lazy" src="/media/works/mini-yuzu-product.webp?v=792cba28b1" alt="Yuzu soda" width="370" height="234"><span>Yuzu soda</span></a>
+          <a href="/media/pixel-farm.webp?v=a2360ef5f1" data-preview data-title="Pixel Farm" data-sample data-source-project="pixel-farm" data-colors="12" data-match="像素农场 Pixel Farm 农田 萝卜 游戏 田园 种地 farm game grass"><img loading="lazy" src="/media/works/mini-pixel-farm.webp?v=36d264adf1" alt="Pixel Farm" width="370" height="234"><span>Pixel Farm</span></a>
+          <a href="/media/sky-whale.webp?v=73dfd2a935" data-preview data-title="Whale Bay" data-sample data-source-project="sky-post" data-colors="034" data-match="黄昏鲸湾 Whale Bay 海 鲸鱼 绘本 邮差 云端 sunset sea post illustration"><img loading="lazy" src="/media/works/mini-sky-whale.webp?v=140d3d101c" alt="Whale Bay" width="370" height="234"><span>Whale Bay</span></a>
+          <a href="/media/works/station.webp?v=af22eaed6e" data-preview data-title="Record player" data-sample data-source-project="realistic-interior" data-colors="14" data-match="唱片机 Record player 音乐 室内 3D 唱片 music studio vinyl turntable"><img loading="lazy" src="/media/works/mini-station.webp?v=739913cb87" alt="Record player" width="370" height="234"><span>Record player</span></a>
+          <a href="/media/works/citrus.webp?v=931827b056" data-preview data-title="Yuzu slice" data-sample data-source-project="yuzu-campaign" data-colors="12" data-match="柚子切面 Yuzu slice 柚光气泡 黄色 水果 柠檬 fruit citrus yellow" hidden><img loading="lazy" src="/media/works/mini-citrus.webp?v=bf8324b87d" alt="Yuzu slice" width="370" height="234"><span>Yuzu slice</span></a>
+          <a href="/media/works/coast.webp?v=7804efc21d" data-preview data-title="Seaside radio" data-sample data-source-project="tide-radio" data-colors="034" data-match="海边电台 Seaside radio 收音机 海风 音乐 夕阳 radio music sunset" hidden><img loading="lazy" src="/media/works/mini-coast.webp?v=91f2457ea6" alt="Seaside radio" width="370" height="234"><span>Seaside radio</span></a>
+          <a href="/media/works/pouch.webp?v=8ad4a7f714" data-preview data-title="Mail bag" data-sample data-source-project="sky-post" data-colors="01" data-match="邮包 Mail bag 皮包 邮差 角色 黄色 海鹦 yellow bird puffin satchel post" hidden><img loading="lazy" src="/media/works/mini-pouch.webp?v=c6de4e1c7e" alt="Mail bag" width="370" height="234"><span>Mail bag</span></a>
+          <a href="/media/cartoon-match.webp?v=6baa4b1be4" data-preview data-title="Candy Match-3" data-sample data-source-project="cartoon-match" data-colors="034" data-match="糖果三消 Candy Match-3 游戏 星星 熊 甜品 粉色 candy star game" hidden><img loading="lazy" src="/media/works/mini-cartoon-match.webp?v=d408b83fbe" alt="Candy Match-3" width="370" height="234"><span>Candy Match-3</span></a>
+          <a href="/media/works/stand.webp?v=87a4e98363" data-preview data-title="Windbell Isle" data-sample data-source-project="sky-post" data-colors="034" data-match="风铃岛手办 Windbell Isle 灯塔 3D 云端邮差 海鹦 角色 阿岚 puffin character lighthouse sky post figure" hidden><img loading="lazy" src="/media/works/mini-stand.webp?v=cacd13fe5f" alt="Windbell Isle" width="370" height="234"><span>Windbell Isle</span></a>
+          <a href="/media/works/scarf.webp?v=8079fc3841" data-preview data-title="Red scarf" data-sample data-source-project="sky-post" data-colors="0" data-match="红围巾 Red scarf 红 海鹦 角色 邮差 red bird puffin post" hidden><img loading="lazy" src="/media/works/mini-scarf.webp?v=b106a7c487" alt="Red scarf" width="370" height="234"><span>Red scarf</span></a>
+          <a href="/media/works/rain.webp?v=9231f53d36" data-preview data-title="Rainy night" data-sample data-source-project="realistic-interior" data-colors="34" data-match="雨夜工作台 Rainy night 3D 室内 电脑 窗 猫 room rain desk studio" hidden><img loading="lazy" src="/media/works/mini-rain.webp?v=329f1867e7" alt="Rainy night" width="370" height="234"><span>Rainy night</span></a>
+          <a href="/media/works/postcard.webp?v=0eb0b9f7e3" data-preview data-title="Air mail" data-sample data-source-project="sky-post" data-colors="0134" data-match="日航明信片 Air mail 海鹦 邮差 风景 云端 海 postcard sky puffin" hidden><img loading="lazy" src="/media/works/mini-postcard.webp?v=c14104e493" alt="Air mail" width="370" height="234"><span>Air mail</span></a>
+          <a href="/media/works/whale.webp?v=32810ca8d5" data-preview data-title="Blue whale" data-sample data-source-project="sky-post" data-colors="34" data-match="蓝鲸 Blue whale 海 海洋 角色 鲸鱼 blue sea character ocean" hidden><img loading="lazy" src="/media/works/mini-whale.webp?v=db902894f8" alt="Blue whale" width="370" height="234"><span>Blue whale</span></a>
+          <a href="/media/yuzu-poster.webp?v=ea68b9b2ef" data-preview data-title="Yuzu poster" data-sample data-source-project="yuzu-campaign" data-colors="13" data-match="柚光海报 Yuzu poster 柚子 饮料 广告 竖图 汽水 citrus soda drink ad" hidden><img loading="lazy" src="/media/works/mini-yuzu-poster.webp?v=a096919165" alt="Yuzu poster" width="370" height="234"><span>Yuzu poster</span></a>
+          <a href="/media/works/apple.webp?v=668d991da1" data-preview data-title="Apple sapling" data-sample data-source-project="pixel-farm" data-colors="12" data-match="苹果树苗 Apple sapling 游戏 农场 种植 像素 树 tree pixel farm game" hidden><img loading="lazy" src="/media/works/mini-apple.webp?v=57ded39f68" alt="Apple sapling" width="370" height="234"><span>Apple sapling</span></a>
+          <a href="/media/works/letter.webp?v=0e7049ea21" data-preview data-title="Letter" data-sample data-source-project="sky-post" data-colors="01" data-match="火漆信 Letter 道具 邮差 云端 海鹦 信封 post mail puffin" hidden><img loading="lazy" src="/media/works/mini-letter.webp?v=07874b523c" alt="Letter" width="370" height="234"><span>Letter</span></a>
+          <a href="/media/works/design.webp?v=7bfb1f58f1" data-preview data-title="Sketches" data-sample data-source-project="sky-post" data-colors="014" data-match="造型探索 Sketches 插画 角色 海鹦 云端 设计 草稿 character puffin sky post concept" hidden><img loading="lazy" src="/media/works/mini-design.webp?v=b3d3e2a620" alt="Sketches" width="370" height="234"><span>Sketches</span></a>
+          <a href="/media/works/island.webp?v=bdcd60d18e" data-preview data-title="South Harbour" data-sample data-source-project="sky-post" data-colors="01" data-match="南风邮局 South Harbour 海 邮差 场景 日景 邮局 海岛 风景 post island sea" hidden><img loading="lazy" src="/media/works/mini-island.webp?v=dc904cab6d" alt="South Harbour" width="370" height="234"><span>South Harbour</span></a>
+          <a href="/media/works/plant.webp?v=ae3fe7a334" data-preview data-title="Pumpkin" data-sample data-source-project="pixel-farm" data-colors="12" data-match="成熟南瓜 Pumpkin 像素 农场 种植 游戏 作物 pixel farm game harvest" hidden><img loading="lazy" src="/media/works/mini-plant.webp?v=c1db378f8a" alt="Pumpkin" width="370" height="234"><span>Pumpkin</span></a>
           <div class="no-hits" hidden>Try a different search. <button type="button" data-clear>Reset filters</button></div>
         </div>
-  <div class="library-caption">
-    <p>On desktop, search by image, filter by dimensions and format, or copy a specific version from another project.</p>
-    <a class="more" href="/guide/assets/">Organize your first folder<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-  </div>
-</section>
-
-  <section id="tools" class="extensions wrap block" aria-labelledby="tool-title">
-  <h2 id="tool-title">Keep your agents and tools</h2>
-  <div class="tools-list">
-    <a href="/guide/models/#import-threads"><span class="folio" aria-hidden="true"><img class="" src="/media/editions/cover-0.webp?v=3fa3aaea6a" alt="" draggable="false" loading="lazy"><img class="" src="/media/editions/cover-1.webp?v=da446238ed" alt="" draggable="false" loading="lazy"><img class="" src="/media/editions/cover-2.webp?v=ef61208343" alt="" draggable="false" loading="lazy"><span class="kit"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v13H4zM9 9l-2 3 2 3m6-6 2 3-2 3"/></svg></span></span><h3>Continue a conversation <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p>Connect your own model. Import threads from Codex or a compatible agent and pick up where you left off.</p><span class="works-with"><span>Codex</span><span>Claude Code</span><span>API</span></span></a>
-    <a href="/guide/assets/"><span class="folio" aria-hidden="true"><img class="" src="/media/studio/bird.webp?v=ed499c780f" alt="" draggable="false" loading="lazy"><img class="" src="/media/studio/turn.webp?v=fb6337e588" alt="" draggable="false" loading="lazy"><img class="" src="/media/studio/tower.webp?v=2b016a229e" alt="" draggable="false" loading="lazy"><span class="kit"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span></span><h3>Use familiar tools <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p>Ask your agent to work in Blender or connect an MCP tool. Inspect the GLB before you keep it.</p><span class="works-with"><span>PSD</span><span>GLB</span><span>Blender</span><span>MCP</span></span></a>
-    <a href="/guide/workspace/"><span class="folio" aria-hidden="true"><img loading="lazy" src="/media/works/morning.webp?v=56843a07c5" alt=""><img loading="lazy" src="/media/works/tea.webp?v=03e9e6d3b0" alt=""><img loading="lazy" src="/media/works/sofa.webp?v=df7f5d784d" alt=""><span class="kit"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM12 17v4m-6 0h12M6 8l3 2-3 2m6 0h4"/></svg></span></span><h3>Work in your own folders <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p>Open a local or SSH project. Send a copy to another tool and keep your source files.</p><span class="works-with"><span>SSH</span><span>Git</span><span>SVN</span></span></a>
+  <div class="library-caption" id="tools">
+    <p>Start with a folder on your machine. Connect a model and let the agent use tools like Blender. Your files and conversations stay with the project.</p>
+    <div class="start-links"><a href="/guide/workspace/">Open a project<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <a href="/guide/models/">Connect a model<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
   </div>
 </section>
 <section class="samples wrap block" id="templates" aria-labelledby="sample-title">
-  <div class="section-line"><div><h2 id="sample-title">Try a project with your own assets</h2></div>
+  <div class="section-line"><div><h2 id="sample-title">Open the full projects on desktop</h2></div>
     <button type="button" data-expand aria-expanded="false" aria-controls="more-templates">All templates<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
   <div class="sample-row">
@@ -673,7 +737,7 @@
 <div class="resources">
   <section class="faq wrap block" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">Questions</h2>
-  <div><details><summary>Is the agent running live on this page?<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>This demo uses preset requests and public assets. You can change the postcard and play or save the game in your browser. Bring your own model to the desktop app to give instructions about your files.</p></details>
+  <div><details><summary>Is the agent running live on this page?<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>The site replays a scripted tool sequence with sample files. You can take over, edit and download the results in your browser. No model is called. Connect a model in the desktop app to give your own instructions on files you authorize.</p></details>
   <details><summary>Does SparkCrate cost anything?<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>All currently available features are free to use at this stage. Model providers and remote compute services may charge separately. SparkCrate does not switch to a paid service automatically.</p></details>
   <details><summary>Where do my files live?<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Choose a local folder or an SSH directory when you open or create a project. Files, chats and boards belong to that project. Layer drafts stay on this device, so save a layered copy before moving machines.</p></details>
   <details><summary>Which formats can I work with?<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>Organize images, audio, video and documents. Preview PDFs and 3MF models, or edit a .scut timeline with the original media. Edit common layered RGB PSDs directly. Support for PSB, Krita, OpenRaster, GIMP, Aseprite and TIFF varies by file. Check compatibility messages for complex layers and keep the original. <a href="/guide/assets/#layers">See format details</a></p></details>

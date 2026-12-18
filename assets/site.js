@@ -364,6 +364,17 @@
         play.target='_blank'
         play.rel='noopener'
       }
+      if (d.sourceProject) {
+        const project = $('[data-project="'+d.sourceProject+'"]')
+        const jump = link(t('Try ','试试') + project.getAttribute('aria-label') + ' →','#workspace','play-now')
+        jump.onclick = event => {
+          event.preventDefault()
+          viewer.close()
+          project.click()
+          project.focus({preventScroll:true})
+          $('#workspace').scrollIntoView({block:'start'})
+        }
+      }
       if('sample' in d) link(t('Save a copy ↓','保存副本 ↓'),a.href,'save-sample').download=d.title+'.webp'
       if(d.proof){
         const psd=$('[data-psd="'+d.proof+'"]')

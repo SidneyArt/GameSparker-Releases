@@ -103,6 +103,21 @@
     })
     return Object.assign(state, {move, initial})
   })
+  // Use the same transform and bounds as dragging. The destination is the
+  // visitor's own layout, including on replay. A grab takes the current pose.
+  let destination
+  const scene = root.closest('.art-space')
+  scene.addEventListener('position-puffin', ({detail:remaining})=>{
+    if (!destination) {
+      const {x,y,size,angle}=bird
+      destination={x,y,size,angle}
+    }
+    const {x,y,size,angle}=destination
+    bird.move(x-.14*remaining,y+.1*remaining,size*(1-.24*remaining),angle)
+    if (remaining===0) destination=null
+  })
+  scene.addEventListener('keep-puffin',()=>{destination=null;syncRelay()})
+
   const bird = objects[1]
   const prints = [[bird.img.src,.64,1.5],[poses.dataset.src,.55,382/264],[poses.dataset.other,.365,322/368]]
   let nextPose = 0
@@ -332,6 +347,7 @@
     breeze.querySelector('span').textContent = rules.breeze
       ? text('让信停下来','Stop the wind') : text('让信随风飘','Add a breeze')
     stopGame = playMail(board,part('.play-tip'),[back,bird.img],zh,rules)
+    syncRelay()
   }
   function newRule(button, key) {
     const question = button.textContent.trim()
@@ -343,7 +359,7 @@
     const description = drifting
       ? text('信会随风飘动。','The letters drift with the wind.')
       : text('信封留在原位。','The envelopes stay in place.')
-    captions(question,text('现在要收齐'+number+'信。'+description,'Collect '+number+' letters. '+description))
+    captions(question,text('现在要收齐'+number+'信。'+description,'Collect '+number+' letters. '+description),key)
     board.focus({preventScroll:true})
     game.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})
   }
@@ -357,7 +373,7 @@
     if (history.length>16) history.shift()
     undo.hidden=false
   }
-  function captions(question,answer) {
+  function captions(question,answer,task) {
     const prior=part('.prior')
     const recent=history.slice(game.hidden ? -1 : -2).map(entry=>entry.question)
     if (!game.hidden) recent.push(...rules.recent)
@@ -369,6 +385,10 @@
     }))
     brief.textContent=question
     reply.textContent=answer
+    const selected = skies.find(btn=>btn.dataset.sky===area.dataset.scene)
+    desk.dispatchEvent(new CustomEvent('postcard-edit',{detail:{
+      task, actor:text('海鹦阿岚','Puffin'), sky:selected.getAttribute('aria-label'), file:file.textContent
+    }}))
     for(const el of [brief, reply]) motion(el,[{opacity:.28,transform:'translateY(4px)'},{opacity:1,transform:'none'}])
   }
   function display() {
@@ -382,8 +402,8 @@
     follow[1].dataset.short=text(['贴海飞','俯冲','展翅'],['Glide','Dive','Soar'])[nextPose]
     follow[2].dataset.short=text('做成游戏','Make a game')
     undo.hidden=!history.length
+    syncRelay()
   }
-  display()
   function showGame(active) {
     stopGame?.()
     stopGame=null
@@ -402,11 +422,11 @@
       follow[2].focus({preventScroll:true})
     }
   }
-  part('[data-html]').onclick=async()=>{
-    const button=part('[data-html]')
+  part('[data-html]').onclick=()=>saveGame(part('[data-html]'),rules,part('.play-tip'))
+  async function saveGame(button,settings,status) {
     button.disabled=true
-    const title=file.textContent
-    const chosen=JSON.stringify({extra:rules.extra,breeze:rules.breeze})
+    const title=text('风铃岛来信.html','Windbell-Mail.html')
+    const chosen=JSON.stringify({extra:settings.extra,breeze:settings.breeze})
     try {
       const assets = await Promise.all([back.src,bird.img.src].map(async src=>{
         const res=await fetch(src)
@@ -435,7 +455,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
       link.click()
       setTimeout(()=>URL.revokeObjectURL(link.href),30000)
     } catch {
-      part('.play-tip').textContent=text('下载失败，请重试。','Could not save the game. Please try again.')
+      status.textContent=text('下载失败，请重试。','Could not save the game. Please try again.')
     } finally { button.disabled=false }
   }
   part('[data-paper]').onclick=()=>{
@@ -469,7 +489,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
       try {
         await Promise.all([back.decode(),bird.img.decode()])
         showGame(true)
-        captions(question,text('沿用了你选的海鹦和天空。收齐三封信就过关，还能下载离线玩。','I kept your puffin and sky. Collect all three letters to win, or save the game to play offline.'))
+        captions(question,text('沿用了你选的海鹦和天空。收齐三封信就过关，还能下载离线玩。','I kept your puffin and sky. Collect all three letters to win, or save the game to play offline.'),request)
       } catch {
         history.pop()
         say(text('素材尚未准备好，请重试。','Could not load the artwork. Try again.'))
@@ -481,7 +501,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
         text('换回了晴空，保留了你调整过的位置和大小。','Daylight is back. Your layout stays in place.'),
         text('换好了落日背景。海鹦和云还在原来的位置。','The sun is setting. The puffin and cloud stayed exactly where they were.'),
         text('换成了星空。可以撤销，回到上一版。','It’s night now. Undo to bring the sunset back.')
-      ][next])
+      ][next],request)
     } else {
       const next=(nextPose+1)%prints.length
       if (!await pose(next)) return void history.pop()
@@ -490,7 +510,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
         text('它飞高了。用的还是原来那片天空。','Wings out, flying high. Same sky.'),
         text('换了滑翔的动作，降低了飞行高度。背景没变。','The puffin is gliding just above the waves. I kept the background.'),
         text('换成俯冲的动作，给下方多留了一点空间。','The puffin is diving now, with room below for the swoop.')
-      ][next])
+      ][next],request)
     }
   }))
   undo.onclick=()=>revise(async()=>{
@@ -521,6 +541,96 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     captions(initial.question,initial.answer)
   })
 
+
+
+  // The postcard, the second example and both downloads use the same project state.
+  const relay = document.querySelector('.relay')
+  const paper = relay.querySelector('[data-linked-proof]')
+  const mini = relay.querySelector('[data-linked-game]')
+  const message = relay.querySelector('[data-linked-status]')
+  const stock = relay.querySelector('.stock')
+  const palettes = [...relay.querySelectorAll('[data-palette]')]
+  const downloadGame = relay.querySelector('[data-get-game]')
+  const downloadPaper = relay.querySelector('[data-get-proof]')
+  const activeRules = () => game.hidden ? {extra:false,breeze:false} : rules
+  let stopPreview, lastGame, lastPrint, visible = false
+  // A first canvas render must not use fallback metrics for the postcard type.
+  const typeReady = document.fonts.load('600 21px Space').catch(()=>[])
+  let typeLoaded = false
+  typeReady.then(()=>{ typeLoaded = true; syncRelay() })
+  function updateOutputs() {
+    if (!typeLoaded) return
+    const art = [back,bird.img]
+    if (art.concat(objects[0].img).some(img => !img.complete || !img.naturalWidth)) return
+    const key = art.map(img => img.src).join('/')
+    const signature = key + JSON.stringify(objects.map(({x,y,angle,width})=>[x,y,angle,width]))
+    if (signature !== lastPrint) {
+      const doc = compose(back,objects)
+      const ctx = paper.getContext('2d')
+      ctx.imageSmoothingQuality = 'high'
+      ctx.drawImage(doc.canvas,0,0,paper.width,paper.height)
+      lastPrint = signature
+      paper.dataset.scene = area.dataset.scene
+    }
+    const {extra,breeze} = activeRules()
+    const current = key + extra + breeze
+    if (current !== lastGame) {
+      stopPreview?.()
+      stopPreview = playMail(mini, message, art, zh, {extra,breeze})
+      lastGame = current
+    }
+  }
+  function syncRelay() {
+    for (const button of palettes) button.setAttribute('aria-pressed',String(button.dataset.palette === area.dataset.scene))
+    stock.children[0].src = back.src
+    stock.children[1].src = bird.img.src
+    if (visible) updateOutputs()
+  }
+  new IntersectionObserver(([entry])=>{
+    visible = entry.isIntersecting
+    if (visible) updateOutputs()
+  },{rootMargin:'240px'}).observe(paper)
+  for (const img of [back, ...objects.map(item=>item.img)]) img.addEventListener('load',syncRelay)
+  area.addEventListener('lostpointercapture', syncRelay)
+  area.addEventListener('keydown', syncRelay)
+  desk.addEventListener('assembly', syncRelay)
+  for (const button of palettes) {
+    button.onclick = async () => {
+      if (requests.size || desk.hasAttribute('aria-busy')) return
+      const selected = skies.find(btn => btn.dataset.sky === button.dataset.palette)
+      if (selected.dataset.sky === area.dataset.scene) return
+      if (game.hidden) {
+        await selected.onclick()
+      } else if (await sky(selected)) {
+        display()
+        startGame()
+      }
+      if (selected.dataset.sky !== area.dataset.scene) message.textContent=text('背景载入失败，请再试一次。','Could not load the sky. Please try again.')
+    }
+  }
+  function returnToDesk(asGame) {
+    part('[data-project="sky-post"]').click()
+    if (asGame && game.hidden) follow[2].click()
+    else if (!asGame && !game.hidden) part('[data-paper]').click()
+    if (!asGame) bird.el.focus({preventScroll:true})
+    else if (!game.hidden) board.focus({preventScroll:true})
+    desk.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'})
+  }
+  relay.querySelector('[data-return-art]').onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    returnToDesk(false)
+  }
+  relay.querySelector('[data-play-editor]').onclick = () => returnToDesk(true)
+  downloadGame.onclick = () => saveGame(downloadGame,activeRules(),message)
+  downloadPaper.onclick = async () => {
+    if (requests.size || exporting) return
+    downloadPaper.disabled = true
+    try { await saveCard('psd',msg=>{ message.textContent=msg }) }
+    finally { downloadPaper.disabled=false }
+  }
+
+  display()
 
   const formats = get('#formats')
   function setOpen(open, focus = false) {
@@ -618,13 +728,13 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
     return { width, height, children, canvas:print.canvas }
   }
 
-  async function saveCard(format) {
-    setOpen(false,true)
+  async function saveCard(format,notify=say) {
+    if (notify===say) setOpen(false,true)
     exporting = save.disabled = true
     const scene = area.dataset.scene
     const items = objects.map(s => ({ ...s }))
     const isPSD = format === 'psd'
-    say(text('正在准备文件…','Preparing your file…'))
+    notify(text('正在准备文件…','Preparing your file…'))
     try {
       // Keep the snapshot independent of edits while the optional writer loads.
       const clone = async image => {
@@ -636,6 +746,7 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
       const [sky, ...art] = await Promise.all([back, ...items.map(s => s.img)].map(clone))
       items.forEach((item, i) => { item.img = art[i] })
       const writer = isPSD ? await import(formats.dataset.writer) : null
+      await typeReady
       const doc = compose(sky, items)
       const blob = writer
         ? new Blob([writer.encode(doc)], {type:'image/vnd.adobe.photoshop'})
@@ -645,11 +756,11 @@ field.focus();(${playMail.toString()})(field,document.querySelector('p'),images,
       a.href = URL.createObjectURL(blob)
       a.click()
       setTimeout(() => URL.revokeObjectURL(a.href), 30000)
-      say(isPSD
+      notify(isPSD
         ? text('PSD 已导出，打开后可继续编辑 7 个图层。','PSD exported · 7 separate layers')
         : text('明信片已导出 · PNG 1664 × 1080','Postcard exported · PNG 1664 × 1080'))
     } catch {
-      say(text('暂时无法导出，请稍后重试。','Could not export yet. Please try again.'))
+      notify(text('暂时无法导出，请稍后重试。','Could not export yet. Please try again.'))
     } finally {
       exporting = false
       save.disabled = requests.size>0

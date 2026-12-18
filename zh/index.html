@@ -26,14 +26,14 @@
 <link rel="preload" href="/assets/fonts/inter.woff2?v=7607354f1c" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v=d146bbbe52">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SparkCrate","description":"在 SparkCrate 里管理创作素材，让 AI Agent 用项目里的文件做图、剪视频、处理 3D 模型或制作小游戏。成品和可编辑源稿都能留在项目里。","applicationCategory":"DesignApplication","operatingSystem":"Windows x64","inLanguage":"zh-CN","url":"https://sparkcrate.app/zh/","screenshot":"https://sparkcrate.app/media/tour/gallery-zh.webp","image":"https://sparkcrate.app/assets/mark.svg?v=a0ebf466b6b5","downloadUrl":"https://github.com/SidneyArt/SparkCrate-Releases/releases/latest"}</script>
-<script src="/assets/site.js?v=574b1d85aa" defer></script>
-<link rel="stylesheet" href="/assets/desk.css?v=2936ed909a">
+<script src="/assets/site.js?v=b5aab24178" defer></script>
+<link rel="stylesheet" href="/assets/desk.css?v=fb16cd352d">
 <script defer src="/assets/desk.js?v=a24c891c65"></script>
 <script defer src="/assets/book.js?v=9c0b4c0dd4"></script>
 <script defer src="/assets/editions.js?v=11adeab250"></script>
-<script defer src="/assets/postcard.js?v=55d6e3f42c"></script>
+<script defer src="/assets/postcard.js?v=3cabafbe4d"></script>
 <script defer src="/assets/objects.js?v=2de6d8304b"></script>
-<script defer src="/assets/bench.js?v=c41494da51"></script>
+<script defer src="/assets/bench.js?v=adc690de0e"></script>
 </head>
 <body class="homepage">
 <script>try{const v=localStorage.getItem('gs-guide-theme');document.body.classList.toggle('reading-light',v?v==='light':true)}catch{document.body.classList.add('reading-light')}</script>
@@ -51,8 +51,8 @@
 <main id="main">
 <section class="intro wrap" aria-labelledby="headline">
   <div class="pitch">
-    <h1 id="headline">选好素材，让 <em>AI<svg aria-hidden="true" viewBox="0 0 119 18" preserveAspectRatio="none" fill="currentColor"><path d="M1 13 Q50 -1 110 4 Q123 7 116 9 Q58 6 7 16Z"/><path d="M35 15 Q75 8 99 12 L101 14 Q72 13 35 17Z"/></svg></em> 接着做</h1>
-    <p>SparkCrate 是带 AI Agent 的素材库。用项目里的原稿改图、剪片、做游戏。</p>
+    <h1 id="headline">在素材库里，和 <em>AI<svg aria-hidden="true" viewBox="0 0 119 18" preserveAspectRatio="none" fill="currentColor"><path d="M1 13 Q50 -1 110 4 Q123 7 116 9 Q58 6 7 16Z"/><path d="M35 15 Q75 8 99 12 L101 14 Q72 13 35 17Z"/></svg></em> 一起创作</h1>
+    <p><span>用 SparkCrate 管理素材，让 AI 改图、剪片。</span><span>你们共用一份源稿，随时都能接手。</span></p>
     <div class="launch"><a class="button primary" data-download href="https://github.com/SidneyArt/SparkCrate-Releases/releases/download/v0.2.19/SparkCrate-Setup-0.2.19.exe"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 17 17" fill="currentColor"><path d="M0 0h8v8H0zM9 0h8v8H9zM0 9h8v8H0zM9 9h8v8H9z"/></svg>下载 Windows 版</a>
       <div class="release-line"><a href="https://github.com/SidneyArt/SparkCrate-Releases/releases/tag/v0.2.19" data-version>v0.2.19</a><span>Windows x64</span></div>
     </div>
@@ -77,7 +77,15 @@
 <button type="button" data-pick="tide-radio"><img width="62" height="35" alt="" src="/media/tour/rail-tide-radio.webp?v=a18ac90647"><span>海风来电<small>剪片段</small></span><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button>
 <button type="button" data-pick="realistic-interior"><img width="62" height="35" alt="" src="/media/tour/rail-realistic-interior.webp?v=21db99817f"><span>窗畔晨昏<small>取模型</small></span><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button>
 <button type="button" data-pick="cartoon-match"><img width="62" height="35" alt="" src="/media/tour/rail-cartoon-match.webp?v=63d1ce2684"><span>糖果三消<small>改关卡</small></span><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></button></div>
-      <span class="demo-label">预设演示</span>
+      <div class="demo-controls">
+        <span class="demo-label"><span>预设</span>演示</span>
+        <button type="button" data-play-demo hidden>
+          <span data-symbol="pause"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M7.5 5h2v14h-2zM14.5 5h2v14h-2z"/></svg></span>
+          <span data-symbol="resume"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M7 4l12 8-12 8z"/></svg></span>
+          <span data-symbol="replay"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 11a9 9 0 1 1 1.4 6M3 5v6h6"/></svg></span>
+        </button>
+        <button type="button" data-take hidden><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 3l6.5 17 2.4-7L20 10zM14 14l6 6"/></svg>接手</button>
+      </div>
     </div>
     <div class="doc-tabs">
       <button type="button" data-files aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z M3 17l5-6 4 4 4-7 5 9 M8 7h.01"/></svg>资产库</button>
@@ -95,14 +103,20 @@
 
       <div class="exchange">
         <ol class="prior" hidden aria-label="先前的请求"></ol>
-        <p class="brief">用海鹦和灯塔做张分层明信片。</p>
+        <p class="brief">用海鹦和灯塔做张明信片，留好图层。</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs" aria-label="来自项目资产库">
           <img src="/media/studio/soar.webp?v=28f36b03e7" alt="海鹦">
           <img src="/media/studio/day-mini.webp?v=adcac60c56" alt="海岛灯塔">
           <img src="/media/studio/cloud.webp?v=86b62b3bc6" alt="云朵">
         </div>
-        <div class="reply" role="status"><p>用项目里的 3 份素材做了 7 层 PSD。海鹦和云朵可以单独移动。</p></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
+        <div class="reply" role="status"><p>明信片做好了。拖动海鹦试试，或下载 7 层 PSD 继续改。</p></div>
       </div>
       <div class="followups">
         <div class="say-next"><span>接着说</span><button type="button" data-undo hidden><svg width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h11a6 6 0 0 1 0 12M3 11l6-6m-6 6 6 6"/></svg>撤销</button></div>
@@ -122,6 +136,12 @@
         <p class="brief">想看看这片农场在不同天气下的效果。</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/pixel-farm.webp?v=a2360ef5f1" alt="" draggable="false" loading="lazy"><img src="/media/farm-planted.webp?v=30f3f8131b" alt="" draggable="false" loading="lazy"><img src="/media/field.webp?v=d5e8869296" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>先种一颗胡萝卜，再选下面的光线和天气。换成雨天，田里的作物也会保留。</p></div>
       </div>
       <div class="followups">
@@ -137,6 +157,12 @@
         <p class="brief">用同一套人像和商品，试试不同的构图。</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/yuzu-person.webp?v=5739564e38" alt="" draggable="false" loading="lazy"><img src="/media/yuzu-product.webp?v=b82e57242f" alt="" draggable="false" loading="lazy"><img src="/media/yuzu-wide.webp?v=f823a760b4" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>沿用原稿的手写字、人像和商品。每种构图都可以分层查看，选好就能下载 PSD。</p></div>
       </div>
       <div class="followups">
@@ -152,6 +178,12 @@
         <p class="brief">先剪一版 24 秒的夏日短片。</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/works/cut-sunset-1.webp?v=b0e3485123" alt="" draggable="false" loading="lazy"><img src="/media/works/cut-sunset-3.webp?v=89ccd37a00" alt="" draggable="false" loading="lazy"><img src="/media/works/cut-sunset-6.webp?v=45119d0952" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>这版跟着音乐的鼓点剪。可以只换第 6 到 10 秒，再对比原片。</p></div>
       </div>
       <div class="followups">
@@ -167,6 +199,12 @@
         <p class="brief">帮我找出工作室里可以单独复用的模型。</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/works/morning.webp?v=56843a07c5" alt="" draggable="false" loading="lazy"><img src="/media/studio/cup.webp?v=39cc05bc46" alt="" draggable="false" loading="lazy"><img src="/media/studio/sofa.webp?v=a4e5521a1c" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>杯子、花瓶、圆几和沙发都能单独取出。可以旋转查看，或者带着材质下载。</p></div>
       </div>
       <div class="followups">
@@ -182,6 +220,12 @@
         <p class="brief">帮我试试这版三消的第一步。</p>
         <div class="byline"><img src="/assets/mark.svg?v=a0ebf466b6" alt="" width="23" height="23"><b>SparkCrate</b></div>
         <div class="inputs"><img src="/media/cartoon-match.webp?v=6baa4b1be4" alt="" draggable="false" loading="lazy"><img src="/media/candy.webp?v=4a37f5c031" alt="" draggable="false" loading="lazy"><img src="/media/match-board.webp?v=904784c064" alt="" draggable="false" loading="lazy"></div>
+        <div class="work-trace" hidden>
+          <details>
+            <summary><i></i><strong></strong><small></small><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+            <ol></ol>
+          </details>
+        </div>
         <div class="reply" role="status"><p>蓝色方糖往下移一格，第一排就有三颗星。你可以接着玩，或换个通关目标。</p></div>
       </div>
       <div class="followups">
@@ -248,13 +292,13 @@
       <a data-preview data-title="田地.webp" href="/media/field.webp?v=d5e8869296"><img src="/media/field.webp?v=d5e8869296" alt="" draggable="false" loading="lazy"><span>田地.webp</span></a>
     </div>
     <div class="cabinet-grid" data-cabinet="sky-post" hidden>
-     <a data-preview data-title="阿岚.webp" href="/media/studio/soar.webp?v=28f36b03e7"><img src="/media/studio/soar.webp?v=28f36b03e7" alt="" draggable="false" loading="lazy"><span>阿岚.webp</span></a>
-      <a data-preview data-title="晴空.webp" href="/media/studio/day.webp?v=20f27c7400"><img src="/media/studio/day.webp?v=20f27c7400" alt="" draggable="false" loading="lazy"><span>晴空.webp</span></a>
-      <a data-preview data-title="云朵.webp" href="/media/studio/cloud.webp?v=86b62b3bc6"><img src="/media/studio/cloud.webp?v=86b62b3bc6" alt="" draggable="false" loading="lazy"><span>云朵.webp</span></a>
-      <a data-preview data-title="滑翔.webp" href="/media/studio/glide.webp?v=7969088f31"><img src="/media/studio/glide.webp?v=7969088f31" alt="" draggable="false" loading="lazy"><span>滑翔.webp</span></a>
-      <a data-preview data-title="俯冲.webp" href="/media/studio/dive.webp?v=26c8bffd98"><img src="/media/studio/dive.webp?v=26c8bffd98" alt="" draggable="false" loading="lazy"><span>俯冲.webp</span></a>
-      <a data-preview data-title="落日.webp" href="/media/studio/sun.webp?v=0cba54a347"><img src="/media/studio/sun.webp?v=0cba54a347" alt="" draggable="false" loading="lazy"><span>落日.webp</span></a>
-      <a data-preview data-title="夜空.webp" href="/media/studio/night.webp?v=63161483dc"><img src="/media/studio/night.webp?v=63161483dc" alt="" draggable="false" loading="lazy"><span>夜空.webp</span></a>
+     <a data-preview data-keyword="海鹦" data-title="阿岚.webp" href="/media/studio/soar.webp?v=28f36b03e7"><img src="/media/studio/soar.webp?v=28f36b03e7" alt="" draggable="false" loading="lazy"><span>阿岚.webp</span></a>
+      <a data-preview data-keyword="灯塔" data-title="晴空.webp" href="/media/studio/day.webp?v=20f27c7400"><img src="/media/studio/day.webp?v=20f27c7400" alt="" draggable="false" loading="lazy"><span>晴空.webp</span></a>
+      <a data-preview data-keyword="云朵" data-title="云朵.webp" href="/media/studio/cloud.webp?v=86b62b3bc6"><img src="/media/studio/cloud.webp?v=86b62b3bc6" alt="" draggable="false" loading="lazy"><span>云朵.webp</span></a>
+      <a data-preview data-keyword="滑翔" data-title="滑翔.webp" href="/media/studio/glide.webp?v=7969088f31"><img src="/media/studio/glide.webp?v=7969088f31" alt="" draggable="false" loading="lazy"><span>滑翔.webp</span></a>
+      <a data-preview data-keyword="俯冲" data-title="俯冲.webp" href="/media/studio/dive.webp?v=26c8bffd98"><img src="/media/studio/dive.webp?v=26c8bffd98" alt="" draggable="false" loading="lazy"><span>俯冲.webp</span></a>
+      <a data-preview data-keyword="落日" data-title="落日.webp" href="/media/studio/sun.webp?v=0cba54a347"><img src="/media/studio/sun.webp?v=0cba54a347" alt="" draggable="false" loading="lazy"><span>落日.webp</span></a>
+      <a data-preview data-keyword="夜空" data-title="夜空.webp" href="/media/studio/night.webp?v=63161483dc"><img src="/media/studio/night.webp?v=63161483dc" alt="" draggable="false" loading="lazy"><span>夜空.webp</span></a>
       <a data-preview data-title="鲸湾.webp" href="/media/studio/whale.webp?v=f905f620d8"><img src="/media/studio/whale.webp?v=f905f620d8" alt="" draggable="false" loading="lazy"><span>鲸湾.webp</span></a>
       <a data-preview data-title="信封.webp" href="/media/studio/letter.webp?v=fbefcd2c17"><img src="/media/studio/letter.webp?v=fbefcd2c17" alt="" draggable="false" loading="lazy"><span>信封.webp</span></a>
     </div>
@@ -548,11 +592,38 @@
     <div class="marquee"><div class="scroll-row"><div><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div><div aria-hidden="true"><span><img alt="" width="24" height="24" src="/assets/codex-on-light.png?v=26568fab03">Codex</span><span><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="#cf6845"><path fill-rule="evenodd" d="M5 6h14v3h3v4h-3v4h-2v3h-2v-3H9v3H7v-3H5v-4H2V9h3V6Zm3 4v2h2v-2H8Zm6 0v2h2v-2h-2Z"/></svg>Claude Code</span><span><img alt="" width="24" height="24" src="/assets/opencode-on-light.png?v=bbcf4dfc8f">OpenCode</span><span><img alt="" width="24" height="24" src="/assets/deepseek-harness-mark.svg?v=204dde8d73">DeepSeek</span><span><img alt="" width="24" height="24" src="/assets/qwen.png?v=cd9390bc42">Qwen</span><span><img alt="" width="24" height="24" src="/assets/kimi.png?v=46af495606">Kimi</span><span><img alt="" width="24" height="24" src="/assets/minimax.svg?v=e94f6c334d">MiniMax</span><span><img alt="" width="24" height="24" src="/assets/meshy.webp?v=a8d0b59eb3">Meshy</span><span><img alt="" width="24" height="24" src="/assets/tripo.svg?v=da10cbc1f4">Tripo</span><span><img alt="" width="24" height="24" src="/assets/antigravity.svg?v=d775965ea1">Antigravity</span><span><img alt="" width="24" height="24" src="/assets/codebuddy.svg?v=149baa45b9">CodeBuddy</span></div></div></div>
   </div>
 </section>
-<section id="features" class="wrap work-tour" data-tabs data-open aria-label="在桌面端打开项目">
-   <div class="takeover">
-    <h2>和 Agent 一起改同一份源稿</h2>
-    <p>选中一个图层、白板上的几张图，或时间线里的四秒。告诉 Agent 改哪里，剩下的你可以随时接手。</p>
-   </div>
+<section class="relay wrap" id="features" aria-labelledby="relay-title">
+  <div class="relay-intro">
+    <h2 id="relay-title">从一张明信片到一个小游戏</h2>
+    <p>让 Agent 直接用明信片里的海鹦和背景做游戏，省去反复导出和导入。换一片天空，看两边一起变。</p>
+  </div>
+  <div class="relay-stage">
+    <div class="source-stack">
+      <div class="stock" aria-hidden="true"><img data-link-layer="sky" alt=""><img data-link-layer="bird" alt=""></div>
+      <div class="relay-palettes"><span>换一片天空</span><div><button type="button" data-palette="day" aria-pressed="true" aria-label="晴空" title="晴空"><img class="" src="/media/studio/day-mini.webp?v=adcac60c56" alt="" draggable="false" ></button><button type="button" data-palette="sun" aria-pressed="false" aria-label="落日" title="落日"><img class="" src="/media/studio/sun-mini.webp?v=8d98730e99" alt="" draggable="false" ></button><button type="button" data-palette="night" aria-pressed="false" aria-label="夜航" title="夜航"><img class="" src="/media/studio/night-mini.webp?v=6ff3b16463" alt="" draggable="false" ></button></div></div>
+    </div>
+    <div class="relay-stroke"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+    <figure class="paper-result">
+      <a href="#workspace" data-return-art aria-label="回到明信片继续编辑">
+        <canvas width="832" height="540" data-linked-proof></canvas>
+      </a>
+      <figcaption><span><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>明信片</span>
+        <button type="button" data-get-proof><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v5h16v-5"/></svg>分层 PSD</button></figcaption>
+    </figure>
+    <div class="relay-stroke"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+    <figure class="mail-result">
+      <canvas tabindex="0" role="application" data-linked-game width="1280" height="720" aria-label="收信小游戏，点信封或按空格收信"></canvas>
+      <figcaption><span><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 6h12q3 0 4 10c.3 3-2 4-4 2l-2-2H8l-2 2c-2 2-4 1-4-2q1-10 4-10zM6 11h4M8 9v4M15 12h.1M18 10h.1"/></svg>收信小游戏</span>
+        <button type="button" data-get-game><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M12 3v12m-4.5-4.5L12 15l4.5-4.5M4 15v5h16v-5"/></svg>HTML</button></figcaption>
+    </figure>
+  </div>
+  <div class="relay-notes">
+    <span role="status" data-linked-status></span>
+    <button type="button" class="more" data-play-editor>让 Agent 再改改玩法<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+  </div>
+  <details class="take-a-look">
+    <summary><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M3 4h18v13H3zM8 21h8M12 17v4"/></svg>看看桌面端的项目是怎么做的<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div id="tour" class="work-tour" data-tabs data-open aria-label="桌面端项目">
      <div class="work-list" data-tablist aria-label="查看实际工作台">
     <a data-tab id="tab-assets" href="#feature-assets"><span class="study-label">从项目里取材</span><span class="short-label">选素材</span><span class="study-text">选中几张图，连同要求发给 Agent。它能直接引用项目里的原件。</span></a>
     <a data-tab id="tab-layers" href="#feature-layers"><span class="study-label">只改选中的部分</span><span class="short-label">改图层</span><span class="study-text">圈出要改的区域，或只选一个图层。把结果加成新层，原稿还在。</span></a>
@@ -598,12 +669,13 @@
 
   </div>
   </div>
+  </details>
 </section>
 <section class="library-section wrap" id="explore" aria-labelledby="library-title">
   <div class="shelf-top">
     <div>
-      <h2 id="library-title">按颜色和关键词，找回那张图</h2>
-      <p>素材、标签和对话按项目分开。试着找一找红围巾，或筛出蓝色的素材。</p>
+      <h2 id="library-title">下一件作品，从哪份素材开始？</h2>
+      <p>挑一份素材，打开它的项目，看看 Agent 能接着做什么。</p>
     </div>
     <label class="quick-search"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/></svg><input type="search" data-find aria-label="搜索示例素材" placeholder="试搜「红围巾」「柚子」或「3D」" autocomplete="off" maxlength="55"><span aria-live="polite" class="hit-count">21</span></label>
   </div>
@@ -612,45 +684,37 @@
     <div class="pager"><button type="button" data-back aria-label="上一页素材"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button><span data-tally></span><button type="button" data-forward aria-label="下一页素材"><svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
   </div>
   <div class="hits">
-          <a href="/media/works/puffin.webp?v=3130dc531b" data-preview data-title="海鹦阿岚" data-sample data-colors="0134" data-match="海鹦阿岚 Puffin 鸟 海鸟 角色 邮差 红围巾 阿岚 bird post sky red scarf character"><img loading="lazy" src="/media/works/mini-puffin.webp?v=a012bda900" alt="海鹦阿岚" width="370" height="234"><span>海鹦阿岚</span></a>
-          <a href="/media/works/morning.webp?v=56843a07c5" data-preview data-title="晨光工作室" data-sample data-colors="12" data-match="晨光工作室 Morning light 室内 3D 窗 海 光照 room window studio sea interior loft"><img loading="lazy" src="/media/works/mini-morning.webp?v=bb7d6f7862" alt="晨光工作室" width="370" height="234"><span>晨光工作室</span></a>
-          <a href="/media/yuzu-product.webp?v=b82e57242f" data-preview data-title="柚子汽水" data-sample data-colors="13" data-match="柚子汽水 Yuzu soda 饮料 柚子 黄 广告 商品 drink yellow citrus advert"><img loading="lazy" src="/media/works/mini-yuzu-product.webp?v=792cba28b1" alt="柚子汽水" width="370" height="234"><span>柚子汽水</span></a>
-          <a href="/media/pixel-farm.webp?v=a2360ef5f1" data-preview data-title="像素农场" data-sample data-colors="12" data-match="像素农场 Pixel Farm 农田 萝卜 游戏 田园 种地 farm game grass"><img loading="lazy" src="/media/works/mini-pixel-farm.webp?v=36d264adf1" alt="像素农场" width="370" height="234"><span>像素农场</span></a>
-          <a href="/media/sky-whale.webp?v=73dfd2a935" data-preview data-title="黄昏鲸湾" data-sample data-colors="034" data-match="黄昏鲸湾 Whale Bay 海 鲸鱼 绘本 邮差 云端 sunset sea post illustration"><img loading="lazy" src="/media/works/mini-sky-whale.webp?v=140d3d101c" alt="黄昏鲸湾" width="370" height="234"><span>黄昏鲸湾</span></a>
-          <a href="/media/works/station.webp?v=af22eaed6e" data-preview data-title="唱片机" data-sample data-colors="14" data-match="唱片机 Record player 音乐 室内 3D 唱片 music studio vinyl turntable"><img loading="lazy" src="/media/works/mini-station.webp?v=739913cb87" alt="唱片机" width="370" height="234"><span>唱片机</span></a>
-          <a href="/media/works/citrus.webp?v=931827b056" data-preview data-title="柚子切面" data-sample data-colors="12" data-match="柚子切面 Yuzu slice 柚光气泡 黄色 水果 柠檬 fruit citrus yellow" hidden><img loading="lazy" src="/media/works/mini-citrus.webp?v=bf8324b87d" alt="柚子切面" width="370" height="234"><span>柚子切面</span></a>
-          <a href="/media/works/coast.webp?v=7804efc21d" data-preview data-title="海边电台" data-sample data-colors="034" data-match="海边电台 Seaside radio 收音机 海风 音乐 夕阳 radio music sunset" hidden><img loading="lazy" src="/media/works/mini-coast.webp?v=91f2457ea6" alt="海边电台" width="370" height="234"><span>海边电台</span></a>
-          <a href="/media/works/pouch.webp?v=8ad4a7f714" data-preview data-title="邮包" data-sample data-colors="01" data-match="邮包 Mail bag 皮包 邮差 角色 黄色 海鹦 yellow bird puffin satchel post" hidden><img loading="lazy" src="/media/works/mini-pouch.webp?v=c6de4e1c7e" alt="邮包" width="370" height="234"><span>邮包</span></a>
-          <a href="/media/cartoon-match.webp?v=6baa4b1be4" data-preview data-title="糖果三消" data-sample data-colors="034" data-match="糖果三消 Candy Match-3 游戏 星星 熊 甜品 粉色 candy star game" hidden><img loading="lazy" src="/media/works/mini-cartoon-match.webp?v=d408b83fbe" alt="糖果三消" width="370" height="234"><span>糖果三消</span></a>
-          <a href="/media/works/stand.webp?v=87a4e98363" data-preview data-title="风铃岛手办" data-sample data-colors="034" data-match="风铃岛手办 Windbell Isle 灯塔 3D 云端邮差 海鹦 角色 阿岚 puffin character lighthouse sky post figure" hidden><img loading="lazy" src="/media/works/mini-stand.webp?v=cacd13fe5f" alt="风铃岛手办" width="370" height="234"><span>风铃岛手办</span></a>
-          <a href="/media/works/scarf.webp?v=8079fc3841" data-preview data-title="红围巾" data-sample data-colors="0" data-match="红围巾 Red scarf 红 海鹦 角色 邮差 red bird puffin post" hidden><img loading="lazy" src="/media/works/mini-scarf.webp?v=b106a7c487" alt="红围巾" width="370" height="234"><span>红围巾</span></a>
-          <a href="/media/works/rain.webp?v=9231f53d36" data-preview data-title="雨夜工作台" data-sample data-colors="34" data-match="雨夜工作台 Rainy night 3D 室内 电脑 窗 猫 room rain desk studio" hidden><img loading="lazy" src="/media/works/mini-rain.webp?v=329f1867e7" alt="雨夜工作台" width="370" height="234"><span>雨夜工作台</span></a>
-          <a href="/media/works/postcard.webp?v=0eb0b9f7e3" data-preview data-title="日航明信片" data-sample data-colors="0134" data-match="日航明信片 Air mail 海鹦 邮差 风景 云端 海 postcard sky puffin" hidden><img loading="lazy" src="/media/works/mini-postcard.webp?v=c14104e493" alt="日航明信片" width="370" height="234"><span>日航明信片</span></a>
-          <a href="/media/works/whale.webp?v=32810ca8d5" data-preview data-title="蓝鲸" data-sample data-colors="34" data-match="蓝鲸 Blue whale 海 海洋 角色 鲸鱼 blue sea character ocean" hidden><img loading="lazy" src="/media/works/mini-whale.webp?v=db902894f8" alt="蓝鲸" width="370" height="234"><span>蓝鲸</span></a>
-          <a href="/media/yuzu-poster.webp?v=ea68b9b2ef" data-preview data-title="柚光海报" data-sample data-colors="13" data-match="柚光海报 Yuzu poster 柚子 饮料 广告 竖图 汽水 citrus soda drink ad" hidden><img loading="lazy" src="/media/works/mini-yuzu-poster.webp?v=a096919165" alt="柚光海报" width="370" height="234"><span>柚光海报</span></a>
-          <a href="/media/works/apple.webp?v=668d991da1" data-preview data-title="苹果树苗" data-sample data-colors="12" data-match="苹果树苗 Apple sapling 游戏 农场 种植 像素 树 tree pixel farm game" hidden><img loading="lazy" src="/media/works/mini-apple.webp?v=57ded39f68" alt="苹果树苗" width="370" height="234"><span>苹果树苗</span></a>
-          <a href="/media/works/letter.webp?v=0e7049ea21" data-preview data-title="火漆信" data-sample data-colors="01" data-match="火漆信 Letter 道具 邮差 云端 海鹦 信封 post mail puffin" hidden><img loading="lazy" src="/media/works/mini-letter.webp?v=07874b523c" alt="火漆信" width="370" height="234"><span>火漆信</span></a>
-          <a href="/media/works/design.webp?v=7bfb1f58f1" data-preview data-title="造型探索" data-sample data-colors="014" data-match="造型探索 Sketches 插画 角色 海鹦 云端 设计 草稿 character puffin sky post concept" hidden><img loading="lazy" src="/media/works/mini-design.webp?v=b3d3e2a620" alt="造型探索" width="370" height="234"><span>造型探索</span></a>
-          <a href="/media/works/island.webp?v=bdcd60d18e" data-preview data-title="南风邮局" data-sample data-colors="01" data-match="南风邮局 South Harbour 海 邮差 场景 日景 邮局 海岛 风景 post island sea" hidden><img loading="lazy" src="/media/works/mini-island.webp?v=dc904cab6d" alt="南风邮局" width="370" height="234"><span>南风邮局</span></a>
-          <a href="/media/works/plant.webp?v=ae3fe7a334" data-preview data-title="成熟南瓜" data-sample data-colors="12" data-match="成熟南瓜 Pumpkin 像素 农场 种植 游戏 作物 pixel farm game harvest" hidden><img loading="lazy" src="/media/works/mini-plant.webp?v=c1db378f8a" alt="成熟南瓜" width="370" height="234"><span>成熟南瓜</span></a>
+          <a href="/media/works/puffin.webp?v=3130dc531b" data-preview data-title="海鹦阿岚" data-sample data-source-project="sky-post" data-colors="0134" data-match="海鹦阿岚 Puffin 鸟 海鸟 角色 邮差 红围巾 阿岚 bird post sky red scarf character"><img loading="lazy" src="/media/works/mini-puffin.webp?v=a012bda900" alt="海鹦阿岚" width="370" height="234"><span>海鹦阿岚</span></a>
+          <a href="/media/works/morning.webp?v=56843a07c5" data-preview data-title="晨光工作室" data-sample data-source-project="realistic-interior" data-colors="12" data-match="晨光工作室 Morning light 室内 3D 窗 海 光照 room window studio sea interior loft"><img loading="lazy" src="/media/works/mini-morning.webp?v=bb7d6f7862" alt="晨光工作室" width="370" height="234"><span>晨光工作室</span></a>
+          <a href="/media/yuzu-product.webp?v=b82e57242f" data-preview data-title="柚子汽水" data-sample data-source-project="yuzu-campaign" data-colors="13" data-match="柚子汽水 Yuzu soda 饮料 柚子 黄 广告 商品 drink yellow citrus advert"><img loading="lazy" src="/media/works/mini-yuzu-product.webp?v=792cba28b1" alt="柚子汽水" width="370" height="234"><span>柚子汽水</span></a>
+          <a href="/media/pixel-farm.webp?v=a2360ef5f1" data-preview data-title="像素农场" data-sample data-source-project="pixel-farm" data-colors="12" data-match="像素农场 Pixel Farm 农田 萝卜 游戏 田园 种地 farm game grass"><img loading="lazy" src="/media/works/mini-pixel-farm.webp?v=36d264adf1" alt="像素农场" width="370" height="234"><span>像素农场</span></a>
+          <a href="/media/sky-whale.webp?v=73dfd2a935" data-preview data-title="黄昏鲸湾" data-sample data-source-project="sky-post" data-colors="034" data-match="黄昏鲸湾 Whale Bay 海 鲸鱼 绘本 邮差 云端 sunset sea post illustration"><img loading="lazy" src="/media/works/mini-sky-whale.webp?v=140d3d101c" alt="黄昏鲸湾" width="370" height="234"><span>黄昏鲸湾</span></a>
+          <a href="/media/works/station.webp?v=af22eaed6e" data-preview data-title="唱片机" data-sample data-source-project="realistic-interior" data-colors="14" data-match="唱片机 Record player 音乐 室内 3D 唱片 music studio vinyl turntable"><img loading="lazy" src="/media/works/mini-station.webp?v=739913cb87" alt="唱片机" width="370" height="234"><span>唱片机</span></a>
+          <a href="/media/works/citrus.webp?v=931827b056" data-preview data-title="柚子切面" data-sample data-source-project="yuzu-campaign" data-colors="12" data-match="柚子切面 Yuzu slice 柚光气泡 黄色 水果 柠檬 fruit citrus yellow" hidden><img loading="lazy" src="/media/works/mini-citrus.webp?v=bf8324b87d" alt="柚子切面" width="370" height="234"><span>柚子切面</span></a>
+          <a href="/media/works/coast.webp?v=7804efc21d" data-preview data-title="海边电台" data-sample data-source-project="tide-radio" data-colors="034" data-match="海边电台 Seaside radio 收音机 海风 音乐 夕阳 radio music sunset" hidden><img loading="lazy" src="/media/works/mini-coast.webp?v=91f2457ea6" alt="海边电台" width="370" height="234"><span>海边电台</span></a>
+          <a href="/media/works/pouch.webp?v=8ad4a7f714" data-preview data-title="邮包" data-sample data-source-project="sky-post" data-colors="01" data-match="邮包 Mail bag 皮包 邮差 角色 黄色 海鹦 yellow bird puffin satchel post" hidden><img loading="lazy" src="/media/works/mini-pouch.webp?v=c6de4e1c7e" alt="邮包" width="370" height="234"><span>邮包</span></a>
+          <a href="/media/cartoon-match.webp?v=6baa4b1be4" data-preview data-title="糖果三消" data-sample data-source-project="cartoon-match" data-colors="034" data-match="糖果三消 Candy Match-3 游戏 星星 熊 甜品 粉色 candy star game" hidden><img loading="lazy" src="/media/works/mini-cartoon-match.webp?v=d408b83fbe" alt="糖果三消" width="370" height="234"><span>糖果三消</span></a>
+          <a href="/media/works/stand.webp?v=87a4e98363" data-preview data-title="风铃岛手办" data-sample data-source-project="sky-post" data-colors="034" data-match="风铃岛手办 Windbell Isle 灯塔 3D 云端邮差 海鹦 角色 阿岚 puffin character lighthouse sky post figure" hidden><img loading="lazy" src="/media/works/mini-stand.webp?v=cacd13fe5f" alt="风铃岛手办" width="370" height="234"><span>风铃岛手办</span></a>
+          <a href="/media/works/scarf.webp?v=8079fc3841" data-preview data-title="红围巾" data-sample data-source-project="sky-post" data-colors="0" data-match="红围巾 Red scarf 红 海鹦 角色 邮差 red bird puffin post" hidden><img loading="lazy" src="/media/works/mini-scarf.webp?v=b106a7c487" alt="红围巾" width="370" height="234"><span>红围巾</span></a>
+          <a href="/media/works/rain.webp?v=9231f53d36" data-preview data-title="雨夜工作台" data-sample data-source-project="realistic-interior" data-colors="34" data-match="雨夜工作台 Rainy night 3D 室内 电脑 窗 猫 room rain desk studio" hidden><img loading="lazy" src="/media/works/mini-rain.webp?v=329f1867e7" alt="雨夜工作台" width="370" height="234"><span>雨夜工作台</span></a>
+          <a href="/media/works/postcard.webp?v=0eb0b9f7e3" data-preview data-title="日航明信片" data-sample data-source-project="sky-post" data-colors="0134" data-match="日航明信片 Air mail 海鹦 邮差 风景 云端 海 postcard sky puffin" hidden><img loading="lazy" src="/media/works/mini-postcard.webp?v=c14104e493" alt="日航明信片" width="370" height="234"><span>日航明信片</span></a>
+          <a href="/media/works/whale.webp?v=32810ca8d5" data-preview data-title="蓝鲸" data-sample data-source-project="sky-post" data-colors="34" data-match="蓝鲸 Blue whale 海 海洋 角色 鲸鱼 blue sea character ocean" hidden><img loading="lazy" src="/media/works/mini-whale.webp?v=db902894f8" alt="蓝鲸" width="370" height="234"><span>蓝鲸</span></a>
+          <a href="/media/yuzu-poster.webp?v=ea68b9b2ef" data-preview data-title="柚光海报" data-sample data-source-project="yuzu-campaign" data-colors="13" data-match="柚光海报 Yuzu poster 柚子 饮料 广告 竖图 汽水 citrus soda drink ad" hidden><img loading="lazy" src="/media/works/mini-yuzu-poster.webp?v=a096919165" alt="柚光海报" width="370" height="234"><span>柚光海报</span></a>
+          <a href="/media/works/apple.webp?v=668d991da1" data-preview data-title="苹果树苗" data-sample data-source-project="pixel-farm" data-colors="12" data-match="苹果树苗 Apple sapling 游戏 农场 种植 像素 树 tree pixel farm game" hidden><img loading="lazy" src="/media/works/mini-apple.webp?v=57ded39f68" alt="苹果树苗" width="370" height="234"><span>苹果树苗</span></a>
+          <a href="/media/works/letter.webp?v=0e7049ea21" data-preview data-title="火漆信" data-sample data-source-project="sky-post" data-colors="01" data-match="火漆信 Letter 道具 邮差 云端 海鹦 信封 post mail puffin" hidden><img loading="lazy" src="/media/works/mini-letter.webp?v=07874b523c" alt="火漆信" width="370" height="234"><span>火漆信</span></a>
+          <a href="/media/works/design.webp?v=7bfb1f58f1" data-preview data-title="造型探索" data-sample data-source-project="sky-post" data-colors="014" data-match="造型探索 Sketches 插画 角色 海鹦 云端 设计 草稿 character puffin sky post concept" hidden><img loading="lazy" src="/media/works/mini-design.webp?v=b3d3e2a620" alt="造型探索" width="370" height="234"><span>造型探索</span></a>
+          <a href="/media/works/island.webp?v=bdcd60d18e" data-preview data-title="南风邮局" data-sample data-source-project="sky-post" data-colors="01" data-match="南风邮局 South Harbour 海 邮差 场景 日景 邮局 海岛 风景 post island sea" hidden><img loading="lazy" src="/media/works/mini-island.webp?v=dc904cab6d" alt="南风邮局" width="370" height="234"><span>南风邮局</span></a>
+          <a href="/media/works/plant.webp?v=ae3fe7a334" data-preview data-title="成熟南瓜" data-sample data-source-project="pixel-farm" data-colors="12" data-match="成熟南瓜 Pumpkin 像素 农场 种植 游戏 作物 pixel farm game harvest" hidden><img loading="lazy" src="/media/works/mini-plant.webp?v=c1db378f8a" alt="成熟南瓜" width="370" height="234"><span>成熟南瓜</span></a>
           <div class="no-hits" hidden>没找到。试试换个词。 <button type="button" data-clear>清除筛选</button></div>
         </div>
-  <div class="library-caption">
-    <p>桌面端还能以图搜图、按尺寸和格式筛选。要用另一个项目里的图，可以只复制选中的版本。</p>
-    <a class="more" href="/zh/guide/assets/">从一个素材文件夹开始<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-  </div>
-</section>
-
-  <section id="tools" class="extensions wrap block" aria-labelledby="tool-title">
-  <h2 id="tool-title">用自己的模型、工具和项目目录</h2>
-  <div class="tools-list">
-    <a href="/zh/guide/models/#import-threads"><span class="folio" aria-hidden="true"><img class="" src="/media/editions/cover-0.webp?v=3fa3aaea6a" alt="" draggable="false" loading="lazy"><img class="" src="/media/editions/cover-1.webp?v=da446238ed" alt="" draggable="false" loading="lazy"><img class="" src="/media/editions/cover-2.webp?v=ef61208343" alt="" draggable="false" loading="lazy"><span class="kit"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v13H4zM9 9l-2 3 2 3m6-6 2 3-2 3"/></svg></span></span><h3>接着上次的对话 <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p>接入自己的模型。导入同一项目的 Codex 或兼容 Agent 会话，上次谈好的修改不必从头讲。</p><span class="works-with"><span>Codex</span><span>Claude Code</span><span>API</span></span></a>
-    <a href="/zh/guide/assets/"><span class="folio" aria-hidden="true"><img class="" src="/media/studio/bird.webp?v=ed499c780f" alt="" draggable="false" loading="lazy"><img class="" src="/media/studio/turn.webp?v=fb6337e588" alt="" draggable="false" loading="lazy"><img class="" src="/media/studio/tower.webp?v=2b016a229e" alt="" draggable="false" loading="lazy"><span class="kit"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span></span><h3>让 Agent 用你熟悉的工具 <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p>让 Agent 在 Blender 里做模型，或接入 MCP 工具。拿到 GLB 先转一圈，满意了再保存。</p><span class="works-with"><span>PSD</span><span>GLB</span><span>Blender</span><span>MCP</span></span></a>
-    <a href="/zh/guide/workspace/"><span class="folio" aria-hidden="true"><img loading="lazy" src="/media/works/morning.webp?v=56843a07c5" alt=""><img loading="lazy" src="/media/works/tea.webp?v=03e9e6d3b0" alt=""><img loading="lazy" src="/media/works/sofa.webp?v=df7f5d784d" alt=""><span class="kit"><svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM12 17v4m-6 0h12M6 8l3 2-3 2m6 0h4"/></svg></span></span><h3>用自己的文件夹 <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></h3><p>从本机或 SSH 主机打开项目。保留原件，把副本交给游戏、动画或剪辑工程。</p><span class="works-with"><span>SSH</span><span>Git</span><span>SVN</span></span></a>
+  <div class="library-caption" id="tools">
+    <p>换成自己的作品时，直接打开项目文件夹。接上常用模型，让 Agent 调用 Blender 等工具。下次打开项目，文件和对话都在。</p>
+    <div class="start-links"><a href="/zh/guide/workspace/">打开已有项目<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <a href="/zh/guide/models/">接入自己的模型<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.75" fill="none"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
   </div>
 </section>
 <section class="samples wrap block" id="templates" aria-labelledby="sample-title">
-  <div class="section-line"><div><h2 id="sample-title">打开一个模板，换上你的素材</h2></div>
+  <div class="section-line"><div><h2 id="sample-title">在桌面端打开完整项目</h2></div>
     <button type="button" data-expand aria-expanded="false" aria-controls="more-templates">查看全部模板<svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
   <div class="sample-row">
@@ -673,7 +737,7 @@
 <div class="resources">
   <section class="faq wrap block" id="faq" aria-labelledby="faq-title">
   <h2 id="faq-title">常见问题</h2>
-  <div><details><summary>网页上的 Agent 是实时运行的吗？<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>这里用预设指令和公开素材演示，不调用模型。明信片、小游戏可在浏览器里修改和下载。安装桌面端并接入模型后，才能输入自己的要求，处理获准使用的项目文件。</p></details>
+  <div><details><summary>网页上的 Agent 是实时运行的吗？<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p>网页按预设步骤演示 Agent 怎样找素材、调用工具和改稿。你可以随时接手，改好的明信片和小游戏都能下载。演示不调用模型。安装桌面端并接入模型后，就能用自己的话处理获准访问的项目文件。</p></details>
   <details><summary>使用 SparkCrate 需要付费吗？<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>现阶段已开放的功能免费使用。你选择的第三方模型、API 和远程算力可能另行收费，费用由相应服务商决定。SparkCrate 不会自动切换到收费服务。</p></details>
   <details><summary>文件存在哪里？<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>创建或打开项目时选择本机文件夹或 SSH 远程目录。每个项目有独立的素材、对话和白板。分层编辑草稿保存在本机，换机或交付前请另存分层稿。</p></details>
   <details><summary>哪些文件能预览和编辑？<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></summary><p>可以管理图片、音频、视频、模型和文档，翻阅 PDF、检查 3MF 模型，也能用原片继续剪辑 .scut 工程。常用 RGB 分层 PSD 可以直接编辑。PSB、Krita、OpenRaster、GIMP、Aseprite 和 TIFF 的可读内容因格式而异。复杂图层请核对兼容提示，并保留原件。 <a href="/zh/guide/assets/#layers">查看格式说明</a></p></details>
