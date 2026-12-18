@@ -606,3 +606,7 @@
   .ver-actions [data-mark-view] svg{display:none}
   .pin-actions .dam-fill{padding-inline:9px}
 }
+
+/* Keep the rotated disclosure icon inside its hit area. */
+.homepage .faq summary{padding-right:6px}
+.homepage .faq summary svg{flex:none}
